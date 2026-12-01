@@ -11,6 +11,8 @@ data/
 archive/
 backup/
 vendor/
+# Upstream Impeccable copy (commit 07374293); keep its bytes identical to upstream.
+.opencode/commands/impeccable.md
 pnpm-lock.yaml
 noticiencias-ui-improvements-plan.md
 .playwright-cli/
