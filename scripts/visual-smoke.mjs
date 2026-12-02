@@ -112,7 +112,7 @@ async function checkDocument(page, label, failures) {
   if (bodyTextLength < 50) failures.push(`${label}: body content appears too thin`);
 
   const canonical = await page.locator('link[rel="canonical"]').first().getAttribute('href');
-  if (!canonical || !canonical.startsWith('https://noticiencias.com')) {
+  if (!canonical?.startsWith('https://noticiencias.com')) {
     failures.push(`${label}: missing production canonical`);
   }
 }
