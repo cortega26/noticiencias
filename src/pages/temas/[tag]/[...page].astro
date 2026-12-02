@@ -79,7 +79,7 @@ const metadata = {
 
     <div class="grid gap-6">
       {page.data.map((post) => (
-        <ArticleCard post={post} variant="row" />
+        <ArticleCard post={post} variant={page.total === 1 ? 'lead' : 'row'} />
       ))}
     </div>
 

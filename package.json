@@ -45,7 +45,7 @@
     "check:search-budget": "node scripts/check-search-budget.js",
     "generate:metrics": "node scripts/generate-metrics.js",
     "test:dist": "node scripts/dist-sanity.js",
-    "test:visual": "python scripts/visual-smoke.py",
+    "test:visual": "node scripts/visual-smoke.mjs",
     "test:deploy": "node scripts/post-deploy-check.js",
     "test:e2e": "playwright test",
     "build:consent-fixture": "NOTICIENCIAS_GA_ID=G-E2ETEST00 astro build --outDir dist-consent",

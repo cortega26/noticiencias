@@ -1,0 +1,42 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-02T13:43:12Z",
+  "article": "src/content/posts/2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado.md",
+  "base_commit": "92b2c01a8077cb4a0efb92acef5b51e7fda06b3f",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "input_images": [],
+  "prompt": "Create an ORIGINAL editorial science illustration for the cover of a Spanish-language article about ancient DNA from Galapagos giant tortoises. Wide horizontal 16:9 composition, designed to be cropped to 1672 x 941 pixels. One clear, quiet natural-history study scene: a generic giant tortoise in calm side profile as the main subject, with a small anonymous weathered tortoise bone fragment resting separately in a shallow neutral archival tray in the foreground. In the softly blurred background, include only a faint hand-drawn branching evolutionary line, with one branch partially faded and interrupted to suggest an uncertain inference from fragmented DNA. The tortoise and bone are conceptual and generic; do not portray a specific studied animal, actual museum specimen, real location, excavation, or research result. Refined, credible science-magazine editorial illustration, understated earthy greens, slate and warm stone, natural soft studio daylight, clean composition, gentle depth, strong visual focus, realistic proportions and textures without looking like stock art or a photorealistic reconstruction. No people, no hands, no labels, no writing, no letters, no numbers, no logos, no watermark, no interface, no grids, no glowing particles, no holograms, no science-fiction styling, no exaggerated effects, no extra limbs, no malformed anatomy.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-galapagos-tortoise-dna-concept.png",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-galapagos-tortoise-dna-concept.png",
+    "sha256": "35183502629b6999aadb8f03335a70f21fc44b8b121ebeafbf3a1ab198e2e5db",
+    "bytes": 2494466,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-08-26-galapagos-tortoise-dna-concept.png",
+    "sha256": "35183502629b6999aadb8f03335a70f21fc44b8b121ebeafbf3a1ab198e2e5db",
+    "bytes": 2494466,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-26-galapagos-tortoise-commons-cc0.jpg",
+    "provenance": "Commons attribution and EXIF author fields remain discrepant as documented in docs/image-rights-register.md; this replacement leaves the prior file and its history intact"
+  },
+  "evidence_boundary": "Conceptual illustration; not a studied tortoise, one of the five museum specimens, or a depiction of the study's inferred evolutionary result.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

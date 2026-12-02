@@ -23,10 +23,5 @@
     "sha256": "4a4f86fc6aa7f4bf34a7cc040a5f36fddc20d093c3d2e789635b8bb5644f3e80",
     "source": "https://www.rcsb.org/structure/9YNM",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "~/assets/images/2026-08-26-galapagos-tortoise-commons-cc0.jpg": {
-    "sha256": "bae534e3dd940999876b7b260a61789e63707fbffb99176e43b2aa563c7ff3d2",
-    "source": "https://commons.wikimedia.org/wiki/File:Galapagos_Tortoise_Closeup.jpg",
-    "license": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 }

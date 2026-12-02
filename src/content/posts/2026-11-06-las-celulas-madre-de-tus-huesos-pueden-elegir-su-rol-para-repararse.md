@@ -12,8 +12,8 @@ tags:
   - cartílago
   - panx3
 excerpt: 'Un preprint con experimentos principalmente en ratones propone que las células madre esqueléticas adoptan un estado dinámico ante lesiones y estímulos; sin revisión por pares.'
-image: ~/assets/images/2026-11-06-a-dynamic-stem-cell-state-links-environmental-cues-to-skeletal-and-regenerative-fates.png
-image_alt: 'Ilustración generada con IA: Ilustración científica de células madre esqueléticas dentro de la médula ósea, una de ellas brillando para simbolizar su capacidad dinámica de cambiar de rol.'
+image: ~/assets/images/2026-11-06-skeletal-stem-cell-state-print-v2.png
+image_alt: 'Ilustración generada con IA: grabado conceptual con una célula rojiza en una cavidad ósea y dos trazos discontinuos hacia formas de hueso y cartílago. No representa células observadas ni un tratamiento en personas.'
 source_url: https://biorxiv.org/content/10.64898/2026.11.04.764000v1?rss=1
 refinery_id: '5995'
 headlines_variants:

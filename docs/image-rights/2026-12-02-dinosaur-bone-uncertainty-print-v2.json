@@ -1,0 +1,54 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-02T15:50:01Z",
+  "article": "src/content/posts/2026-11-06-sangre-fosilizada-de-115-millones-de-anos-hallazgo-en-brasil-y-sus-dudas.md",
+  "base_commit": "92b2c01a8077cb4a0efb92acef5b51e7fda06b3f",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 4,
+  "selected_candidate": 3,
+  "selection_reason": "The fossil-bone cutaway is clearly an illustration, while the small rust form remains partly occluded and unresolved between rounded and angular shapes.",
+  "input_images": [
+    {
+      "path": "docs/image-rights/originals/2026-12-02-dinosaur-bone-uncertainty-print-v2-refinement-input.png",
+      "origin": "Candidate generated earlier in this same task with no external image references; used only for one targeted refinement.",
+      "sha256": "2f2df746fb0b17f63516c2bbe8a59ff7cabe98b7f285c166d91e9ec3e9dab685"
+    }
+  ],
+  "generation_prompt": "Create an original science-magazine editorial illustration for a debated fossil-blood claim. Exact landscape PNG, 1672 × 941. One anonymous conceptual bone cross-section forms a broad pale curved band from the lower right toward the upper left; it is surrounded by quiet open ivory paper, not a full-frame web of pores. At the inner edge of the bone band, place one small, elongated rust-colored oval partly covered by a few sharp charcoal mineral facets. Its contour must remain incomplete, with no recognizable cell anatomy. Make the competing rounded and angular outlines the visual point: viewers should see an unresolved interpretation, not a confirmed red blood cell. This is an invented editorial illustration, not a photomicrograph, specimen, or recorded observation. Use a hand-printed 2D intaglio / scratchboard look: warm off-white stock, sparse cross-hatching, visible irregular ink cuts, matte pale bone and charcoal forms, a single muted rust accent. Keep it restrained, asymmetric and legible at thumbnail size; no glossy volume, 3D, or photo textures. No dinosaur, no complete cell, blood drop, microscope, laboratory, hands, people, labels, words, numbers, grids, arrows, gradients, glow, bokeh, watermark, logo, or interface.",
+  "refinement_prompt": "Refine this original editorial illustration while preserving its 1672 × 941 landscape canvas, bone shape, composition, printmaking style, paper, palette, and the placement of all objects. Change only the rust-colored microstructure: make its silhouette less smoothly oval and less like a complete cell by breaking it into an irregular, subtly mottled organic-looking patch with two small gaps in its boundary; let the existing angular charcoal mineral facets cover more of its edge. Keep the structure small and unresolved, with no nucleus or cell interior. Do not alter the bone or add any object. The result must still read as an uncertain mineral/organic interpretation, not confirmed fossil blood or a real specimen.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-dinosaur-bone-uncertainty-print-v2.png",
+  "alt_text": "Ilustración generada con IA: una sección ósea conceptual contiene una forma rojiza irregular parcialmente oculta por facetas minerales oscuras; no identifica una célula ni reproduce una muestra real.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-dinosaur-bone-uncertainty-print-v2.png",
+    "sha256": "30340016eb3cdec56287d82f283916725495fc89447e1e0425190b287a88ef40",
+    "bytes": 2949141,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-11-06-dinosaur-bone-uncertainty-print-v2.png",
+    "sha256": "30340016eb3cdec56287d82f283916725495fc89447e1e0425190b287a88ef40",
+    "bytes": 2949141,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-06-dinosaur-bone-microstructure-uncertainty.png",
+    "sha256": "a430837ff9b5cd5486541206c4b01ba7170cf0d6bc7b0c3ab4ce4094078edf16",
+    "reason": "User requested regeneration after judging the previous cover generic and AI-looking; this version uses a hand-printed intaglio art direction selected from four candidates and breaks the oval contour further to avoid presenting a confirmed cell."
+  },
+  "evidence_boundary": "Conceptual illustration; not a real fossil, specimen, photomicrograph, observation, confirmed red blood cell, or definitive interpretation of the study.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

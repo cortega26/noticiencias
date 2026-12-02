@@ -1,0 +1,43 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-02T14:23:51Z",
+  "article": "src/content/posts/2026-11-06-sangre-fosilizada-de-115-millones-de-anos-hallazgo-en-brasil-y-sus-dudas.md",
+  "base_commit": "92b2c01a8077cb4a0efb92acef5b51e7fda06b3f",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "input_images": [],
+  "prompt": "Create an ORIGINAL editorial science illustration for the cover of a Spanish-language article about a debated claim of preserved dinosaur blood in a fossil. Output a landscape PNG canvas of EXACTLY 1672 pixels wide by 941 pixels high (1672 x 941); preserve this exact pixel size. One clear, quiet natural-history study scene: an invented, anonymous fossil-bone cross-section, not a real specimen, named species, excavation, or photomicrograph. The visual focus is a single small oval microstructure within porous, mineralized bone: its softly muted rust-red center faintly resembles organic material, while irregular charcoal-gray manganese-oxide crystal facets interrupt and partly obscure its outline. Leave the oval's boundary unresolved, with a subtle competing angular mineral contour beside its smoother cell-like contour, so the viewer can see why the interpretation is uncertain. Keep this as one cohesive scene, not labeled panels or a data figure. Refined, credible science-magazine editorial illustration, restrained bone, slate, mineral gray and muted rust palette, natural soft study light, gentle depth, clean composition, painterly scientific detail without photographic realism or stock-art styling. No dinosaur, no blood drops, no intact red blood cells, no scientist, no hands, no microscope screen, no labels, no writing, no letters, no numbers, no arrows, no logos, no watermark, no interface, no grids, no glowing effects, no science-fiction styling, no exaggerated anatomy.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-dinosaur-bone-microstructure-uncertainty.png",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-dinosaur-bone-microstructure-uncertainty.png",
+    "sha256": "a430837ff9b5cd5486541206c4b01ba7170cf0d6bc7b0c3ab4ce4094078edf16",
+    "bytes": 2806828,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-11-06-dinosaur-bone-microstructure-uncertainty.png",
+    "sha256": "a430837ff9b5cd5486541206c4b01ba7170cf0d6bc7b0c3ab4ce4094078edf16",
+    "bytes": 2806828,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-06-this-may-be-the-best-evidence-yet-that-dinosaur-blood-can-fossilize.png",
+    "sha256": "0a51b22ab6bfcab9710b428e646e6e100b27058b3f70ffba4700c3b060614cee",
+    "reason": "The prior AI illustration showed red oval structures with crystalline borders as if they were identified red blood cells; the article describes this interpretation as disputed, and no local generation receipt for the prior image was found in the records consulted."
+  },
+  "evidence_boundary": "Conceptual editorial illustration; not a real fossil, specimen, observation, confirmed blood cell, or definitive interpretation of the study.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

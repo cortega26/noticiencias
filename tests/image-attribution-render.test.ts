@@ -4,7 +4,7 @@ import { loadDistArticle } from './helpers/load-dist-article';
 describe('rendered image attribution', () => {
   it('labels a CC0 dedication and links the image source', () => {
     const $ = loadDistArticle(
-      '2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado'
+      '2026-10-14-ia-crea-proteasas-desde-cero-conservando-solo-el-nucleo-catalitico'
     );
     const caption = $('figcaption').first();
     expect(
@@ -12,7 +12,7 @@ describe('rendered image attribution', () => {
         .find('a')
         .map((_, a) => $(a).attr('href'))
         .get()
-    ).toContain('https://commons.wikimedia.org/wiki/File:Galapagos_Tortoise_Closeup.jpg');
+    ).toContain('https://www.rcsb.org/structure/9YNM');
     const dedication = caption.find('a[href="https://creativecommons.org/publicdomain/zero/1.0/"]');
     expect(dedication.text().trim()).toBe('Dedicación CC0');
     expect(dedication.attr('rel')).toBeUndefined();
