@@ -23,6 +23,7 @@ npm run build             # production build (image derivatives + astro build; r
 npm run test:audit        # Vitest unit tests
 npm run test:coverage     # Vitest with coverage report in reports/coverage/
 npm run test:dist         # dist sanity checks (run after build)
+npm run test:visual       # local Playwright smoke at mobile and desktop widths
 ```
 
 ## Before opening a PR

@@ -1,0 +1,57 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-02T15:50:01Z",
+  "article": "src/content/posts/2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado.md",
+  "base_commit": "92b2c01a8077cb4a0efb92acef5b51e7fda06b3f",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 4,
+  "selected_candidate": 4,
+  "selection_reason": "The tortoise is unmistakable and the bone fragment remains separate; removing the rust motif avoids suggesting that the fragment belongs to this animal.",
+  "input_images": [
+    {
+      "path": "docs/image-rights/originals/2026-12-02-galapagos-tortoise-lineage-print-v2-refinement-input.png",
+      "origin": "Candidate generated earlier in this same task with no external image references; used only for one targeted refinement.",
+      "sha256": "903c8fc4c276d048f24ad3c5519b16cb4aa0e30b153aef6616ee6ebd48133b12"
+    }
+  ],
+  "generation_prompt": "Create an original editorial cover illustration about fragmented ancient DNA helping to place two extinct Galápagos giant-tortoise lineages without reconstructing complete genomes. Landscape PNG, exactly 1672 × 941. Show a generic giant tortoise in a low side view, with its head at the right and the shell cropped by the upper frame. Near the lower left, set apart from the animal, place a small anonymous bone fragment. A short broken branching mark crosses the empty ground between them, ending before it becomes a full tree: incomplete evidence, not an exact phylogeny. Make the tortoise shell the largest shape, but keep the head and foot readable. Human-made 2D reduction woodcut printed on warm ivory paper, uneven carved lines, spare cross-hatching, matte deep olive and charcoal shapes with a single subdued rust branch mark. Visible printmaker's hand, not a simulated antique photograph: flat ink, rough contours, natural paper grain only. Asymmetric framing and a quiet clear focal hierarchy. No tray, laboratory scene, scenery, second animal, DNA helix, data diagram, specimen identity, labels, writing, people, hands, numbers, glossy CGI, photorealism, airbrushed gradients, dramatic lighting, glow, bokeh, watermark, logo, or interface.",
+  "refinement_prompts": [
+    "Refine this original editorial linocut illustration, preserving its 1672 × 941 landscape canvas, tortoise, shell, bone fragment, carved ink style, paper texture, colors, scale, framing, and all other details. Change only the rust-colored broken branch motif: move it into open paper midway between the animal and fragment, leave visible gaps at both ends, and make it point toward neither the tortoise nor the bone. It should read as a detached, incomplete branching mark for uncertain lineage inference, not as a trace connecting this animal to the fragment. Do not add or remove any other element. Keep it a flat hand-printed image with no labels or text.",
+    "Refine this original 2D linocut editorial illustration on the same 1672 × 941 landscape canvas. Preserve the giant tortoise, its pose and shell, the separate small bone fragment, the exact composition, paper, ink, palette, scale, and hand-printed woodcut style. Make one change only: remove the rust-red forked mark in the open ground completely, leaving clean unmarked paper in that space. Do not replace it with another symbol, line, pointer, or ornament. Keep the tortoise and bone visibly separate. Add or remove nothing else, and keep the image free of text."
+  ],
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-galapagos-tortoise-lineage-print-v2.png",
+  "alt_text": "Ilustración generada con IA: grabado de una tortuga gigante de perfil y un fragmento óseo pequeño situado aparte sobre papel claro; no representa los especímenes del estudio.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-galapagos-tortoise-lineage-print-v2.png",
+    "sha256": "7661cdd716892c74390318dd707ae0da70e672d7fea52d0bc0f3e1d57bae4bcf",
+    "bytes": 3023012,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-08-26-galapagos-tortoise-lineage-print-v2.png",
+    "sha256": "7661cdd716892c74390318dd707ae0da70e672d7fea52d0bc0f3e1d57bae4bcf",
+    "bytes": 3023012,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-26-galapagos-tortoise-dna-concept.png",
+    "sha256": "35183502629b6999aadb8f03335a70f21fc44b8b121ebeafbf3a1ab198e2e5db",
+    "reason": "User requested regeneration after judging the previous cover generic and AI-looking; this version uses a hand-printed woodcut art direction selected from four candidates."
+  },
+  "evidence_boundary": "Conceptual illustration; not a studied tortoise, one of the five museum specimens, an exact phylogeny, or a depiction of a reconstructed genome.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

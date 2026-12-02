@@ -54,7 +54,7 @@ Useful local commands:
 - `npm run verify:ci`
 - `npm run test:e2e`
 - `npm run test:e2e:consent`
-- `npm run test:visual`
+- `npm run test:visual` — local Playwright smoke at 375 × 812 and 1280 × 900; set `NOTICIENCIAS_VISUAL_ROUTES` to review selected routes and `NOTICIENCIAS_VISUAL_DIR` to save screenshots.
 - `npm run check:search-budget`
 - `npm run check:image-attributions` — check registered hero-image source hashes and links, and explicit CC BY and CC0 labels.
 

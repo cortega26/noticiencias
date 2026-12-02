@@ -12,8 +12,8 @@ tags:
   - linaje extinto
   - hueso de museo
 excerpt: Un análisis de ADN muy fragmentado sitúa dos linajes extintos de tortugas de Galápagos en su árbol evolutivo, sin reconstruir genomas completos.
-image: ~/assets/images/2026-08-26-galapagos-tortoise-commons-cc0.jpg
-image_alt: 'Tortuga gigante entre hierba. Crédito: Thecodemachine/Wikimedia Commons, CC0; fotografía de archivo sin relación documentada con las muestras del estudio.'
+image: ~/assets/images/2026-08-26-galapagos-tortoise-lineage-print-v2.png
+image_alt: 'Ilustración generada con IA: grabado de una tortuga gigante de perfil y un fragmento óseo pequeño situado aparte sobre papel claro; no representa los especímenes del estudio.'
 source_url: https://news.yale.edu/2026/08/26/reading-giant-tortoise-dna-time-forgot
 refinery_id: '893'
 headlines_variants:

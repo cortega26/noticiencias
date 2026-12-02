@@ -229,3 +229,7 @@ These behaviors exist today and are allowed only as documented compatibility:
 - New route families should keep pathname ownership in `src/config.yaml` and URL generation in shared helpers.
 - New validation or content-policy behavior should live close to schema or content checks, not in rendering components.
 - If a change affects `src/content.config.ts`, `src/config.yaml`, or permalink generation, treat it as a cross-repo contract change with the backend.
+
+## Visual review
+
+`npm run test:visual` runs the local Playwright smoke checks at mobile (375 × 812) and desktop (1280 × 900) sizes. `NOTICIENCIAS_VISUAL_ROUTES` selects origin-relative paths for a focused review; `NOTICIENCIAS_VISUAL_DIR` saves the screenshots. See `docs/VISUAL_QUALITY_PROCESS.md` for the comparison loop and `docs/VISUAL_QUALITY_LOG.md` for completed iterations.

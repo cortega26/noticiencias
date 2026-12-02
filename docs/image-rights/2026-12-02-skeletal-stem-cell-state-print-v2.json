@@ -1,0 +1,48 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-02T17:37:23Z",
+  "article": "src/content/posts/2026-11-06-las-celulas-madre-de-tus-huesos-pueden-elegir-su-rol-para-repararse.md",
+  "base_commit": "92b2c01a8077cb4a0efb92acef5b51e7fda06b3f",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 4,
+  "selected_candidate": 4,
+  "selection_reason": "The printmaking keeps the cellular form central and the dashed paths incomplete; the result shows a proposed model without implying a proven lineage or a therapy in people.",
+  "input_images": [],
+  "generation_prompt": "Create an original editorial science-magazine cover about a preliminary mouse study proposing that skeletal stem cells can shift functional state in response to their environment. Landscape PNG, exactly 1672 × 941. Show one small, anonymous progenitor cell within a quiet bone-marrow cavity framed by a few pale trabecular-bone forms. From the cell, two short, incomplete carved paths approach distinct simple tissue forms: one bone-like, one cartilage-like. Keep the paths broken and non-arrow-shaped so they read as a proposed, still-unresolved model, not a proven route or treatment. Make the cell the clear focal point; keep the bone and cartilage forms secondary and readable at thumbnail size. Original 2D hand-cut linocut / relief-print illustration on warm ivory paper: crisp uneven carved lines, sparse cross-hatching, flat matte charcoal, muted indigo, pale bone and a restrained rust-red accent. Clearly handmade printmaking, graphic and editorial, asymmetric composition, generous negative space, natural paper grain. No glowing or luminous cell, no halos, no gradients, no 3D or glossy rendering, no photorealistic micrograph, no nucleus or organelles, no labels, text, letters, symbols, numbers, diagrams, arrows, grids, microscope, laboratory, people, hands, watermark, logo, or interface. This is a conceptual illustration, not a real sample, observed cell, human experiment, or medical treatment.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-skeletal-stem-cell-state-print-v2.png",
+  "alt_text": "Ilustración generada con IA: grabado conceptual con una célula rojiza en una cavidad ósea y dos trazos discontinuos hacia formas de hueso y cartílago. No representa células observadas ni un tratamiento en personas.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-skeletal-stem-cell-state-print-v2.png",
+    "sha256": "051bd5af6d41c867144ae08f7788f62c296e633aabdc889d289952711447402e",
+    "bytes": 3414493,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-11-06-skeletal-stem-cell-state-print-v2.png",
+    "sha256": "051bd5af6d41c867144ae08f7788f62c296e633aabdc889d289952711447402e",
+    "bytes": 3414493,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-06-a-dynamic-stem-cell-state-links-environmental-cues-to-skeletal-and-regenerative-fates.png",
+    "sha256": "b5ccd2f4c4db564a35e6c3f30adf6dff8d334a3d4dbda6266c37ba7a637fa3b7",
+    "reason": "The previous AI-generated cover used glossy glowing cells. The user requested a less generic, less AI-looking style; this hand-printed relief illustration was selected from four variants and keeps the preliminary model unresolved."
+  },
+  "evidence_boundary": "Conceptual illustration only; it does not show an observed cell, real sample, traced lineage, human experiment, proven regenerative pathway, or treatment. The article describes a preliminary preprint based mainly on mice without peer review.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

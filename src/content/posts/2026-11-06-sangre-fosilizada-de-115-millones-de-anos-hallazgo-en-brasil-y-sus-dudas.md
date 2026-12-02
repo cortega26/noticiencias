@@ -12,8 +12,8 @@ tags:
   - brasil
   - cretacico
 excerpt: 'Estructuras microscópicas con química de hemo en un dinosaurio brasileño reabren el debate: ¿es la evidencia más antigua de sangre fosilizada o otra falsa alarma mineral?'
-image: ~/assets/images/2026-11-06-this-may-be-the-best-evidence-yet-that-dinosaur-blood-can-fossilize.png
-image_alt: 'Ilustración generada con IA: Ilustración científica: sección transversal de un canal vascular en hueso fosilizado con elipsoides rojas encapsuladas en cristales gris oscuro de hausmannita'
+image: ~/assets/images/2026-11-06-dinosaur-bone-uncertainty-print-v2.png
+image_alt: 'Ilustración generada con IA: una sección ósea conceptual contiene una forma rojiza irregular parcialmente oculta por facetas minerales oscuras; no identifica una célula ni reproduce una muestra real.'
 source_url: https://sciencenews.org/article/evidence-dinosaur-blood-fossilize
 refinery_id: '6157'
 headlines_variants:

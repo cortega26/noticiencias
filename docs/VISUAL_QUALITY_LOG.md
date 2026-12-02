@@ -1,0 +1,56 @@
+# Registro de iteraciones visuales
+
+Una entrada por ciclo completado. Registrar también los empates y retrocesos para no repetirlos como si fueran progreso.
+
+## 2026-12-02 — portada de una noticia retirada
+
+- **Resultado:** la exploración visual de una portada sobre una estrella fue desplazada cuando la auditoría editorial retiró la nota de la rama principal antes de preparar este PR. No se incluye la nueva portada ni su recibo en esta entrega; el artículo y su imagen no se reintroducen.
+- **Límite:** una propuesta visual local para contenido retirado no es una mejora vigente del sitio.
+
+## 2026-12-02 — tres portadas científicas activas
+
+- **Rutas y tamaños:** artículo sobre ADN antiguo de tortuga, células madre esqueléticas y microestructuras óseas debatidas, a 375 × 812 y 1280 × 900.
+- **Problemas observados:** la foto de tortuga no acreditaba claramente la relación entre el animal y los especímenes; la imagen anterior del fósil mostraba glóbulos rojos definidos pese a la interpretación debatida; la imagen anterior de células madre se sustituyó por una composición más específica que mantiene visible el carácter preliminar.
+- **Decisiones:** se eligió un grabado de tortuga con un fragmento apartado y sin conectores; un grabado óseo con la forma rojiza parcialmente oculta por minerales; y un grabado celular con trazos discontinuos hacia formas de hueso y cartílago. Las tres candidatas finales son originales, conceptuales y no representan especímenes ni datos observados.
+- **Evidencia:** smoke dirigido de los tres artículos: 6 de 6 combinaciones ruta/viewport aprobadas. Capturas móviles y de escritorio en [`docs/visual-evidence/2026-12-02/`](visual-evidence/2026-12-02/); recibos con prompts, hashes y límites en `docs/image-rights/`.
+- **Límites:** no hay aprobación del titular, revisión científica independiente ni despliegue o comprobación en producción. Las portadas de notas retiradas por la auditoría editorial quedan fuera de este cambio.
+
+## 2026-12-02 — tema con una sola historia
+
+- **Rutas y tamaños:** `/categorias/tecnologia/` y `/temas/materia-oscura/`, a 375 × 812 y 1280 × 900.
+- **Problema observado:** el tema con una sola historia usaba la fila compacta: miniatura de 96 px en móvil y columna de texto estrecha, aunque el resultado único puede ocupar el espacio principal de la página.
+- **Iteración:** en capturas comparables, se cambió a la variante `lead` solo cuando `page.total === 1`; los temas con varias historias mantienen la variante `row`. La categoría de control no cambió.
+- **Decisión:** conservar el cambio. En móvil, la imagen pasa a ancho completo y el titular y la fuente disponen de más espacio; en escritorio, imagen y texto forman una entrada destacada. El control de categoría conserva su jerarquía anterior.
+- **Evidencia:** comparación antes/después archivada en [`docs/visual-evidence/2026-12-02/`](visual-evidence/2026-12-02/), a móvil y escritorio. El smoke dirigido de esta ruta y reporte pasó sus 4 combinaciones; el smoke completo pasó 16.
+- **Límites:** la comparación manual cubre un tema de una historia y una categoría de control; las páginas temáticas con varias historias conservan su diseño y requieren una futura inspección visual representativa. No hay despliegue ni verificación en Producción.
+
+## 2026-12-02 — búsqueda, estado inicial
+
+- **Rutas y tamaños:** `/buscar/`, a 375 × 812 y 1280 × 900.
+- **Problema observado:** no apareció un problema concreto de jerarquía, lectura o ajuste entre anchos. El espacio bajo el formulario deja aire antes del pie, sin ocultar instrucciones ni contenido necesario.
+- **Iteración:** se revisaron las capturas existentes y no se introdujo una propuesta cosmética sin una mejora clara.
+- **Decisión:** conservar la versión actual. En escritorio, el campo y el botón forman una fila proporcionada; en móvil, el botón ocupa el ancho y el orden sigue siendo evidente.
+- **Evidencia:** smoke visual completo: 16 combinaciones de ruta/viewport aprobadas en la ejecución registrada para esta rama.
+- **Límites:** la revisión manual se centró en el estado inicial sin consulta; no se rediseñaron los resultados ni se hizo despliegue o comprobación en Producción.
+
+## 2026-12-02 — formulario de reporte más visible
+
+- **Rutas y tamaños:** `/reportar-problema/`, a 375 × 812 y 1280 × 900.
+- **Problema observado:** en móvil, varias listas informativas empujaban el formulario fuera de la primera vista; en escritorio, el bloque inicial dejaba vacía la mitad derecha.
+- **Iteración:** el formulario pasó a la segunda columna junto a la explicación de qué ocurre tras un reporte. En móvil, queda debajo de esa explicación y de la promesa de privacidad. La primera captura detectó además que el texto inicial del selector se cortaba; se acortó a «Selecciona el tipo de problema», sin cambiar opciones ni lógica.
+- **Decisión:** conservar la disposición. El selector ya aparece antes de las listas de criterios en móvil y el formulario aprovecha el espacio de escritorio, manteniendo visible el contexto de privacidad.
+- **Evidencia:** comparación antes/después archivada en [`docs/visual-evidence/2026-12-02/`](visual-evidence/2026-12-02/), a móvil y escritorio. El smoke dirigido de esta ruta y el formulario pasó sus 4 combinaciones; el smoke completo pasó 16.
+- **Límites:** no se cambió el flujo de envío; la comprobación fue local, sin despliegue ni validación en Producción.
+
+## 2026-12-02 — revisión institucional, sin cambio
+
+- **Rutas y tamaños:** `/nosotros/`, `/metodologia/`, `/transparencia/`, `/privacidad/`, `/terminos/`, `/newsletter/` y `/recursos/detector-de-hype/`, a 375 × 812 y 1280 × 900.
+- **Problema observado:** no apareció un fallo concreto de lectura, jerarquía o adaptación. Los títulos y el ancho de texto sostienen una lectura continua; RSS ofrece dos acciones claras y el pie queda después del contenido.
+- **Iteración:** no se propuso un rediseño sin evidencia de mejora.
+- **Decisión:** conservar las páginas actuales.
+- **Evidencia:** smoke dirigido: 14 combinaciones de ruta/viewport aprobadas en la revisión local.
+- **Límites:** revisión visual local de las primeras vistas en ambos anchos; no hubo despliegue ni comprobación en Producción.
+
+## Validación de la rama aislada
+
+`npm run lint`, `npm run typecheck`, `npm run validate:content`, `npm run build`, `npm run test:dist`, `npm run test:audit` y `npm run test:visual` pasaron sobre el `main` actualizado. El build generó 397 páginas; `test:dist` verificó 419 archivos; Vitest pasó 101 archivos y 1052 pruebas; el smoke general pasó 16 combinaciones de ruta/viewport. Los cambios visuales también pasaron los 4 checks dirigidos de formulario/listado y los 6 de artículos. Sin despliegue ni comprobación en Producción.
