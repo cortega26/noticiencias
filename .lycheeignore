@@ -18,13 +18,11 @@ ipcc\.ch
 # UNEP's document repository answers 403 to non-browser/runner clients; the
 # record is public in a browser.
 wedocs\.unep\.org
-# APS DOIs resolve to journals.aps.org, which answers 403 to runner IPs; the DOI
-# is the canonical, permanent identifier of the source.
-doi\.org/10\.1103
-# PNAS DOIs (10.1073) resolve to www.pnas.org, which answers 403 to runner IPs
-# (verified 2026-12-03 for 10.1073/pnas.2620731123); the DOI is the canonical,
-# permanent identifier and the paper page is public in a browser.
-doi\.org/10\.1073
+# DOIs (all prefixes). Publishers (APS, PNAS, Science, Cell...) answer 403 to
+# runner IPs after the doi.org redirect. Since backend plan 228 a DOI is cited
+# only after Crossref confirms it exists, which is a stronger check than a
+# runner GET; the DOI is the canonical, permanent identifier of the source.
+^https?://(dx\.)?doi\.org/10\.
 pnas\.org
 
 # Specific sources returned 403 to the GitHub runner on 2026-11-03. These
