@@ -62,7 +62,7 @@ social:
   id: 38e39d623fe46510d2feda8d632e4d64f49399acd155424bcbcaa15ec2adbc6a
 ---
 
-Para enseñar a una inteligencia artificial cómo funciona el clima del planeta, la estrategia tradicional consistía en mostrarle caminos previsibles, estables y perfectamente realistas. Un estudio del Instituto Tecnológico de Massachusetts (MIT, por sus siglas en inglés), publicado en la revista *PNAS*, propone lo contrario: someter al sistema a sacudidas artificiales e irreales de dióxido de carbono y metano para entrenar emuladores climáticos más robustos con menos simulaciones.
+Para enseñar a una inteligencia artificial cómo funciona el clima del planeta, la estrategia tradicional consistía en mostrarle caminos previsibles, estables y perfectamente realistas. Un estudio del Instituto Tecnológico de Massachusetts (MIT, por sus siglas en inglés), publicado en la revista _PNAS_, propone lo contrario: someter al sistema a sacudidas artificiales e irreales de dióxido de carbono y metano para entrenar emuladores climáticos más robustos con menos simulaciones.
 
 Las simulaciones climáticas tradicionales basadas en la física requieren meses de cálculo en supercomputadoras para procesar un solo escenario. Aunque los modelos de aprendizaje automático (una rama de la inteligencia artificial que permite a los sistemas aprender de los datos) pueden imitar esos resultados en segundos para ayudar a planificar redes eléctricas o políticas agrícolas, su entrenamiento representaba un cuello de botella monumental.
 
