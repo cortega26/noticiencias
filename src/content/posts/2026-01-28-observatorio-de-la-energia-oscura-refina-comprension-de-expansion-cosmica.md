@@ -13,8 +13,8 @@ tags:
   - energia oscura
   - universo
   - expansion cosmica
-image: ~/assets/images/2026-01-28-abell-2813-hubble-nasa.jpg
-image_alt: 'El cúmulo Abell 2813 visto por Hubble, con arcos de lente gravitacional fuerte. Crédito: NASA, ESA y D. Cole; imagen de archivo, no son datos del análisis DES de lentes débiles.'
+image: '~/assets/images/2026-12-02-des-survey-catalog-sample.png'
+image_alt: 'Ilustración generada con IA: una lupa sobre una carta celeste impresa revela varias galaxias entre muchas más.'
 source_url: https://livescience.com/physics-mathematics/dark-energy/the-dream-has-come-true-standard-model-of-cosmology-holds-up-in-massive-6-year-study-of-the-universe-with-one-big-caveat
 series: Espacio
 refinery_id: '279'

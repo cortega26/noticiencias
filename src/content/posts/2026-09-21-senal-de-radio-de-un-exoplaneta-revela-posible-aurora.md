@@ -11,8 +11,8 @@ tags:
   - meerkat
   - beta pictoris
 excerpt: Un preprint basado en observaciones de MeerKAT localiza emisiones de radio en Beta Pictoris b y propone un origen auroral; la interpretación aún debe confirmarse.
-image: ~/assets/images/2026-09-21-exoplanet-radio-aurora-original.webp
-image_alt: 'Ilustración generada con IA de un planeta gigante gaseoso con una aurora violeta en el polo y una estrella distante.'
+image: '~/assets/images/2026-12-02-beta-pictoris-possible-aurora.png'
+image_alt: 'Dos vistas conceptuales de un planeta gaseoso genérico: una sin brillo polar y otra con un arco tenue e incompleto; no es una observación directa.'
 source_url: https://arxiv.org/abs/2609.16720
 refinery_id: '2955'
 headlines_variants:

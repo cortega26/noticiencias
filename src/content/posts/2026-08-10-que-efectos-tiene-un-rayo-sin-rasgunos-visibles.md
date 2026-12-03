@@ -12,8 +12,8 @@ tags:
   - riesgo
   - sobreviviente
 excerpt: Un impacto de rayo puede causar lesiones graves aunque no se aprecien marcas externas. Las recomendaciones oficiales explican cómo buscar refugio y pedir ayuda.
-image: ~/assets/images/2026-08-10-lightning-milan-nasa.jpg
-image_alt: Tormenta eléctrica sobre Milán fotografiada desde la Estación Espacial Internacional en 2025. Crédito NASA/Nichole Ayers; imagen de archivo.
+image: '~/assets/images/2026-12-02-lightning-hidden-effects.png'
+image_alt: 'Ilustración generada con IA: una silueta humana intacta muestra líneas internas junto a un rayo esquemático.'
 source_url: https://theconversation.com/lightning-strikes-kill-thousands-globally-each-year-but-for-those-who-survive-the-storm-is-far-from-over-286721
 refinery_id: '504'
 headlines_variants:

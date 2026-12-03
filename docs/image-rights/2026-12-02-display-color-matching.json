@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T04:01:01Z",
+  "article": "src/content/posts/2026-10-29-un-rojo-no-es-igual-para-todos-como-apple-busca-un-color-universal.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "La comparación entre dos parches rojos muestra el objetivo de igualación entre pantallas sin sugerir una adaptación individual de la visión ni una medición con un aparato externo. Elimina la marca y la interfaz ajenas al artículo presentes en la foto anterior.",
+  "candidate_comparison": "La candidata 1 muestra dos pantallas sin marca y solo dos muestras de rojo, con una diferencia visible y sin dispositivos o interfaces. La candidata 2 añade una tarjeta gris física que podría sugerir un accesorio de calibración no descrito en el artículo. Se elige la candidata 1 por sencillez y precisión del concepto.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Represent a screen-calibration feature that aims to improve consistency between displays, without suggesting it adapts color to each person's eyes or makes all perception identical.\nScene/backdrop: Quiet neutral studio background.\nSubject: Two simple unbranded display panels side by side, each showing one plain red color patch; the two patches are close in hue but visibly not perfectly identical.\nStyle/medium: Minimal editorial cut-paper illustration with restrained graphite outlines and warm red pigments, tactile paper, no polished product render.\nComposition/framing: Straight-on balanced pairing with broad negative space; the two red patches are the clear focal point.\nLighting/mood: Calm, technical, and accessible.\nConstraints: No text, letters, numbers, logos, brands, devices for measuring light, people, eyes, color charts, interface, grid, watermark, or claim that colors become universally identical.",
+      "sha256": "fbd15e27c5807c730aae82d142bf7ef2460e478d87d2d879f32e658c127dee63"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show two unbranded screens being compared for red-color consistency, with the feature's goal distinguished from universal color perception.\nScene/backdrop: An uncluttered side-angle desktop in soft studio light.\nSubject: Two thin, unbranded display screens showing the same plain red square; one screen's red is slightly warmer, while a neutral gray card sits between them. No measuring tool is present.\nStyle/medium: Fine editorial gouache and colored pencil with realistic screen materials, subdued graphite and cream, controlled red accent.\nComposition/framing: Asymmetric perspective, both screen faces visible and their red patches easy to compare at small size.\nLighting/mood: Thoughtful, neutral, and clear.\nConstraints: No text, letters, numbers, logos, brands, colorimeter, person, eyes, screen interface, chart, grid, watermark, glowing effects, or implication that the feature adjusts each viewer's individual vision.",
+      "sha256": "2a15fa16d9117ad03c0356b1499832c0ddc5a170300fb815d9db02d15722163a"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Represent a screen-calibration feature that aims to improve consistency between displays, without suggesting it adapts color to each person's eyes or makes all perception identical.\nScene/backdrop: Quiet neutral studio background.\nSubject: Two simple unbranded display panels side by side, each showing one plain red color patch; the two patches are close in hue but visibly not perfectly identical.\nStyle/medium: Minimal editorial cut-paper illustration with restrained graphite outlines and warm red pigments, tactile paper, no polished product render.\nComposition/framing: Straight-on balanced pairing with broad negative space; the two red patches are the clear focal point.\nLighting/mood: Calm, technical, and accessible.\nConstraints: No text, letters, numbers, logos, brands, devices for measuring light, people, eyes, color charts, interface, grid, watermark, or claim that colors become universally identical.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show two unbranded screens being compared for red-color consistency, with the feature's goal distinguished from universal color perception.\nScene/backdrop: An uncluttered side-angle desktop in soft studio light.\nSubject: Two thin, unbranded display screens showing the same plain red square; one screen's red is slightly warmer, while a neutral gray card sits between them. No measuring tool is present.\nStyle/medium: Fine editorial gouache and colored pencil with realistic screen materials, subdued graphite and cream, controlled red accent.\nComposition/framing: Asymmetric perspective, both screen faces visible and their red patches easy to compare at small size.\nLighting/mood: Thoughtful, neutral, and clear.\nConstraints: No text, letters, numbers, logos, brands, colorimeter, person, eyes, screen interface, chart, grid, watermark, glowing effects, or implication that the feature adjusts each viewer's individual vision.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-display-color-matching.png",
+  "alt_text": "Ilustración conceptual de dos pantallas sin marca con parches rojos ligeramente distintos; no muestra una interfaz ni la función de Apple.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-display-color-matching.png",
+    "sha256": "fbd15e27c5807c730aae82d142bf7ef2460e478d87d2d879f32e658c127dee63",
+    "bytes": 2890197,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-display-color-matching.png",
+    "sha256": "fbd15e27c5807c730aae82d142bf7ef2460e478d87d2d879f32e658c127dee63",
+    "bytes": 2890197,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-29-calibracion-color-friedrich-haag.jpg",
+    "sha256": "61a616e928a09bb1e9dc121ac9b264c09160d87973e8681f5ddf076e4df4b861",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Las pantallas y los parches son genéricos y conceptuales; no representan hardware, software o interfaz de Apple CMF 2026. La imagen no afirma que las pantallas queden idénticas o que el sistema adapte la imagen a la visión individual.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

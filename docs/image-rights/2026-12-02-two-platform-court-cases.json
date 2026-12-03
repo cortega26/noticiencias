@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:03:46Z",
+  "article": "src/content/posts/2026-03-27-el-error-de-redondeo-que-esconde-el-verdadero-terremoto-legal-para-meta-y-youtube.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 coloca un teléfono neutro entre dos expedientes separados, una escena sencilla que conecta plataformas digitales con los dos procesos distintos del artículo. La candidata 2 es más simétrica y sus dos puertas judiciales pueden sugerir una comparación teatral o un veredicto binario. La portada anterior mostraba solo el edificio de un tribunal concreto, así que la nueva cubre mejor ambos casos sin representar su desenlace.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "cf8b405e1b03046924c8ab11bf3c07834d240a5019acde3f26ac95b3ad3642e5",
+      "assessment": "Seleccionada: dos expedientes diferenciados y un teléfono neutro; no sugiere cuál caso prevalece."
+    },
+    "candidate_2": {
+      "sha256": "249d11d55960887c461218120bea155b2027a153baa49f5a39ca176858e2f0e6",
+      "assessment": "Rechazada: dos portales demasiado simétricos hacen que la imagen parezca una elección entre dos veredictos."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial illustration for a Spanish explainer comparing two separate US court cases about the design and safety of large social platforms, one state action and one individual lawsuit, both decisions appealable. Landscape 16:9, 1672 × 941 pixels. On a quiet wooden legal desk, two distinct closed case folders lie apart and parallel; a single blank, screen-off smartphone sits between them, its reflection divided across the gap. The folders are plain and contain no readable marks. One is thicker, one slim, but neither is foregrounded as the final universal verdict. Restrained colored-pencil and ink illustration, warm paper, walnut and slate-blue, soft daylight, strong clear composition. Conceptual still life, not an actual court record or product. No gavel, scales, logos, brand marks, text, letters, labels, numbers, interface, people, faces, minors, violence, watermark, neon, bokeh or glossy 3D.",
+      "sha256": "cf8b405e1b03046924c8ab11bf3c07834d240a5019acde3f26ac95b3ad3642e5",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial legal-science illustration about two different lawsuits examining social-media platform safety and design, with outcomes that do not automatically decide other cases. Wide 16:9, 1672 × 941 pixels. A simple paper-cut model shows two small, separate courthouse doorways on a pale table, each opening onto its own blank case folder; a tiny plain black phone rests only at the center foreground between them. The two court forms are clearly separate, no connecting arrow and no winning side. Editorial gouache and architectural pencil, muted limestone, dusty terracotta and dark blue, soft natural studio light, calm and legible at thumbnail size. Entire scene is symbolic, not a reconstruction of a real courthouse, court proceeding, person, or device. No text, letters, labels, numbers, seals, logos, brands, interface, gavel, scales, people, faces, watermark, neon, bokeh or glossy CGI.",
+      "sha256": "249d11d55960887c461218120bea155b2027a153baa49f5a39ca176858e2f0e6",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial illustration for a Spanish explainer comparing two separate US court cases about the design and safety of large social platforms, one state action and one individual lawsuit, both decisions appealable. Landscape 16:9, 1672 × 941 pixels. On a quiet wooden legal desk, two distinct closed case folders lie apart and parallel; a single blank, screen-off smartphone sits between them, its reflection divided across the gap. The folders are plain and contain no readable marks. One is thicker, one slim, but neither is foregrounded as the final universal verdict. Restrained colored-pencil and ink illustration, warm paper, walnut and slate-blue, soft daylight, strong clear composition. Conceptual still life, not an actual court record or product. No gavel, scales, logos, brand marks, text, letters, labels, numbers, interface, people, faces, minors, violence, watermark, neon, bokeh or glossy 3D.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original editorial legal-science illustration about two different lawsuits examining social-media platform safety and design, with outcomes that do not automatically decide other cases. Wide 16:9, 1672 × 941 pixels. A simple paper-cut model shows two small, separate courthouse doorways on a pale table, each opening onto its own blank case folder; a tiny plain black phone rests only at the center foreground between them. The two court forms are clearly separate, no connecting arrow and no winning side. Editorial gouache and architectural pencil, muted limestone, dusty terracotta and dark blue, soft natural studio light, calm and legible at thumbnail size. Entire scene is symbolic, not a reconstruction of a real courthouse, court proceeding, person, or device. No text, letters, labels, numbers, seals, logos, brands, interface, gavel, scales, people, faces, watermark, neon, bokeh or glossy CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-two-platform-court-cases.png",
+  "alt_text": "Ilustración generada con IA: un teléfono sin pantalla visible entre dos expedientes judiciales cerrados.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-two-platform-court-cases.png",
+    "sha256": "cf8b405e1b03046924c8ab11bf3c07834d240a5019acde3f26ac95b3ad3642e5",
+    "bytes": 3577178,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-two-platform-court-cases.png",
+    "sha256": "cf8b405e1b03046924c8ab11bf3c07834d240a5019acde3f26ac95b3ad3642e5",
+    "bytes": 3577178,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-03-27-complejo-judicial-santa-fe-allens.jpg",
+    "sha256": "6c3d85105aa90a3495273f11a4e4e31ad5e6113f77d28c5748d9064d000f2f16",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Bodegón conceptual de dos procesos judiciales separados y un dispositivo genérico. No muestra documentos reales, una empresa identificable ni el resultado de los casos.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

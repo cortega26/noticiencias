@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:59:33Z",
+  "article": "src/content/posts/2026-02-16-un-agujero-negro-se-forma-sin-explotar-una-estrella-masiva.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La primera candidata muestra con claridad una estrella central y dos interpretaciones alternativas en láminas separadas, sin decidir entre ellas. La segunda resulta visualmente ambigua y su gran envoltura oscura puede parecer un remanente confirmado. Frente a la vieja estrella genérica sobre fondo espacial, la primera relaciona la cubierta con el debate del artículo.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "e76dfc40cf58be790125f24cb10dbfffbd43603d99f687781214798ca06c6f23",
+      "assessment": "Seleccionada: estrella central dibujada con dos láminas translúcidas y esquemas alternativos de envoltura, ambos con igual peso."
+    },
+    "candidate_2": {
+      "sha256": "84ce6b91c75cceb4223b053fb591b7c02257aabb3997f1ce7c5e9ee8033843d1",
+      "assessment": "Rechazada: una envoltura oscura domina la composición y puede sugerir un remanente ya observado."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial science cover about a distant supergiant star in Andromeda that faded in visible light while infrared emission remains, with a proposed failed-supernova collapse and a competing dust or merger interpretation still debated. Landscape 16:9, exactly 1672 × 941 pixels. On an open cream field notebook, a single restrained charcoal-and-ochre drawing of a star sits beneath two translucent tracing-paper overlays: one overlay sketches an inward-curving outer envelope, the other a broad irregular dust veil around a still-present star. Neither overlay is darker or more emphatic. The real page has no writing. Quiet graphite, muted rust red, warm gray and a little slate-blue, natural study light, tactile pencil and wash, crisp central focal point with a clear thumbnail read. Conceptual comparison only; the star and both diagrams are invented and do not show the actual object, a confirmed black hole, or telescope data. No words, letters, labels, numbers, symbols, logos, watermark, face, glowing particles, neon, hologram, sci-fi, dramatic explosion, bokeh, glossy CGI or generic starfield.",
+      "sha256": "e76dfc40cf58be790125f24cb10dbfffbd43603d99f687781214798ca06c6f23",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: an original editorial astronomy cover for a Spanish explainer about a dimmed supergiant in Andromeda whose remaining infrared light has competing interpretations. Wide 16:9, 1672 × 941 pixels. In a quiet dark-blue night sky, a small muted amber star is seen through a broad, uneven, semi-opaque dust veil; the veil leaves a second faint pencil-outline of the star visible just beside it, like two possible readings of the same faint source. Use hand-cut paper shapes and restrained pastel, deep navy, charcoal and burnt sienna, soft natural contrast and a strong compact center. The scene must feel like an editorial diagram on a dark paper surface, not a photorealistic deep-space scene. It is conceptual: no observed remnant or confirmed black hole is shown. No telescope, explosion, accretion disk, text, letters, labels, numbers, symbols, logos, watermark, bright glow, luminous particles, neon, hologram, sci-fi, bokeh or glossy 3D.",
+      "sha256": "84ce6b91c75cceb4223b053fb591b7c02257aabb3997f1ce7c5e9ee8033843d1",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial science cover about a distant supergiant star in Andromeda that faded in visible light while infrared emission remains, with a proposed failed-supernova collapse and a competing dust or merger interpretation still debated. Landscape 16:9, exactly 1672 × 941 pixels. On an open cream field notebook, a single restrained charcoal-and-ochre drawing of a star sits beneath two translucent tracing-paper overlays: one overlay sketches an inward-curving outer envelope, the other a broad irregular dust veil around a still-present star. Neither overlay is darker or more emphatic. The real page has no writing. Quiet graphite, muted rust red, warm gray and a little slate-blue, natural study light, tactile pencil and wash, crisp central focal point with a clear thumbnail read. Conceptual comparison only; the star and both diagrams are invented and do not show the actual object, a confirmed black hole, or telescope data. No words, letters, labels, numbers, symbols, logos, watermark, face, glowing particles, neon, hologram, sci-fi, dramatic explosion, bokeh, glossy CGI or generic starfield.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: an original editorial astronomy cover for a Spanish explainer about a dimmed supergiant in Andromeda whose remaining infrared light has competing interpretations. Wide 16:9, 1672 × 941 pixels. In a quiet dark-blue night sky, a small muted amber star is seen through a broad, uneven, semi-opaque dust veil; the veil leaves a second faint pencil-outline of the star visible just beside it, like two possible readings of the same faint source. Use hand-cut paper shapes and restrained pastel, deep navy, charcoal and burnt sienna, soft natural contrast and a strong compact center. The scene must feel like an editorial diagram on a dark paper surface, not a photorealistic deep-space scene. It is conceptual: no observed remnant or confirmed black hole is shown. No telescope, explosion, accretion disk, text, letters, labels, numbers, symbols, logos, watermark, bright glow, luminous particles, neon, hologram, sci-fi, bokeh or glossy 3D.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-andromeda-fading-star-debate.png",
+  "alt_text": "Ilustración generada con IA: una estrella dibujada entre dos láminas translúcidas con distintos esquemas de su envoltura.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-andromeda-fading-star-debate.png",
+    "sha256": "e76dfc40cf58be790125f24cb10dbfffbd43603d99f687781214798ca06c6f23",
+    "bytes": 2961530,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-andromeda-fading-star-debate.png",
+    "sha256": "e76dfc40cf58be790125f24cb10dbfffbd43603d99f687781214798ca06c6f23",
+    "bytes": 2961530,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-02-16-fading-star-concept-original.webp",
+    "sha256": "2f85cf4b9bb997f7ab0de8b9ce530ec45c0106104cb5c1237e0149a6e153a89a",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual de dos interpretaciones del desvanecimiento y la emisión infrarroja. No representa M31-2014-DS1, un agujero negro confirmado ni datos de telescopio.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

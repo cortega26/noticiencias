@@ -11,8 +11,8 @@ tags:
   - 'arqueología'
   - 'historia antigua'
   - 'caza'
-image: '~/assets/images/2026-01-23-brazil-bone-harpoon-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de dos arpones de hueso prehistóricos sobre una roca.'
+image: '~/assets/images/2026-12-02-brazil-whale-bone-inference.png'
+image_alt: 'Ilustración generada con IA: tres fragmentos óseos en una bandeja clara y una ballena bajo el agua, vinculados por una línea discontinua.'
 source_url: 'https://livescience.com/archaeology/some-of-the-oldest-harpoons-ever-found-reveal-indigenous-people-in-brazil-were-hunting-whales-5-000-years-ago'
 refinery_id: '107'
 headlines_variants:

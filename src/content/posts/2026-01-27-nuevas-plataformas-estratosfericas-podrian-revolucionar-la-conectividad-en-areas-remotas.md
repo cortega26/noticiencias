@@ -10,8 +10,8 @@ tags:
   - 'conectividad por satélite'
   - dirigibles estratosféricos
   - 'acceso a internet'
-image: '~/assets/images/2026-01-27-haps-airship-concept-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de un dirigible imaginario sobre las nubes; no representa un vehículo ni un vuelo real.'
+image: '~/assets/images/2026-12-02-high-altitude-platform.png'
+image_alt: 'Ilustración generada con IA: un avión no tripulado de alas largas cruza sobre un valle montañoso con una antena en una loma.'
 source_url: 'https://technologyreview.com/2026/01/27/1131780/stratospheric-internet-take-off/'
 refinery_id: '432'
 headlines_variants:

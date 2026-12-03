@@ -12,8 +12,8 @@ tags:
   - artemis ii
   - exploración espacial
   - telemedicina
-image: ~/assets/images/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.jpg
-image_alt: Lanzamiento de Artemis II desde el Complejo 39B del Centro Espacial Kennedy. Foto de Joel Kowsky/NASA.
+image: '~/assets/images/2026-12-02-artemis-ii-optical-link.png'
+image_alt: 'Ilustración generada con IA: una cápsula espacial se comunica mediante una línea fina con un telescopio sobre la Tierra.'
 source_url: https://news.mit.edu/2026/lincoln-laboratory-laser-communications-terminal-launches-artemis-ii-0402
 series: 'Espacio'
 refinery_id: Lincoln Laboratory laser communications terminal launches on historic Artemis II moon mission

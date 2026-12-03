@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:41:24Z",
+  "article": "src/content/posts/2026-09-05-un-robot-humanoide-corrio-mas-rapido-que-usain-bolt.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "La pista separada para cada figura mantiene visible que son categorías distintas y permite entender de inmediato la comparación del artículo. Ambas figuras son genéricas, no sugieren que hayan competido entre sí y sustituyen una imagen anterior centrada solo en un robot de aspecto fotográfico.",
+  "candidate_comparison": "La candidata 1 muestra una persona y un robot en carriles visualmente separados, con ambas siluetas legibles y sin indicar un ganador. La candidata 2 intenta mostrar solo los pies, pero el pie mecánico aparece con una forma confusa y recortada. Se elige la candidata 1 por claridad y vínculo más directo con la comparación entre récords.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Compare a humanoid robot sprint with a human athletics record while making clear visually that they are different categories and conditions, not one shared race.\nScene/backdrop: Two parallel but separate running surfaces divided by a quiet strip of neutral ground; no recognizable stadium or event.\nSubject: On one lane, a generic faceless human sprinter in plain clothing; on the other, a generic unbranded humanoid robot. Show them in balanced profile, both moving, without indicating which finished first.\nStyle/medium: Tactile editorial screenprint and colored pencil, restrained brick red, slate, cream, credible athletic and mechanical proportions, no glossy sci-fi finish.\nComposition/framing: Side-on wide composition with a strong visual separation between the human lane and robot lane; both silhouettes remain legible at thumbnail size.\nLighting/mood: Natural daylight, analytical rather than triumphant.\nConstraints: No recognizable person, facial detail, text, numbers, labels, logos, brands, medals, trophy, finish result, collision, damage, or exact robot design. Do not imply identical rules, conditions, or a shared official race.",
+      "sha256": "76233f31a4361169f667ee781ad480743245b741c015195f02ba65c4ed7104fa"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show that a robot sprint time and a human athletics record belong to separate categories and cannot be treated as an identical competition.\nScene/backdrop: Quiet close-up of two distinct track surfaces separated by open neutral space.\nSubject: A plain running shoe at the edge of one lane and a generic mechanical robot foot at the edge of another; both are stationary and point toward separate white finish stripes, with no bodies visible.\nStyle/medium: Restrained hand-printed editorial illustration, charcoal linework and muted terracotta and blue, realistic materials, subtle paper grain.\nComposition/framing: Low overhead still life with the shoe and robot foot in opposite halves; negative space separates them and the two lanes.\nLighting/mood: Clear, neutral, explanatory.\nConstraints: No text, numbers, labels, logos, brand marks, identifiable person or robot model, feet touching, common finish line, medals, winner cues, or implied shared rules.",
+      "sha256": "083c8fb73e9a14a164021b2ebb35af2ac76bd1e484c3c99c4c7cfe4d7505af66"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Compare a humanoid robot sprint with a human athletics record while making clear visually that they are different categories and conditions, not one shared race.\nScene/backdrop: Two parallel but separate running surfaces divided by a quiet strip of neutral ground; no recognizable stadium or event.\nSubject: On one lane, a generic faceless human sprinter in plain clothing; on the other, a generic unbranded humanoid robot. Show them in balanced profile, both moving, without indicating which finished first.\nStyle/medium: Tactile editorial screenprint and colored pencil, restrained brick red, slate, cream, credible athletic and mechanical proportions, no glossy sci-fi finish.\nComposition/framing: Side-on wide composition with a strong visual separation between the human lane and robot lane; both silhouettes remain legible at thumbnail size.\nLighting/mood: Natural daylight, analytical rather than triumphant.\nConstraints: No recognizable person, facial detail, text, numbers, labels, logos, brands, medals, trophy, finish result, collision, damage, or exact robot design. Do not imply identical rules, conditions, or a shared official race.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show that a robot sprint time and a human athletics record belong to separate categories and cannot be treated as an identical competition.\nScene/backdrop: Quiet close-up of two distinct track surfaces separated by open neutral space.\nSubject: A plain running shoe at the edge of one lane and a generic mechanical robot foot at the edge of another; both are stationary and point toward separate white finish stripes, with no bodies visible.\nStyle/medium: Restrained hand-printed editorial illustration, charcoal linework and muted terracotta and blue, realistic materials, subtle paper grain.\nComposition/framing: Low overhead still life with the shoe and robot foot in opposite halves; negative space separates them and the two lanes.\nLighting/mood: Clear, neutral, explanatory.\nConstraints: No text, numbers, labels, logos, brand marks, identifiable person or robot model, feet touching, common finish line, medals, winner cues, or implied shared rules.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-robot-and-athlete-separate-tracks.png",
+  "alt_text": "Ilustración conceptual de una persona corredora y un robot humanoide en pistas separadas; no representa a Usain Bolt ni al robot del evento.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-robot-and-athlete-separate-tracks.png",
+    "sha256": "76233f31a4361169f667ee781ad480743245b741c015195f02ba65c4ed7104fa",
+    "bytes": 3536976,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-robot-and-athlete-separate-tracks.png",
+    "sha256": "76233f31a4361169f667ee781ad480743245b741c015195f02ba65c4ed7104fa",
+    "bytes": 3536976,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-05-humanoid-robot-sprint-original.webp",
+    "sha256": "aaa00049493e2330d8e2d15ea3c0a9b674e773507c426787898bddc06c6655b3",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Las dos figuras son genéricas y están separadas; no representan a Usain Bolt, a Tiangong Ultra ni la carrera de Pekín. La imagen no establece una comparación bajo reglas equivalentes ni certifica el tiempo atribuido por la prensa.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

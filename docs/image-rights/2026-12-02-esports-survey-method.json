@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:39:19Z",
+  "article": "src/content/posts/2026-08-28-las-sesiones-largas-de-esports-danan-tu-espalda.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "El control y el formulario en blanco comunican directamente que la nota trata de encuestas autoinformadas. La escena no representa dolor, diagnóstico ni causalidad y se distingue de la fotografía genérica de escritorio actual.",
+  "candidate_comparison": "La candidata 1 usa un plano cercano del control junto a un cuestionario vacío, más claro a tamaño de portada y más específico sobre el método de investigación. La candidata 2 repite la silla y habitación genéricas de la imagen actual, con una hoja vacía que aporta poca información. Se selecciona la candidata 1.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Make clear that research about esports health often relies on what participants report in surveys, while avoiding a claim that gaming caused an injury.\nScene/backdrop: A quiet neutral desk in soft daylight, shown as a close editorial still life.\nSubject: An unbranded game controller beside a plain paper questionnaire with only faint blank guide lines and empty boxes; no visible answers, screen, or person.\nStyle/medium: Restrained ink-and-gouache magazine illustration, realistic but lightly stylized materials, warm paper, muted graphite, and a small accent of blue.\nComposition/framing: Asymmetric overhead view, controller and blank form both clearly visible and distinct at thumbnail size.\nLighting/mood: Calm and analytical, not alarming.\nConstraints: No readable or pseudo-readable writing, numbers, logos, branding, body diagrams, injuries, medical symbols, faces, hands, screens, or claims about causation. No glowing effects.",
+      "sha256": "95280ad6411838ca1dae2fa93832a43889f96707b27b41bb9e492bef1b510420"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Represent the limits of self-reported esports health surveys without suggesting that esports itself causes back injury.\nScene/backdrop: A softly lit, uncluttered gaming room rendered as a graphic editorial scene.\nSubject: One empty chair and a blank unmarked clipboard resting on a nearby table, with a small neutral controller; no active player or symptoms shown.\nStyle/medium: Paper-cut illustration with textured colored pencil and restrained editorial color, tangible and sober rather than glossy or futuristic.\nComposition/framing: Side view with the clipboard in the foreground and the empty chair and controller behind it, simple clear silhouettes.\nLighting/mood: Observational and neutral.\nConstraints: No text, letters, numbers, marks, logos, people, faces, hands, anatomy, pain cues, diagnosis, statistic, screen interface, or implied causal link. No neon or artificial glow.",
+      "sha256": "5630ac9becf4a9a772a81308e3f5e4987e1ea7e4ffd01c16b54f7f6bac4e9283"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Make clear that research about esports health often relies on what participants report in surveys, while avoiding a claim that gaming caused an injury.\nScene/backdrop: A quiet neutral desk in soft daylight, shown as a close editorial still life.\nSubject: An unbranded game controller beside a plain paper questionnaire with only faint blank guide lines and empty boxes; no visible answers, screen, or person.\nStyle/medium: Restrained ink-and-gouache magazine illustration, realistic but lightly stylized materials, warm paper, muted graphite, and a small accent of blue.\nComposition/framing: Asymmetric overhead view, controller and blank form both clearly visible and distinct at thumbnail size.\nLighting/mood: Calm and analytical, not alarming.\nConstraints: No readable or pseudo-readable writing, numbers, logos, branding, body diagrams, injuries, medical symbols, faces, hands, screens, or claims about causation. No glowing effects.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Represent the limits of self-reported esports health surveys without suggesting that esports itself causes back injury.\nScene/backdrop: A softly lit, uncluttered gaming room rendered as a graphic editorial scene.\nSubject: One empty chair and a blank unmarked clipboard resting on a nearby table, with a small neutral controller; no active player or symptoms shown.\nStyle/medium: Paper-cut illustration with textured colored pencil and restrained editorial color, tangible and sober rather than glossy or futuristic.\nComposition/framing: Side view with the clipboard in the foreground and the empty chair and controller behind it, simple clear silhouettes.\nLighting/mood: Observational and neutral.\nConstraints: No text, letters, numbers, marks, logos, people, faces, hands, anatomy, pain cues, diagnosis, statistic, screen interface, or implied causal link. No neon or artificial glow.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-esports-survey-method.png",
+  "alt_text": "Ilustración conceptual de un control de videojuegos junto a un cuestionario en blanco; no representa participantes ni registra síntomas reales.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-esports-survey-method.png",
+    "sha256": "95280ad6411838ca1dae2fa93832a43889f96707b27b41bb9e492bef1b510420",
+    "bytes": 2584184,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-esports-survey-method.png",
+    "sha256": "95280ad6411838ca1dae2fa93832a43889f96707b27b41bb9e492bef1b510420",
+    "bytes": 2584184,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-28-esports-survey-concept-original.webp",
+    "sha256": "6470dde4b72e495753af91b43f062e1470540dd9056fa36c0fc51e0ac9fae26a",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "La imagen es un bodegón conceptual de un mando genérico y una encuesta vacía. No representa a quienes respondieron, no reproduce los instrumentos del estudio y no demuestra lesión ni causalidad.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:14:48Z",
+  "article": "src/content/posts/2026-05-23-un-cohete-con-un-motor-apagado-y-otro-fallando-llego-al-espacio-y-volvio.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La candidata 2 presenta de forma esquemática los resultados distintos de ambas etapas sin mostrar una explosión o daños. La primera tiene una etapa muy pequeña y alta sobre el mar que puede parecer una escena de lanzamiento. La imagen anterior también mostraba el despegue y no los resultados del vuelo; la segunda los hace comparables en una sola portada.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "19da3823c8f7dd97c371df4b7486bcef5cc7fa1d09fdcd5b96700349cf09410b",
+      "assessment": "Rechazada: la etapa superior parece estar en fase de lanzamiento y la otra es demasiado pequeña para distinguirla."
+    },
+    "candidate_2": {
+      "sha256": "0a941ae24883e3a9fa5db6b77906d5eba659adf0b525d893c836b5fe38746593",
+      "assessment": "Seleccionada: el barco superior en el agua y el propulsor más ancho aún fuera del agua hacen legibles los desenlaces distintos."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial cover for an explainer about a Starship flight test in which the upper ship completed a splashdown in the Indian Ocean but the Super Heavy booster did not complete its planned controlled return. Landscape 16:9, 1672 × 941 pixels. Over a calm steel-blue ocean, a small generic stainless-steel upper-stage vehicle sits upright at the waterline in the distance. Far above and offset, a wider generic booster stage follows a separate downward path that clearly does not reach the water or the landing area; it is intact, quiet and unlit, with no plume or debris. Use restrained hand-painted gouache, pale sky, slate sea and muted metal, soft overcast natural light, two-stage hierarchy and a clean thumbnail read. Conceptual scene only, not the actual vehicle or its flight path. No company marks, exact Starship likeness, readable markings, people, flames, explosion, wreckage, violence, text, labels, numbers, symbols, watermark, neon, bokeh or glossy CGI.",
+      "sha256": "19da3823c8f7dd97c371df4b7486bcef5cc7fa1d09fdcd5b96700349cf09410b",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial diagram of two different outcomes during a reusable launch system test flight: the upper ship reached the ocean while its first-stage booster did not complete a controlled return. Wide 16:9, exactly 1672 × 941 pixels. On a pale paper field, two simplified steel-colored paper models of rocket stages are separated across the composition: a slender upper stage rests calmly at the ocean surface on one side; a wider cylindrical booster hangs above the horizon on the other, with only a faint incomplete pencil arc beneath it. No vehicle is damaged and there is no impact scene. Tactile architectural pencil and matte ink-wash, muted blue-gray, warm silver and soft ochre, clear balanced composition. This is a schematic, not a reconstruction of the specific flight, a brand design, or a mapped trajectory. No logos, text, letters, labels, numbers, arrows, people, fire, smoke, debris, splash, violence, glow, particles, neon, sci-fi or glossy render.",
+      "sha256": "0a941ae24883e3a9fa5db6b77906d5eba659adf0b525d893c836b5fe38746593",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2: original editorial diagram of two different outcomes during a reusable launch system test flight: the upper ship reached the ocean while its first-stage booster did not complete a controlled return. Wide 16:9, exactly 1672 × 941 pixels. On a pale paper field, two simplified steel-colored paper models of rocket stages are separated across the composition: a slender upper stage rests calmly at the ocean surface on one side; a wider cylindrical booster hangs above the horizon on the other, with only a faint incomplete pencil arc beneath it. No vehicle is damaged and there is no impact scene. Tactile architectural pencil and matte ink-wash, muted blue-gray, warm silver and soft ochre, clear balanced composition. This is a schematic, not a reconstruction of the specific flight, a brand design, or a mapped trajectory. No logos, text, letters, labels, numbers, arrows, people, fire, smoke, debris, splash, violence, glow, particles, neon, sci-fi or glossy render.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2: original editorial cover for an explainer about a Starship flight test in which the upper ship completed a splashdown in the Indian Ocean but the Super Heavy booster did not complete its planned controlled return. Landscape 16:9, 1672 × 941 pixels. Over a calm steel-blue ocean, a small generic stainless-steel upper-stage vehicle sits upright at the waterline in the distance. Far above and offset, a wider generic booster stage follows a separate downward path that clearly does not reach the water or the landing area; it is intact, quiet and unlit, with no plume or debris. Use restrained hand-painted gouache, pale sky, slate sea and muted metal, soft overcast natural light, two-stage hierarchy and a clean thumbnail read. Conceptual scene only, not the actual vehicle or its flight path. No company marks, exact Starship likeness, readable markings, people, flames, explosion, wreckage, violence, text, labels, numbers, symbols, watermark, neon, bokeh or glossy CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-starship-two-stage-outcome.png",
+  "alt_text": "Ilustración generada con IA: dos etapas genéricas de un cohete aparecen en posiciones distintas sobre el océano.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-starship-two-stage-outcome.png",
+    "sha256": "0a941ae24883e3a9fa5db6b77906d5eba659adf0b525d893c836b5fe38746593",
+    "bytes": 2754602,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-starship-two-stage-outcome.png",
+    "sha256": "0a941ae24883e3a9fa5db6b77906d5eba659adf0b525d893c836b5fe38746593",
+    "bytes": 2754602,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-05-23-starship-vuelo-5-jurvetson.jpg",
+    "sha256": "55eb3ede440514f632dfbf9a465acfe222126fcba690aacbdb9b7cf39a901220",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Diagrama conceptual de dos etapas genéricas con resultados distintos. No reconstruye el vuelo 12, su trayectoria ni la causa del fallo del propulsor; no muestra una explosión ni un vehículo real.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

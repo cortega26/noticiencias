@@ -14,8 +14,8 @@ tags:
   - pantalla
   - visión
 excerpt: Apple CMF 2026 es una función de igualación de color usada para calibrar pantallas; no ajusta automáticamente la imagen a los ojos de cada persona.
-image: ~/assets/images/2026-10-29-calibracion-color-friedrich-haag.jpg
-image_alt: 'Un colorímetro mide una pantalla roja durante una calibración en 2020; no es una demostración de Apple CMF 2026. Foto: Friedrich Haag / Wikimedia Commons, CC BY-SA 4.0; recortada.'
+image: '~/assets/images/2026-12-02-display-color-matching.png'
+image_alt: 'Ilustración conceptual de dos pantallas sin marca con parches rojos ligeramente distintos; no muestra una interfaz ni la función de Apple.'
 source_url: https://theverge.com/1022347/apple-macbook-supports-new-cmf
 refinery_id: '4797'
 headlines_variants:

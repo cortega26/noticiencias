@@ -85,30 +85,11 @@ describe('article editorial accountability', () => {
   it('links licensed hero images to their source and license without adding links to unrelated images', () => {
     const licensed = [
       [
-        '2026-05-23-un-cohete-con-un-motor-apagado-y-otro-fallando-llego-al-espacio-y-volvio',
-        // Public Wikimedia file URL, not a credential.
-        // eslint-disable-next-line no-secrets/no-secrets
-        'https://commons.wikimedia.org/wiki/File:SpaceX_Ignition_(54063834163).jpg',
-        'https://creativecommons.org/licenses/by/2.0/',
-      ],
-      [
-        '2026-10-29-un-rojo-no-es-igual-para-todos-como-apple-busca-un-color-universal',
-        'https://commons.wikimedia.org/wiki/File:001_2020_05_07_Sensor.jpg',
-        'https://creativecommons.org/licenses/by-sa/4.0/',
-      ],
-      [
         '2026-10-27-por-que-una-mujer-de-30-000-anos-obliga-a-reescribir-la-historia-genetica-de-europa',
         // Public Wikimedia file URL, not a credential.
         // eslint-disable-next-line no-secrets/no-secrets
         'https://commons.wikimedia.org/wiki/File:The_entery_of_Isturitz_and_Oxocelhaya_caves_(2024).jpg',
         'https://creativecommons.org/licenses/by/4.0/',
-      ],
-      [
-        '2026-04-06-nuevos-experimentos-desafian-la-afirmacion-sobre-la-deteccion-de-materia-oscura',
-        // Public Wikimedia file URL, not a credential.
-        // eslint-disable-next-line no-secrets/no-secrets
-        'https://commons.wikimedia.org/wiki/File:Artistic_view_of_the_ANAIS-112_set_up.jpg',
-        'https://creativecommons.org/licenses/by-sa/4.0/',
       ],
     ];
     for (const [slug, source, license] of licensed) {

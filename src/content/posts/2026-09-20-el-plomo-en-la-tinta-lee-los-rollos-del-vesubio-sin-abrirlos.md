@@ -12,8 +12,8 @@ tags:
   - herculano
   - vesubio
 excerpt: Una prueba con papiro moderno mostró texto con tinta que contenía plomo mediante rayos X. Falta comprobar si el cribado propuesto funciona en rollos auténticos de Herculano.
-image: ~/assets/images/2026-09-20-vesuvius-scroll-xray-original.webp
-image_alt: 'Ilustración generada con IA de una réplica de papiro carbonizado en un soporte de laboratorio junto a un equipo de tomografía.'
+image: '~/assets/images/2026-12-02-papyrus-lead-ink-test.png'
+image_alt: 'Diagrama conceptual con una lámina de papiro moderna, una marca de tinta oscura y un rollo carbonizado genérico separado; no representa un rollo de Herculano ni una prueba en él.'
 source_url: https://doi.org/10.1371/journal.pone.0353485
 refinery_id: '2451'
 headlines_variants:

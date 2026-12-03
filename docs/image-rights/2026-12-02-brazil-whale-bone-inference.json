@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:44:48Z",
+  "article": "src/content/posts/2026-01-23-descubren-los-arpones-mas-antiguos-una-revelacion-que-cambia-nuestra-perspectiva-sobre-la-caza-de-ballenas.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La segunda candidata hace visible la distancia entre los fragmentos y la ballena y marca la asociación como inferencia; mantiene la escena tranquila y evita representar armas, caza o restos reales.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "7e0084db245a47aba2922d46a271054995b86e602cdf0c6ceccaeb9f7d9d923a",
+      "assessment": "La costa y la ballena eran legibles, pero los fragmentos parecían guijarros desconectados del hallazgo."
+    },
+    "candidate_2": {
+      "sha256": "7681e7dcf7159d05dc2980ae74ba8cc7ffbab80d95549a1fe21ae63ed5df4667",
+      "assessment": "Seleccionada: la bandeja sugiere una colección y la línea interrumpida distingue la inferencia sin dibujar un arma."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2, an original restrained editorial illustration for a Spanish science article about bone artefacts from a Brazilian coastal collection that suggest whale hunting nearly five thousand years ago. Wide 16:9 landscape, exactly 1672 × 941 pixels. One calm, layered scene: the broad silhouette of a southern right whale gliding beneath a pale blue water surface occupies the middle distance; on a dry, light-sand shelf in the foreground rest two small, blunt, rounded bone fragments, clearly not shaped as tools. Use delicate printmaking linework and muted watercolour, natural coastal light, sea-gray, warm ivory and one ochre accent, open composition and clear subject at thumbnail size. The association between bones and whale hunting is an archaeological inference; the image is conceptual and does not portray the site or finds. No weapon, harpoon, spear, pointed tool, people, hunting, contact with the whale, injury, blood, real specimen, text, labels, numbers, logos, watermark, glowing effects, neon, hologram, science fiction, bokeh, glossy CGI or stock photography.",
+      "sha256": "7e0084db245a47aba2922d46a271054995b86e602cdf0c6ceccaeb9f7d9d923a",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2, an original editorial science cover illustration for a Spanish article about ancient bone artefacts that may indicate whale hunting on the coast of Brazil. Landscape 16:9, exactly 1672 × 941 pixels. A top-down view of a simple pale museum storage tray holds three unmarked, smooth, blunt bone fragments; at the tray's edge, a quiet blue wash contains the small silhouette of a whale beneath the water. The fragments and animal remain apart, linked only by a faint interrupted graphite curve that signals an archaeological interpretation. Refined colored-pencil and flat gouache, museum-studio daylight, warm paper, stone and sea blue, precise negative space and uncluttered editorial finish. These are generic shapes, not archaeological specimens. No harpoon, weapon, spear, pointed object, people, hunt, attack, injury, blood, exact museum, text, labels, numbers, logo, watermark, neon, glow, hologram, bokeh or glossy CGI.",
+      "sha256": "7681e7dcf7159d05dc2980ae74ba8cc7ffbab80d95549a1fe21ae63ed5df4667",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2, an original editorial science cover illustration for a Spanish article about ancient bone artefacts that may indicate whale hunting on the coast of Brazil. Landscape 16:9, exactly 1672 × 941 pixels. A top-down view of a simple pale museum storage tray holds three unmarked, smooth, blunt bone fragments; at the tray's edge, a quiet blue wash contains the small silhouette of a whale beneath the water. The fragments and animal remain apart, linked only by a faint interrupted graphite curve that signals an archaeological interpretation. Refined colored-pencil and flat gouache, museum-studio daylight, warm paper, stone and sea blue, precise negative space and uncluttered editorial finish. These are generic shapes, not archaeological specimens. No harpoon, weapon, spear, pointed object, people, hunt, attack, injury, blood, exact museum, text, labels, numbers, logo, watermark, neon, glow, hologram, bokeh or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2, an original restrained editorial illustration for a Spanish science article about bone artefacts from a Brazilian coastal collection that suggest whale hunting nearly five thousand years ago. Wide 16:9 landscape, exactly 1672 × 941 pixels. One calm, layered scene: the broad silhouette of a southern right whale gliding beneath a pale blue water surface occupies the middle distance; on a dry, light-sand shelf in the foreground rest two small, blunt, rounded bone fragments, clearly not shaped as tools. Use delicate printmaking linework and muted watercolour, natural coastal light, sea-gray, warm ivory and one ochre accent, open composition and clear subject at thumbnail size. The association between bones and whale hunting is an archaeological inference; the image is conceptual and does not portray the site or finds. No weapon, harpoon, spear, pointed tool, people, hunting, contact with the whale, injury, blood, real specimen, text, labels, numbers, logos, watermark, glowing effects, neon, hologram, science fiction, bokeh, glossy CGI or stock photography.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-brazil-whale-bone-inference.png",
+  "alt_text": "Ilustración generada con IA: tres fragmentos óseos en una bandeja clara y una ballena bajo el agua, vinculados por una línea discontinua.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-brazil-whale-bone-inference.png",
+    "sha256": "7681e7dcf7159d05dc2980ae74ba8cc7ffbab80d95549a1fe21ae63ed5df4667",
+    "bytes": 2879558,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-brazil-whale-bone-inference.png",
+    "sha256": "7681e7dcf7159d05dc2980ae74ba8cc7ffbab80d95549a1fe21ae63ed5df4667",
+    "bytes": 2879558,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-23-brazil-bone-harpoon-original.webp",
+    "sha256": "f85131c1de76b688f68fe205afe4a4e97e2b3b8b07aec3b7057cb958123b8a1d",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual; los fragmentos no reproducen los hallazgos y la línea interrumpida indica que la asociación con la caza de ballenas se infiere arqueológicamente.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

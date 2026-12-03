@@ -13,8 +13,8 @@ tags:
   - sección 230
   - seguridad infantil
   - responsabilidad digital
-image: '~/assets/images/2026-03-27-complejo-judicial-santa-fe-allens.jpg'
-image_alt: 'Complejo judicial Steve Herrera, en Santa Fe, Nuevo México. Fotografía de archivo de 2009: AllenS / Wikimedia Commons.'
+image: '~/assets/images/2026-12-02-two-platform-court-cases.png'
+image_alt: 'Ilustración generada con IA: un teléfono sin pantalla visible entre dos expedientes judiciales cerrados.'
 source_url: https://theconversation.com/two-verdicts-in-two-days-how-american-courts-are-rewriting-the-rules-for-big-tech-and-children-279401
 refinery_id: 'Two verdicts in two days: How American courts are rewriting the rules for Big Tech and children'
 headlines_variants:

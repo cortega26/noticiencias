@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:48:48Z",
+  "article": "src/content/posts/2026-01-27-herramientas-empunadas-de-piedra-sofisticadas-descubiertas-en-china-datan-de-hace-160-000-anos.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La primera candidata reduce la escena a una lasca y un posible mango separado por un trazo discontinuo; la segunda añadió estratos que distraían y podían parecer una reconstrucción del sitio.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "6751c2284066ab1a1952a07c0d39b3781900d6fe009bd1e12f403a074c880980",
+      "assessment": "Seleccionada: una sola lasca, un mango sin unir y una marca discontinua comunican el posible enmangue."
+    },
+    "candidate_2": {
+      "sha256": "55ced21318e762566a85a2454a3032f38b7902322d252c849830bb8604fdc0d4",
+      "assessment": "La colección y los estratos ampliaban el contexto, pero sugerían una reconstrucción del yacimiento y reducían la legibilidad."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article about an archaeological collection in Xigou, China: some stone pieces show marks compatible with having been mounted in a handle, but interpretations and dates vary across the assemblage. Wide 16:9 landscape, exactly 1672 × 941 pixels. On warm archival paper, show one small, broad gray stone flake with softly chipped edges and a shallow side notch; beside it lies a short, blunt wooden grip, clearly detached. A fine broken graphite contour suggests a possible fit without joining the pieces. No pointed blade shape. Precise natural-history engraving, tactile stone grain, restrained slate, warm ivory and muted wood, soft study light and strong uncluttered thumbnail silhouette. Generic conceptual forms, not an actual Xigou artefact, weapon or site. No knife, spear, projectile, weapon, people, text, labels, dates, numbers, map, logo, watermark, glow, neon, hologram, bokeh, CGI gloss or stock-photo staging.",
+      "sha256": "6751c2284066ab1a1952a07c0d39b3781900d6fe009bd1e12f403a074c880980",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2, an original editorial science illustration for a Spanish article about a broad collection of stone pieces from Xigou, some of which may have been hafted. Landscape 16:9, exactly 1672 × 941 pixels. A museum-study table holds three different small, blunt stone flakes in a loose row; only the middle flake has a faint, separated wooden grip outline beside it, while the other two remain bare. A shallow paper cutaway below shows a few neutral sediment layers, without dates or labels. Fine graphite and dry-brush color on pale paper, calm natural light, warm gray, sandstone and muted charcoal; clear composition with one featured stone and minimal background. The marks and possible handle are an interpretation, not reconstructed finds; the age range of the assemblage is not shown as a single date. No weapons, pointed blades, spears, people, text, labels, numbers, arrows, real site, logo, watermark, neon, glow, hologram, CGI gloss or dramatic stock-photo lighting.",
+      "sha256": "55ced21318e762566a85a2454a3032f38b7902322d252c849830bb8604fdc0d4",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article about an archaeological collection in Xigou, China: some stone pieces show marks compatible with having been mounted in a handle, but interpretations and dates vary across the assemblage. Wide 16:9 landscape, exactly 1672 × 941 pixels. On warm archival paper, show one small, broad gray stone flake with softly chipped edges and a shallow side notch; beside it lies a short, blunt wooden grip, clearly detached. A fine broken graphite contour suggests a possible fit without joining the pieces. No pointed blade shape. Precise natural-history engraving, tactile stone grain, restrained slate, warm ivory and muted wood, soft study light and strong uncluttered thumbnail silhouette. Generic conceptual forms, not an actual Xigou artefact, weapon or site. No knife, spear, projectile, weapon, people, text, labels, dates, numbers, map, logo, watermark, glow, neon, hologram, bokeh, CGI gloss or stock-photo staging.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2, an original editorial science illustration for a Spanish article about a broad collection of stone pieces from Xigou, some of which may have been hafted. Landscape 16:9, exactly 1672 × 941 pixels. A museum-study table holds three different small, blunt stone flakes in a loose row; only the middle flake has a faint, separated wooden grip outline beside it, while the other two remain bare. A shallow paper cutaway below shows a few neutral sediment layers, without dates or labels. Fine graphite and dry-brush color on pale paper, calm natural light, warm gray, sandstone and muted charcoal; clear composition with one featured stone and minimal background. The marks and possible handle are an interpretation, not reconstructed finds; the age range of the assemblage is not shown as a single date. No weapons, pointed blades, spears, people, text, labels, numbers, arrows, real site, logo, watermark, neon, glow, hologram, CGI gloss or dramatic stock-photo lighting.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-xigou-possible-hafting.png",
+  "alt_text": "Ilustración generada con IA: una lasca de piedra gris y un mango corto de madera se mantienen separados por un trazo discontinuo.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-xigou-possible-hafting.png",
+    "sha256": "6751c2284066ab1a1952a07c0d39b3781900d6fe009bd1e12f403a074c880980",
+    "bytes": 3334702,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-xigou-possible-hafting.png",
+    "sha256": "6751c2284066ab1a1952a07c0d39b3781900d6fe009bd1e12f403a074c880980",
+    "bytes": 3334702,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-27-xigou-stone-concept-original.webp",
+    "sha256": "db1977ec6b59efae2462bba8efa43ef1ffd094cd8861163f5f84629be0d435b7",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Formas conceptuales; no representan una pieza real de Xigou ni confirman que esta lasca estuviera montada en un mango. La colección abarca distintas capas y fechas.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

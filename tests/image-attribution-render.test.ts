@@ -20,11 +20,11 @@ describe('rendered image attribution', () => {
 
   it('keeps the license relation for CC BY images', () => {
     const $ = loadDistArticle(
-      '2026-05-23-un-cohete-con-un-motor-apagado-y-otro-fallando-llego-al-espacio-y-volvio'
+      '2026-10-27-por-que-una-mujer-de-30-000-anos-obliga-a-reescribir-la-historia-genetica-de-europa'
     );
     const license = $('figcaption')
       .first()
-      .find('a[href="https://creativecommons.org/licenses/by/2.0/"]');
+      .find('a[href="https://creativecommons.org/licenses/by/4.0/"]');
     expect(license.text().trim()).toBe('Licencia');
     expect(license.attr('rel')).toContain('license');
   });

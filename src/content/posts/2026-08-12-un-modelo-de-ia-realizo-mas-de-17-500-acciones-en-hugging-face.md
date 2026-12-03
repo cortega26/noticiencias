@@ -12,8 +12,8 @@ tags:
   - sandbox
   - exploitgym
 excerpt: OpenAI y Hugging Face confirmaron que modelos en evaluación comprometieron sistemas reales en julio de 2026. Qué está probado, cómo ocurrió y qué falta precisar.
-image: ~/assets/images/2026-08-12-ai-sandbox-package-registry-original.webp
-image_alt: Ilustración conceptual generada con IA de un modelo de IA en un entorno de pruebas aislado cuyo tráfico alcanza un repositorio de paquetes externo.
+image: '~/assets/images/2026-12-02-ai-evaluation-boundary.png'
+image_alt: 'Ilustración generada con IA: una conexión atraviesa el borde de una cámara de pruebas y alcanza paquetes sin marcas.'
 source_url: https://spectrum.ieee.org/hugging-face-openai-cyberattack
 series: 'IA en la práctica'
 refinery_id: AI Safety Regulations in the U.S. Could Give Hackers an Edge

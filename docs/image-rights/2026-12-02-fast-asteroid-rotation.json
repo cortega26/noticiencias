@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:12:31Z",
+  "article": "src/content/posts/2026-05-15-un-asteroide-de-700-metros-rota-cada-1-88-minutos-desafiando-teorias-astronomicas.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 muestra una forma rocosa genérica en tres posiciones consecutivas, una forma clara de sugerir giro rápido sin inventar la forma de 2025 MN45. La segunda separa las siluetas en un eje y se lee como formas de humo o fragmentos. Frente a la portada previa, que era un asteroide genérico fotorrealista en un cielo brillante y no mostraba rotación, la primera añade el aspecto central del artículo.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "11eaadec0f28cbeec83906e1693cf786d3f8b4528168f11aa9a872ea204a225e",
+      "assessment": "Seleccionada: secuencia corta de tres posiciones de un cuerpo rocoso, con ecos de lápiz."
+    },
+    "candidate_2": {
+      "sha256": "eba6e8067514f71baccefbf3bf51c8f14af36ad4d126d3a0a14a59a6c45ccae2",
+      "assessment": "Rechazada: las dos siluetas claras parecen masas separadas o una estructura de humo, no posiciones de giro."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial astronomy illustration for a Spanish article about a 710-meter main-belt asteroid whose light curve implies an unusually rapid rotation. Landscape 16:9, exactly 1672 × 941 pixels. On a matte deep-slate background, show one modest, irregular but simple rocky body in three closely spaced angular positions, like a carefully hand-drawn stop-motion study; the central position is crisp, the two adjacent contours are faint graphite echoes. A thin, broken pencil curve outside the silhouettes hints at rotation without a pointed arrow. The body is entirely generic: no crater pattern, exact shape, composition, scale cue, or representation of 2025 MN45. Restrained charcoal, gray and muted ochre, tactile lithographic print, soft studio light, strong thumbnail focus, no starfield. No labels, text, numbers, symbols, logos, dust, particles, luminous streaks, glow, neon, hologram, sci-fi, bokeh or glossy CGI.",
+      "sha256": "11eaadec0f28cbeec83906e1693cf786d3f8b4528168f11aa9a872ea204a225e",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial science cover about an asteroid rotating so fast that researchers infer it must have internal strength beyond a loosely bound rubble pile. Wide 16:9, 1672 × 941 pixels. A simple generic dark stone form turns against a warm gray paper field; its silhouette repeats as three precise, pale cut-paper shadows spaced around a plain central axis, suggesting successive orientations rather than a literal orbit. Keep the object small enough to read as a rocky body, but large and central enough for a thumbnail. Hand-inked contour drawing with dry-brush gouache, quiet charcoal, slate and a little rust, matte natural light, crisp restrained composition. Conceptual sequence only, not the actual asteroid's shape or internal composition and not a measurement graphic. No physical arrow, labels, text, numbers, symbols, starfield, debris, glowing trail, neon, hologram, sci-fi, bokeh or glossy render.",
+      "sha256": "eba6e8067514f71baccefbf3bf51c8f14af36ad4d126d3a0a14a59a6c45ccae2",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial astronomy illustration for a Spanish article about a 710-meter main-belt asteroid whose light curve implies an unusually rapid rotation. Landscape 16:9, exactly 1672 × 941 pixels. On a matte deep-slate background, show one modest, irregular but simple rocky body in three closely spaced angular positions, like a carefully hand-drawn stop-motion study; the central position is crisp, the two adjacent contours are faint graphite echoes. A thin, broken pencil curve outside the silhouettes hints at rotation without a pointed arrow. The body is entirely generic: no crater pattern, exact shape, composition, scale cue, or representation of 2025 MN45. Restrained charcoal, gray and muted ochre, tactile lithographic print, soft studio light, strong thumbnail focus, no starfield. No labels, text, numbers, symbols, logos, dust, particles, luminous streaks, glow, neon, hologram, sci-fi, bokeh or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original editorial science cover about an asteroid rotating so fast that researchers infer it must have internal strength beyond a loosely bound rubble pile. Wide 16:9, 1672 × 941 pixels. A simple generic dark stone form turns against a warm gray paper field; its silhouette repeats as three precise, pale cut-paper shadows spaced around a plain central axis, suggesting successive orientations rather than a literal orbit. Keep the object small enough to read as a rocky body, but large and central enough for a thumbnail. Hand-inked contour drawing with dry-brush gouache, quiet charcoal, slate and a little rust, matte natural light, crisp restrained composition. Conceptual sequence only, not the actual asteroid's shape or internal composition and not a measurement graphic. No physical arrow, labels, text, numbers, symbols, starfield, debris, glowing trail, neon, hologram, sci-fi, bokeh or glossy render.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-fast-asteroid-rotation.png",
+  "alt_text": "Ilustración generada con IA: tres contornos de un asteroide genérico muestran posiciones sucesivas de giro.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-fast-asteroid-rotation.png",
+    "sha256": "11eaadec0f28cbeec83906e1693cf786d3f8b4528168f11aa9a872ea204a225e",
+    "bytes": 2706462,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-fast-asteroid-rotation.png",
+    "sha256": "11eaadec0f28cbeec83906e1693cf786d3f8b4528168f11aa9a872ea204a225e",
+    "bytes": 2706462,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-05-15-asteroid-rotation-concept-original.webp",
+    "sha256": "c414fd7aa1eff78430f66aa563f876937105b6339509a40e2fc47c8e84cf7b7d",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Secuencia conceptual de un asteroide genérico; no representa la forma, composición o tamaño a escala de 2025 MN45 ni los datos de su curva de luz.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

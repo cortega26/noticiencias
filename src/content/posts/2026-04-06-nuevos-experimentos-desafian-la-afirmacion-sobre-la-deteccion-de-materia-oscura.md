@@ -10,8 +10,8 @@ tags:
   - materia oscura
   - experimento
   - deteccion
-image: ~/assets/images/2026-04-06-anais-112-equipo.jpg
-image_alt: Esquema del montaje de ANAIS-112, no una fotografía. Crédito al equipo ANAIS; CC BY-SA 4.0. La portada puede mostrarse recortada.
+image: '~/assets/images/2026-12-02-dark-matter-detector-comparison.png'
+image_alt: 'Ilustración generada con IA: dos detectores experimentales abiertos muestran cristales ámbar y una muestra cerrada en primer plano.'
 source_url: https://wlab.yale.edu/posts/2026-03-31-experiments-refute-dark-matter-claim
 refinery_id: Experiments refute dark matter claim
 headlines_variants:

@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:46:33Z",
+  "article": "src/content/posts/2026-01-27-desafio-global-contra-el-sarampion-por-falta-de-confianza-en-las-vacunas.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La primera candidata une dos viales, un hueco en la cobertura simbólica y una forma coral; comunica el tema sin presentar un brote real ni una garantía de protección. La segunda simplificaba demasiado el contexto de las dosis.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "9b57bf50d9773a0427d51932fc36a53e9a48397e520060ae5dfb693477947a66",
+      "assessment": "Seleccionada: el bodegón relaciona vacunación y una brecha en el mosaico con siluetas claras."
+    },
+    "candidate_2": {
+      "sha256": "2a6bd2f1a72277a8adf22e54c0c5570f9ff9ac3058030c0d3644792f5b20ff7b",
+      "assessment": "Lectura limpia, aunque la ausencia de viales debilita la relación con las dosis mencionadas en el artículo."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article explaining how uneven measles vaccination coverage leaves communities vulnerable and why two doses matter. Landscape 16:9, exactly 1672 × 941 pixels. A close still life: two plain, unmarked vaccine vials sit beside a careful mosaic of overlapping pale blue paper discs; one small gap interrupts the mosaic, with a single muted coral virus-like form nearby but not crossing it. The vial and the gap are the clear subjects. Matte paper collage and delicate graphite edges, natural soft studio light, warm ivory, slate blue and restrained coral, no clinical drama. Conceptual illustration of population coverage, not a patient, outbreak scene, vaccine brand or guarantee of protection. No people, faces, hands, needles, text, labels, numbers, percentages, logos, watermark, blood, glowing particles, neon, holograms, sci-fi, bokeh or glossy CGI.",
+      "sha256": "9b57bf50d9773a0427d51932fc36a53e9a48397e520060ae5dfb693477947a66",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2, an original editorial diagram for a Spanish public-science article about measles risk when vaccination coverage is uneven and the value of completing two doses. Wide 16:9 landscape, exactly 1672 × 941 pixels. From a slightly oblique angle, show a broad field of simple interlocking pale blue ceramic-like discs on warm ivory, with one visible open gap near the center and a tiny matte coral virus-like sphere resting outside that opening. No vials or people. Precise colored-pencil and flat gouache, subtle natural shadows, calm clinical palette and a single visual focus; clear at thumbnail scale. This is a conceptual image about population coverage, not a map, clinical result, current outbreak or promise that any threshold prevents every case. No text, labels, percentages, numbers, symbols resembling logos, faces, hands, needles, blood, glow, neon, hologram, science-fiction effects, bokeh, glossy CGI or watermark.",
+      "sha256": "2a6bd2f1a72277a8adf22e54c0c5570f9ff9ac3058030c0d3644792f5b20ff7b",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article explaining how uneven measles vaccination coverage leaves communities vulnerable and why two doses matter. Landscape 16:9, exactly 1672 × 941 pixels. A close still life: two plain, unmarked vaccine vials sit beside a careful mosaic of overlapping pale blue paper discs; one small gap interrupts the mosaic, with a single muted coral virus-like form nearby but not crossing it. The vial and the gap are the clear subjects. Matte paper collage and delicate graphite edges, natural soft studio light, warm ivory, slate blue and restrained coral, no clinical drama. Conceptual illustration of population coverage, not a patient, outbreak scene, vaccine brand or guarantee of protection. No people, faces, hands, needles, text, labels, numbers, percentages, logos, watermark, blood, glowing particles, neon, holograms, sci-fi, bokeh or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2, an original editorial diagram for a Spanish public-science article about measles risk when vaccination coverage is uneven and the value of completing two doses. Wide 16:9 landscape, exactly 1672 × 941 pixels. From a slightly oblique angle, show a broad field of simple interlocking pale blue ceramic-like discs on warm ivory, with one visible open gap near the center and a tiny matte coral virus-like sphere resting outside that opening. No vials or people. Precise colored-pencil and flat gouache, subtle natural shadows, calm clinical palette and a single visual focus; clear at thumbnail scale. This is a conceptual image about population coverage, not a map, clinical result, current outbreak or promise that any threshold prevents every case. No text, labels, percentages, numbers, symbols resembling logos, faces, hands, needles, blood, glow, neon, hologram, science-fiction effects, bokeh, glossy CGI or watermark.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-measles-coverage-gap.png",
+  "alt_text": "Ilustración generada con IA: dos viales junto a un mosaico de discos azules interrumpido por un hueco y una forma coral con proyecciones.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-measles-coverage-gap.png",
+    "sha256": "9b57bf50d9773a0427d51932fc36a53e9a48397e520060ae5dfb693477947a66",
+    "bytes": 3031898,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-measles-coverage-gap.png",
+    "sha256": "9b57bf50d9773a0427d51932fc36a53e9a48397e520060ae5dfb693477947a66",
+    "bytes": 3031898,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-27-measles-vaccination-concept-original.webp",
+    "sha256": "81ff8472f82ad91271903798b863cf4f8946259b3b59a2dc7661fe881a53f518",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual sobre cobertura poblacional; no representa una persona vacunada, un brote real ni una garantía de que un umbral evite todos los casos.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

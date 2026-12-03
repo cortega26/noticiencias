@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T04:01:00Z",
+  "article": "src/content/posts/2026-10-28-el-oceano-austral-invierte-30-anos-de-enfrescamiento-en-solo-una-decada.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "El corte muestra el hielo superficial y, sobre todo, la capa oceánica profunda que el artículo estudia. Es más específico que la fotografía de hielo superficial sin sugerir un mapa medido ni un mecanismo único.",
+  "candidate_comparison": "La candidata 1 organiza en un corte sencillo el hielo superficial y una banda intermedia de agua. La candidata 2 presenta una vista submarina amplia muy parecida a la fotografía de hielo ya usada y deja menos clara la capa profunda. Se elige la candidata 1 por su jerarquía y ajuste al hallazgo.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show the contrast between surface sea ice and a deeper water layer whose salinity changed, without claiming a measured map or a fully resolved cause.\nScene/backdrop: A generic Southern Ocean cross-section at the edge of floating Antarctic sea ice, no recognizable coast or ice shelf.\nSubject: A calm pale surface layer beneath broken ice and a clearly separate darker intermediate water band below it, with a subtle upward curl at one edge suggesting circulation rather than a precise flow path.\nStyle/medium: Sober science-magazine cutaway in watercolor and graphite, tactile paper texture, natural navy, slate, and icy white; no glossy CGI.\nComposition/framing: Wide horizontal cross-section; the surface ice occupies the upper edge and the mid-depth layer is the visual focus.\nLighting/mood: Cold, quiet, observational.\nConstraints: No text, labels, numbers, arrows, logos, watermark, chart, data map, glowing lines, ships, people, or sci-fi effects. Do not depict a specific measured salinity distribution, exact depth, forecast, or single confirmed cause.",
+      "sha256": "4ce1db7e316c95f2324961446f2224fd8c83e128d369682dff3fa822041266a7"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Suggest that changes in Antarctic sea ice and deeper ocean water are related, while keeping the study's mechanism and future outcome uncertain.\nScene/backdrop: Underwater view beneath a quiet, fragmented sea-ice ceiling in the Southern Ocean; no recognizable Antarctic landmark.\nSubject: Soft daylight falls through gaps in the ice onto layered blue water. A subtle shift in color and density appears well below the surface, with no visible plume or sharp boundary.\nStyle/medium: Hand-painted natural-history plate with restrained indigo, slate, and ice-blue washes, slight paper grain, organic detail.\nComposition/framing: Broad underwater view with the sea-ice underside across the top and gently layered water filling the frame.\nLighting/mood: Still, cold, and explanatory rather than dramatic.\nConstraints: No text, labels, numbers, logos, watermark, maps, arrows, glowing effects, animals, ships, or people. Do not imply an exact salinity map, depth measurement, observed current, or certain future outcome.",
+      "sha256": "47e7422fa5c46c6bd04e5c87caf6fc9f625bf364119a05a6bfbbdcc1ab083878"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show the contrast between surface sea ice and a deeper water layer whose salinity changed, without claiming a measured map or a fully resolved cause.\nScene/backdrop: A generic Southern Ocean cross-section at the edge of floating Antarctic sea ice, no recognizable coast or ice shelf.\nSubject: A calm pale surface layer beneath broken ice and a clearly separate darker intermediate water band below it, with a subtle upward curl at one edge suggesting circulation rather than a precise flow path.\nStyle/medium: Sober science-magazine cutaway in watercolor and graphite, tactile paper texture, natural navy, slate, and icy white; no glossy CGI.\nComposition/framing: Wide horizontal cross-section; the surface ice occupies the upper edge and the mid-depth layer is the visual focus.\nLighting/mood: Cold, quiet, observational.\nConstraints: No text, labels, numbers, arrows, logos, watermark, chart, data map, glowing lines, ships, people, or sci-fi effects. Do not depict a specific measured salinity distribution, exact depth, forecast, or single confirmed cause.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Suggest that changes in Antarctic sea ice and deeper ocean water are related, while keeping the study's mechanism and future outcome uncertain.\nScene/backdrop: Underwater view beneath a quiet, fragmented sea-ice ceiling in the Southern Ocean; no recognizable Antarctic landmark.\nSubject: Soft daylight falls through gaps in the ice onto layered blue water. A subtle shift in color and density appears well below the surface, with no visible plume or sharp boundary.\nStyle/medium: Hand-painted natural-history plate with restrained indigo, slate, and ice-blue washes, slight paper grain, organic detail.\nComposition/framing: Broad underwater view with the sea-ice underside across the top and gently layered water filling the frame.\nLighting/mood: Still, cold, and explanatory rather than dramatic.\nConstraints: No text, labels, numbers, logos, watermark, maps, arrows, glowing effects, animals, ships, or people. Do not imply an exact salinity map, depth measurement, observed current, or certain future outcome.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-southern-ocean-salinity-layers.png",
+  "alt_text": "Sección conceptual del océano austral: hielo fragmentado en superficie y una banda de agua más oscura a media profundidad; no representa una medición concreta.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-southern-ocean-salinity-layers.png",
+    "sha256": "4ce1db7e316c95f2324961446f2224fd8c83e128d369682dff3fa822041266a7",
+    "bytes": 2781954,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-southern-ocean-salinity-layers.png",
+    "sha256": "4ce1db7e316c95f2324961446f2224fd8c83e128d369682dff3fa822041266a7",
+    "bytes": 2781954,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-28-bellingshausen-icebridge-nasa.jpg",
+    "sha256": "481c453d492d641c27bece3ad763db4c85c5442eaabdab4edb1c18e6b510cb18",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "La capa y los colores son una representación conceptual; no son una sección observada ni una distribución medida de salinidad. No indica una profundidad exacta, un mecanismo único o una proyección futura.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

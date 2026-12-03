@@ -12,8 +12,8 @@ tags:
   - formación planetaria
   - estrella recién nacida
 excerpt: Observaciones de Keck refuerzan la identificación de un planeta en un sistema de aproximadamente un millón de años o menos; su masa y su órbita siguen sujetas a incertidumbre.
-image: ~/assets/images/2026-09-17-young-planet-disk-gap-original.webp
-image_alt: 'Ilustración generada con IA de un planeta joven dentro de un hueco en un disco de gas y polvo alrededor de una estrella.'
+image: '~/assets/images/2026-12-02-elias-planet-candidate-point.png'
+image_alt: 'Ilustración conceptual de un disco de polvo alrededor de una estrella joven y un pequeño punto de luz dentro de un hueco; no es una imagen del telescopio ni confirma un planeta.'
 source_url: https://doi.org/10.3847/2041-8213/ae9bb6
 refinery_id: '2298'
 corrected_at: '2026-10-31'

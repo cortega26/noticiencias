@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:57:19Z",
+  "article": "src/content/posts/2026-01-31-estudio-revela-menor-agrupamiento-de-galaxias-de-lo-esperado.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 convierte la comparación dependiente de conjuntos de datos en dos cartas impresas y evita fingir que una diferencia entre estimaciones es una conclusión definitiva. La candidata 2 es más abstracta y sus filamentos cálidos parecen emitir luz, acercándose a una visualización cósmica de ciencia ficción. Frente a la fotografía HUDF anterior, la primera es más pertinente al texto; no representa datos DES.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "96807332057993065b7327febf24a4098a63f18c16fc002385d16c25ffb01107",
+      "assessment": "Seleccionada: cartas impresas con distribuciones de galaxias ligeramente distintas y una lente al margen; lectura editorial sobria, sin afirmar qué comparación prevalece."
+    },
+    "candidate_2": {
+      "sha256": "d3d6b60a0ca36b5b68b1ad4addae15e271e907068e62743b39b407b844eaa7c1",
+      "assessment": "Rechazada: filamentos contrastados y cálidos parecen luminosos, con un efecto cósmico más genérico y de ciencia ficción."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: an original editorial science cover for a Spanish article about a Dark Energy Survey result whose estimate of matter clustering is lower than a cosmic-microwave-background inference, with the size of the difference depending on which datasets and parameters are compared. Landscape 16:9, 1672 × 941 pixels. On a softly lit pale stone desk, two overlapping unmarked matte astronomy prints show the same broad galaxy-filament field as sparse ink-blue and charcoal dots; their faintly different arrangements are visible through a narrow offset at the paper edges, suggesting comparison without implying contradiction or a settled answer. A small hand lens rests beside them but does not magnify a number or label. Restrained graphite, slate-blue and muted ochre, tactile printmaking, generous quiet space, strong clean thumbnail focus. Conceptual artwork only, not DES measurements, not a simulation output, no data axes, no symbols, no text, letters, labels, numbers, watermark, logo, actual observatory photo, glowing stars, particles, neon, hologram, sci-fi, bokeh, glossy CGI.",
+      "sha256": "96807332057993065b7327febf24a4098a63f18c16fc002385d16c25ffb01107",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: an original editorial astronomy illustration for a Spanish article comparing estimates of cosmic matter clustering from different datasets, where a reported difference depends on the comparison and is not a universal verdict. Wide 16:9 landscape, exactly 1672 × 941 pixels. A deep blue-black paper field holds two handmade, delicate galaxy-filament networks rendered in fine chalk and dry ink: each forms broad arcs and knots, with one network slightly more compact than the other. Keep both patterns equally legible, separated by a narrow strip of warm paper rather than a dramatic split; the scene should read as two careful estimates of the same cosmos, not a collision or battle. Quiet editorial screenprint, muted indigo, warm ivory and soft copper, matte texture, soft studio light, clear silhouette at thumbnail size. The patterns are illustrative and are not survey data or a computed map. No actual telescope, no chart axes, grids, labels, text, letters, numbers, watermark, logo, glowing particles, neon, hologram, sci-fi, bokeh, glossy 3D or stock space imagery.",
+      "sha256": "d3d6b60a0ca36b5b68b1ad4addae15e271e907068e62743b39b407b844eaa7c1",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: an original editorial science cover for a Spanish article about a Dark Energy Survey result whose estimate of matter clustering is lower than a cosmic-microwave-background inference, with the size of the difference depending on which datasets and parameters are compared. Landscape 16:9, 1672 × 941 pixels. On a softly lit pale stone desk, two overlapping unmarked matte astronomy prints show the same broad galaxy-filament field as sparse ink-blue and charcoal dots; their faintly different arrangements are visible through a narrow offset at the paper edges, suggesting comparison without implying contradiction or a settled answer. A small hand lens rests beside them but does not magnify a number or label. Restrained graphite, slate-blue and muted ochre, tactile printmaking, generous quiet space, strong clean thumbnail focus. Conceptual artwork only, not DES measurements, not a simulation output, no data axes, no symbols, no text, letters, labels, numbers, watermark, logo, actual observatory photo, glowing stars, particles, neon, hologram, sci-fi, bokeh, glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: an original editorial astronomy illustration for a Spanish article comparing estimates of cosmic matter clustering from different datasets, where a reported difference depends on the comparison and is not a universal verdict. Wide 16:9 landscape, exactly 1672 × 941 pixels. A deep blue-black paper field holds two handmade, delicate galaxy-filament networks rendered in fine chalk and dry ink: each forms broad arcs and knots, with one network slightly more compact than the other. Keep both patterns equally legible, separated by a narrow strip of warm paper rather than a dramatic split; the scene should read as two careful estimates of the same cosmos, not a collision or battle. Quiet editorial screenprint, muted indigo, warm ivory and soft copper, matte texture, soft studio light, clear silhouette at thumbnail size. The patterns are illustrative and are not survey data or a computed map. No actual telescope, no chart axes, grids, labels, text, letters, numbers, watermark, logo, glowing particles, neon, hologram, sci-fi, bokeh, glossy 3D or stock space imagery.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-des-less-lumpy-comparison.png",
+  "alt_text": "Ilustración generada con IA: dos cartas de galaxias con distribuciones ligeramente distintas, superpuestas sobre una mesa clara.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-des-less-lumpy-comparison.png",
+    "sha256": "96807332057993065b7327febf24a4098a63f18c16fc002385d16c25ffb01107",
+    "bytes": 3443479,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-des-less-lumpy-comparison.png",
+    "sha256": "96807332057993065b7327febf24a4098a63f18c16fc002385d16c25ffb01107",
+    "bytes": 3443479,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-31-hubble-ultra-deep-field-nasa.jpg",
+    "sha256": "1541fe079103ad565a64663351ec8e0343b7f299c5fcf73a491bf6df36cc1783",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual de dos distribuciones esquemáticas; no representa datos de DES ni una simulación. La comparación visual sugiere estimaciones distintas sin atribuirles magnitud estadística ni señalar una causa.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

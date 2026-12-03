@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:05:39Z",
+  "article": "src/content/posts/2026-04-02-comunicacion-laser-como-desbloqueara-datos-gigantes-y-video-hd-para-las-misiones-lunares-tripuladas.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La primera candidata muestra una cápsula tripulada genérica, una estación en Tierra y un enlace fino y visible, que corresponde a la condición de línea de vista descrita. La segunda se lee como un satélite sin tripulación y deja la Luna como un adorno. La nueva cubierta trata la comunicación láser del artículo; la foto anterior mostraba solo el lanzamiento.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "c9e5be91fff2344686cb7f5056000ea120ebd0a180ab73156648dc6e4ae03515",
+      "assessment": "Seleccionada: esquema claro cápsula–estación terrestre con un enlace fino y sin brillo."
+    },
+    "candidate_2": {
+      "sha256": "eb3e483fcdca136c89c64258b2b31c66d2a92f5734767684024fc51123c7b0d3",
+      "assessment": "Rechazada: el vehículo se parece a un satélite sin tripulación y la Luna domina la escena."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial science diagram for an article about Artemis II's optical communications system, which transmitted only when Orion had line of sight to ground stations. Wide 16:9 landscape, exactly 1672 × 941 pixels. On a pale warm-gray paper field, show a small generic crew capsule in the foreground at upper left, a gently curved blue Earth below with one tiny, unmarked ground telescope, and a plain pale Moon disc offset to the side. A single hair-thin, matte ochre line connects capsule to telescope across open space; no line passes through the Moon. This is a simple physical cut-paper diagram with three clear forms, not a detailed orbit map and not actual mission telemetry. Muted ink blue, stone, warm ochre, soft studio light, crisp scale hierarchy and ample negative space. No text, symbols, labels, numbers, logos, starfield, luminous beam, glow, grids, interface, actual spacecraft design, neon, hologram, sci-fi styling, bokeh or glossy CGI.",
+      "sha256": "c9e5be91fff2344686cb7f5056000ea120ebd0a180ab73156648dc6e4ae03515",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial illustration of optical data communication from a lunar-distance spacecraft to a ground receiver, emphasizing precise pointing and line of sight. Wide 16:9, 1672 × 941 pixels. A small generic spacecraft occupies one side of a deep muted blue paper sky, its simple optical terminal aimed toward a plain receiver telescope on a low terrestrial horizon; the two are joined by one extremely thin, non-glowing pencil line. A broad dark curved lunar edge partly enters the frame but does not block the indicated link. Use restrained lithographic ink and colored pencil, slate, warm gray, and one quiet amber accent, soft natural tonal depth, clean and understandable at thumbnail size. This is a conceptual communication diagram, not the actual Orion path or any recorded data. No realistic NASA craft, no starfield, no text, labels, numbers, logos, symbols, interface, bright laser glow, particles, neon, hologram, science fiction, bokeh or glossy 3D.",
+      "sha256": "eb3e483fcdca136c89c64258b2b31c66d2a92f5734767684024fc51123c7b0d3",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial science diagram for an article about Artemis II's optical communications system, which transmitted only when Orion had line of sight to ground stations. Wide 16:9 landscape, exactly 1672 × 941 pixels. On a pale warm-gray paper field, show a small generic crew capsule in the foreground at upper left, a gently curved blue Earth below with one tiny, unmarked ground telescope, and a plain pale Moon disc offset to the side. A single hair-thin, matte ochre line connects capsule to telescope across open space; no line passes through the Moon. This is a simple physical cut-paper diagram with three clear forms, not a detailed orbit map and not actual mission telemetry. Muted ink blue, stone, warm ochre, soft studio light, crisp scale hierarchy and ample negative space. No text, symbols, labels, numbers, logos, starfield, luminous beam, glow, grids, interface, actual spacecraft design, neon, hologram, sci-fi styling, bokeh or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original editorial illustration of optical data communication from a lunar-distance spacecraft to a ground receiver, emphasizing precise pointing and line of sight. Wide 16:9, 1672 × 941 pixels. A small generic spacecraft occupies one side of a deep muted blue paper sky, its simple optical terminal aimed toward a plain receiver telescope on a low terrestrial horizon; the two are joined by one extremely thin, non-glowing pencil line. A broad dark curved lunar edge partly enters the frame but does not block the indicated link. Use restrained lithographic ink and colored pencil, slate, warm gray, and one quiet amber accent, soft natural tonal depth, clean and understandable at thumbnail size. This is a conceptual communication diagram, not the actual Orion path or any recorded data. No realistic NASA craft, no starfield, no text, labels, numbers, logos, symbols, interface, bright laser glow, particles, neon, hologram, science fiction, bokeh or glossy 3D.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-artemis-ii-optical-link.png",
+  "alt_text": "Ilustración generada con IA: una cápsula espacial se comunica mediante una línea fina con un telescopio sobre la Tierra.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-artemis-ii-optical-link.png",
+    "sha256": "c9e5be91fff2344686cb7f5056000ea120ebd0a180ab73156648dc6e4ae03515",
+    "bytes": 2503559,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-artemis-ii-optical-link.png",
+    "sha256": "c9e5be91fff2344686cb7f5056000ea120ebd0a180ab73156648dc6e4ae03515",
+    "bytes": 2503559,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.jpg",
+    "sha256": "eef630d43925d53f1709030211652904083e6fa66f0b622a34fda7afc9b359fe",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Diagrama conceptual del principio de línea de vista entre una nave genérica y un receptor terrestre. No muestra la trayectoria real de Orion, telemetría ni la tasa de datos del enlace O2O.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

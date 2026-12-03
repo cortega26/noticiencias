@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:44:48Z",
+  "article": "src/content/posts/2026-01-24-thomas-edison-podria-haber-creado-el-grafeno-accidentalmente-en-1879.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La segunda candidata separa visualmente el experimento contemporáneo de la pregunta histórica; su contorno vacío evita presentar el filamento de Edison como verificado.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "d86498082c02433ee0a983fc12df0c99009c4e4f69c9f5af74632528ffbb5fdf",
+      "assessment": "El bodegón centra la bombilla moderna, pero su filamento parece convencional y no distingue el interrogante histórico."
+    },
+    "candidate_2": {
+      "sha256": "2936ea873e091469888111924abcc347fd001f92dadc4f949bf497c9dd5d8fd5",
+      "assessment": "Seleccionada: la bombilla moderna, la lámina de carbono y el contorno vacío separan ensayo e hipótesis histórica."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article about a modern experiment that produced graphene-compatible carbon from a heated bamboo filament, while the material of Edison’s historical filaments remains unverified. Landscape 16:9, exactly 1672 × 941 pixels. A single unbranded, modern clear incandescent bulb lies on a pale laboratory surface; through its glass, show one delicate pale bamboo-fiber filament, and beside it a small matte charcoal flake with a subtle fine hexagonal texture. Keep the glass, fiber and carbon flake crisp and physically plausible, arranged as a quiet study still life with generous negative space. Natural soft studio light, graphite and colored-pencil linework with restrained warm gray, ivory and carbon black; no dramatic glow. The experiment is modern and conceptual, not Edison’s actual bulb or historical evidence. No person, hand, logo, readable marks, text, labels, numbers, wires in motion, flame, sparks, neon, hologram, science-fiction styling, bokeh, glossy CGI or stock photography.",
+      "sha256": "d86498082c02433ee0a983fc12df0c99009c4e4f69c9f5af74632528ffbb5fdf",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2, an original editorial magazine illustration about the question of graphene in Edison-era carbon filaments. Wide 16:9 landscape, exactly 1672 × 941 pixels. A paper cutaway diagram shows one plain contemporary glass bulb with a pale bamboo-fiber filament on the left and, across a broad blank gap, the faint unfilled outline of a generic older bulb on the right; a thin irregular carbon sheet sits between them, closer to the modern bulb. The gap is the visual point: the modern experiment does not establish what was in the historical bulb. Muted charcoal, parchment, slate blue and a modest amber accent, precise etching and matte gouache, soft natural light, clean high-contrast silhouettes for a magazine thumbnail. No recognizable antique model, Edison portrait, text, question mark, labels, numbers, logos, brand names, hand, spark, glowing filament, neon, hologram, sci-fi, bokeh, CGI gloss, or watermark.",
+      "sha256": "2936ea873e091469888111924abcc347fd001f92dadc4f949bf497c9dd5d8fd5",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2, an original editorial magazine illustration about the question of graphene in Edison-era carbon filaments. Wide 16:9 landscape, exactly 1672 × 941 pixels. A paper cutaway diagram shows one plain contemporary glass bulb with a pale bamboo-fiber filament on the left and, across a broad blank gap, the faint unfilled outline of a generic older bulb on the right; a thin irregular carbon sheet sits between them, closer to the modern bulb. The gap is the visual point: the modern experiment does not establish what was in the historical bulb. Muted charcoal, parchment, slate blue and a modest amber accent, precise etching and matte gouache, soft natural light, clean high-contrast silhouettes for a magazine thumbnail. No recognizable antique model, Edison portrait, text, question mark, labels, numbers, logos, brand names, hand, spark, glowing filament, neon, hologram, sci-fi, bokeh, CGI gloss, or watermark.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article about a modern experiment that produced graphene-compatible carbon from a heated bamboo filament, while the material of Edison’s historical filaments remains unverified. Landscape 16:9, exactly 1672 × 941 pixels. A single unbranded, modern clear incandescent bulb lies on a pale laboratory surface; through its glass, show one delicate pale bamboo-fiber filament, and beside it a small matte charcoal flake with a subtle fine hexagonal texture. Keep the glass, fiber and carbon flake crisp and physically plausible, arranged as a quiet study still life with generous negative space. Natural soft studio light, graphite and colored-pencil linework with restrained warm gray, ivory and carbon black; no dramatic glow. The experiment is modern and conceptual, not Edison’s actual bulb or historical evidence. No person, hand, logo, readable marks, text, labels, numbers, wires in motion, flame, sparks, neon, hologram, science-fiction styling, bokeh, glossy CGI or stock photography.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-carbon-filament-graphene-question.png",
+  "alt_text": "Ilustración generada con IA: una bombilla contemporánea, una lámina de carbono y la silueta vacía de otra bombilla.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-carbon-filament-graphene-question.png",
+    "sha256": "2936ea873e091469888111924abcc347fd001f92dadc4f949bf497c9dd5d8fd5",
+    "bytes": 3118004,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-carbon-filament-graphene-question.png",
+    "sha256": "2936ea873e091469888111924abcc347fd001f92dadc4f949bf497c9dd5d8fd5",
+    "bytes": 3118004,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-24-edison-bulb-concept-original.webp",
+    "sha256": "5eea97acabda8b218c386ed73c69886e0148c1e3f776f529ec32e79d538b5fe4",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "La escena es conceptual: no representa una bombilla de Edison ni verifica la composición de filamentos históricos; el resultado descrito proviene de un experimento moderno.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

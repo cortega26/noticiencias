@@ -14,8 +14,8 @@ tags:
 excerpt:
   La totalidad del eclipse del 2 de agosto de 2027 alcanzará unos 6 minutos y 23 segundos en su máximo. La
   duración local y la visibilidad dependen de la ubicación.
-image: ~/assets/images/2026-08-28-total-eclipse-2024-nasa.jpg
-image_alt: 'Eclipse solar total del 8 de abril de 2024 visto desde Dallas, como referencia de archivo. Foto: NASA/Keegan Barber.'
+image: '~/assets/images/2026-12-02-eclipse-totality-track-diagram.png'
+image_alt: 'Diagrama conceptual del Sol, la Luna y la Tierra con una franja estrecha de sombra dentro de una zona penumbral más amplia; no está a escala ni representa una ruta concreta.'
 source_url: https://newscientist.com/article/2586640-where-and-when-to-see-2027s-solar-eclipse-of-the-century/
 series: Espacio
 refinery_id: '1030'

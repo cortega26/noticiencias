@@ -11,8 +11,8 @@ tags:
   - 'paleogenética'
   - 'biodiversidad'
   - 'especies en peligro'
-image: '~/assets/images/2026-01-17-cheetah-cave-concept-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de un guepardo junto a una cueva; no representa un ejemplar ni un lugar del estudio.'
+image: '~/assets/images/2026-12-02-cheetah-two-lineages.png'
+image_alt: 'Ilustración generada con IA: dos guepardos estilizados flanquean una doble hélice ramificada en tonos azul y ocre.'
 source_url: 'https://www.nature.com/articles/s43247-025-03021-6'
 refinery_id: '213'
 headlines_variants:

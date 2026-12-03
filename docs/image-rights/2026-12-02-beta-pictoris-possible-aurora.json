@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:52:05Z",
+  "article": "src/content/posts/2026-09-21-senal-de-radio-de-un-exoplaneta-revela-posible-aurora.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "La comparación mantiene abierta la interpretación de la señal: una vista sin brillo y otra con un arco polar tenue. Reduce el efecto de aurora confirmada de la portada anterior y sigue legible en miniatura.",
+  "candidate_comparison": "La candidata 1 presenta dos lecturas posibles del mismo planeta y hace visible la incertidumbre sin texto. La candidata 2 se acerca a una representación única con halo y ondas, pero el detalle es demasiado tenue a tamaño pequeño y puede parecer una aurora observada. Se elige la candidata 1.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show that radio emission from Beta Pictoris b has a proposed auroral interpretation, not a directly observed, confirmed aurora.\nScene/backdrop: Quiet dark astronomical field, without a recognizable star map.\nSubject: The same small generic gas-giant silhouette shown in two simple side-by-side views: one with no visible polar glow, one with only a faint, broken pale arc at the pole. The contrast represents two possible readings of the signal.\nStyle/medium: Restrained science-magazine woodcut and soft gouache, subtle paper grain, dusky charcoal, muted violet-gray and a small cream highlight; no polished 3D render.\nComposition/framing: Two balanced views separated by clear negative space, planet forms readable but modest in size.\nLighting/mood: Observational, cautious, quiet.\nConstraints: No text, labels, numbers, logos, watermark, telescope UI, bright aurora curtains, planet surface detail, rings, orbit lines, neon, dramatic stars, or sci-fi effects. Do not show an aurora as a confirmed observation or reproduce a real planet image.",
+      "sha256": "0adc25857cff0a442d939a9b1cd83642e0d1cec70709379a48e0284ad3539515"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Suggest a possible radio aurora around a young giant exoplanet while keeping the interpretation visibly tentative.\nScene/backdrop: Sparse black astronomical field with one faint star point only.\nSubject: One generic gas-giant planet rendered as a subdued dark disk; near one pole, a very faint incomplete arc is partly lost in the surrounding darkness, with a few soft concentric radio-wave contours fading away from it.\nStyle/medium: Fine ink and colored-pencil astronomy plate on dark paper, muted blue-violet and charcoal, gentle grain, restrained and scientifically sober.\nComposition/framing: Planet offset to one side with broad negative space for the faint signal contours; the incomplete polar arc remains subtle at thumbnail size.\nLighting/mood: Dim and provisional rather than spectacular.\nConstraints: No text, labels, numbers, logos, watermark, telescope equipment, interfaces, bright purple lights, glowing planet surface, orbit lines, grid, alien life, or sci-fi atmosphere. This is a conceptual hypothesis, not an image of an observed aurora.",
+      "sha256": "e689e7d21f65629694206c1052794b1f1d335cd395a2b1d3c41d305c8a02f761"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show that radio emission from Beta Pictoris b has a proposed auroral interpretation, not a directly observed, confirmed aurora.\nScene/backdrop: Quiet dark astronomical field, without a recognizable star map.\nSubject: The same small generic gas-giant silhouette shown in two simple side-by-side views: one with no visible polar glow, one with only a faint, broken pale arc at the pole. The contrast represents two possible readings of the signal.\nStyle/medium: Restrained science-magazine woodcut and soft gouache, subtle paper grain, dusky charcoal, muted violet-gray and a small cream highlight; no polished 3D render.\nComposition/framing: Two balanced views separated by clear negative space, planet forms readable but modest in size.\nLighting/mood: Observational, cautious, quiet.\nConstraints: No text, labels, numbers, logos, watermark, telescope UI, bright aurora curtains, planet surface detail, rings, orbit lines, neon, dramatic stars, or sci-fi effects. Do not show an aurora as a confirmed observation or reproduce a real planet image.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Suggest a possible radio aurora around a young giant exoplanet while keeping the interpretation visibly tentative.\nScene/backdrop: Sparse black astronomical field with one faint star point only.\nSubject: One generic gas-giant planet rendered as a subdued dark disk; near one pole, a very faint incomplete arc is partly lost in the surrounding darkness, with a few soft concentric radio-wave contours fading away from it.\nStyle/medium: Fine ink and colored-pencil astronomy plate on dark paper, muted blue-violet and charcoal, gentle grain, restrained and scientifically sober.\nComposition/framing: Planet offset to one side with broad negative space for the faint signal contours; the incomplete polar arc remains subtle at thumbnail size.\nLighting/mood: Dim and provisional rather than spectacular.\nConstraints: No text, labels, numbers, logos, watermark, telescope equipment, interfaces, bright purple lights, glowing planet surface, orbit lines, grid, alien life, or sci-fi atmosphere. This is a conceptual hypothesis, not an image of an observed aurora.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-beta-pictoris-possible-aurora.png",
+  "alt_text": "Dos vistas conceptuales de un planeta gaseoso genérico: una sin brillo polar y otra con un arco tenue e incompleto; no es una observación directa.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-beta-pictoris-possible-aurora.png",
+    "sha256": "0adc25857cff0a442d939a9b1cd83642e0d1cec70709379a48e0284ad3539515",
+    "bytes": 2476719,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-beta-pictoris-possible-aurora.png",
+    "sha256": "0adc25857cff0a442d939a9b1cd83642e0d1cec70709379a48e0284ad3539515",
+    "bytes": 2476719,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-21-exoplanet-radio-aurora-original.webp",
+    "sha256": "b2a84f95b01d0461bf49a01814893ef89b9e19d2d4f4e0067c3e46aa04f96c99",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Las dos figuras son un planeta genérico bajo dos interpretaciones posibles. No son imágenes observacionales de Beta Pictoris b y el arco no demuestra una aurora. La señal de radio y su origen auroral se describen en un preprint y requieren confirmación.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

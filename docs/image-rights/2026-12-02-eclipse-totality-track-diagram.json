@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:39:19Z",
+  "article": "src/content/posts/2026-08-28-el-eclipse-solar-de-2027-durara-seis-minutos-y-veintitres-segundos.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "El diagrama muestra la relación entre la franja estrecha de totalidad y la variación local de duración, que es el ángulo central del artículo. Es legible y mantiene la geometría como conceptual; no atribuye fecha, escala ni ubicación.",
+  "candidate_comparison": "La candidata 1 explica el recorrido de la sombra y distingue franja estrecha y penumbra. La candidata 2 muestra un eclipse total atmosférico, pero no supera la fotografía NASA actual en claridad de escena y tampoco explica la dependencia geográfica. Se elige la candidata 1 por su ajuste específico a la pregunta del artículo.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Show why a total solar eclipse is visible only along a narrow track and why the longest duration belongs to one location, as a conceptual geometry diagram.\nScene/backdrop: Quiet warm ivory field with generous negative space.\nSubject: A clear simplified side view of a Sun, a Moon passing between, and a small curved section of Earth; a narrow central shadow reaches only a slim band on the surface, with a broader soft penumbra around it.\nStyle/medium: Sober science-magazine cut-paper and ink illustration, subtle printed texture, accurate relative order of bodies, simple shapes, calm charcoal, muted ochre, and soft blue.\nComposition/framing: Three distinct bodies arranged left to right, narrow shadow path easy to read at thumbnail size; diagram is explicitly not to scale.\nLighting/mood: Clear and explanatory, no dramatic spectacle.\nConstraints: No text, letters, numbers, labels, logos, watermark, grid, map outlines, people, spacecraft, stars, neon, or glow. Do not encode a numerical duration, date, exact viewing location, or precise scale.",
+      "sha256": "d5f92c920b4209953b48544bf487397dca8a5cbfe0ea6737d682bbd244c30586"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Depict the visual moment of totality for a future eclipse without pretending this is a photograph of the 2027 event.\nScene/backdrop: A quiet open sky above a low, generic land horizon with no recognizable landmarks.\nSubject: The dark disk of the Moon fully covers the Sun; a restrained white corona appears around it. A single narrow strip of the horizon is touched by the eclipse shadow while the rest remains in soft daylight, suggesting that duration depends on where an observer stands.\nStyle/medium: Hand-painted editorial lithograph with nuanced ink and watercolor, natural solar corona, restrained dark blue and warm gray palette, tactile paper texture.\nComposition/framing: Eclipse disk off center in the upper half and a simple long horizon below, with clear shapes and uncluttered negative space.\nLighting/mood: Quiet, natural, scientifically sober.\nConstraints: No text, letters, numbers, labels, logos, watermark, people, map, equipment, exaggerated rays, star field, sci-fi glow, or photoreal recreation of an actual event or location. Do not imply a specific observation site or duration.",
+      "sha256": "08e9805121c075f6c021f6dc8a9638dc0db771e9ca9a1efc177a4ec859604831"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Show why a total solar eclipse is visible only along a narrow track and why the longest duration belongs to one location, as a conceptual geometry diagram.\nScene/backdrop: Quiet warm ivory field with generous negative space.\nSubject: A clear simplified side view of a Sun, a Moon passing between, and a small curved section of Earth; a narrow central shadow reaches only a slim band on the surface, with a broader soft penumbra around it.\nStyle/medium: Sober science-magazine cut-paper and ink illustration, subtle printed texture, accurate relative order of bodies, simple shapes, calm charcoal, muted ochre, and soft blue.\nComposition/framing: Three distinct bodies arranged left to right, narrow shadow path easy to read at thumbnail size; diagram is explicitly not to scale.\nLighting/mood: Clear and explanatory, no dramatic spectacle.\nConstraints: No text, letters, numbers, labels, logos, watermark, grid, map outlines, people, spacecraft, stars, neon, or glow. Do not encode a numerical duration, date, exact viewing location, or precise scale.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration, wide 16:9.\nPrimary request: Depict the visual moment of totality for a future eclipse without pretending this is a photograph of the 2027 event.\nScene/backdrop: A quiet open sky above a low, generic land horizon with no recognizable landmarks.\nSubject: The dark disk of the Moon fully covers the Sun; a restrained white corona appears around it. A single narrow strip of the horizon is touched by the eclipse shadow while the rest remains in soft daylight, suggesting that duration depends on where an observer stands.\nStyle/medium: Hand-painted editorial lithograph with nuanced ink and watercolor, natural solar corona, restrained dark blue and warm gray palette, tactile paper texture.\nComposition/framing: Eclipse disk off center in the upper half and a simple long horizon below, with clear shapes and uncluttered negative space.\nLighting/mood: Quiet, natural, scientifically sober.\nConstraints: No text, letters, numbers, labels, logos, watermark, people, map, equipment, exaggerated rays, star field, sci-fi glow, or photoreal recreation of an actual event or location. Do not imply a specific observation site or duration.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-eclipse-totality-track-diagram.png",
+  "alt_text": "Diagrama conceptual del Sol, la Luna y la Tierra con una franja estrecha de sombra dentro de una zona penumbral más amplia; no está a escala ni representa una ruta concreta.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-eclipse-totality-track-diagram.png",
+    "sha256": "d5f92c920b4209953b48544bf487397dca8a5cbfe0ea6737d682bbd244c30586",
+    "bytes": 2557430,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-eclipse-totality-track-diagram.png",
+    "sha256": "d5f92c920b4209953b48544bf487397dca8a5cbfe0ea6737d682bbd244c30586",
+    "bytes": 2557430,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-28-total-eclipse-2024-nasa.jpg",
+    "sha256": "bd6ad7813caf3d7e414fe002bd27c9b89a1efb0299a85fdb989c0948a4d7b3b6",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Es un esquema conceptual de la geometría de un eclipse, sin escala ni ruta geográfica concreta. No muestra la duración de 2027, la zona de máxima duración ni condiciones topográficas locales.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

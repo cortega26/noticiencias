@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:01:37Z",
+  "article": "src/content/posts/2026-02-16-un-ingrediente-inesperado-puede-hacer-el-pan-mucho-mas-saludable.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 presenta tres muestras distintas junto con la harina de girasol, lo que se ajusta al estudio de formulaciones y textura. La segunda es una naturaleza muerta más parecida a una imagen gastronómica genérica y centra demasiado un único pan. La primera sustituye el bodegón previo con una flor de girasol por una escena de comparación experimental, sin sugerir un beneficio para la salud.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "cf650ceb23eac9b849ababc0e97cc423d5c6d6402c8aef13507ea459e1e9d544",
+      "assessment": "Seleccionada: varias muestras de pan y el ingrediente estudiado; una comparación legible y sobria."
+    },
+    "candidate_2": {
+      "sha256": "d3a88fc34612d305243766ccb1012617ec746f5e35668765b225a059321f9f2c",
+      "assessment": "Rechazada: más parecida a una fotografía editorial de pan y menos específica del diseño comparativo del artículo."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial food-science cover for an article about an experiment testing partially defatted sunflower-seed flour in bread formulations, where composition and texture were measured but health benefits in people were not. Landscape 16:9, exactly 1672 × 941 pixels. On a clean baker's workbench, three modest cut bread samples sit in a shallow arc, with subtly different crumb density and color; a small dish of pale sunflower-seed flour and a few husks rest in the foreground. Keep the samples unmarked and do not imply a ranking or a health benefit. Tactile editorial gouache and colored pencil, warm neutral bread tones with a small sunflower-yellow accent, soft natural window light, restrained composition and clear thumbnail focus. Conceptual still life, not the study's actual loaves. No whole sunflower bloom, no leaves, no people, no measuring text, letters, labels, numbers, logo, watermark, glowing effects, bokeh, glossy food-ad styling or artificial perfection.",
+      "sha256": "cf650ceb23eac9b849ababc0e97cc423d5c6d6402c8aef13507ea459e1e9d544",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original science-magazine illustration about sunflower processing by-product being tested in experimental bread recipes. Wide 16:9, 1672 × 941 pixels. A single rustic, dark-gold loaf is cut open on a plain pale ceramic board; its airy, seed-speckled interior is the main subject. Beside it, a shallow bowl contains fine pale sunflower press-cake flour, visually distinct from whole seeds. Compose as an intimate kitchen-study still life with one quiet blue-gray kitchen towel, soft daylight, matte paper-and-gouache texture and crisp central focus. Do not show a sunflower flower, fields, nutrition claims, medical symbols, actual study data or exact test samples. No text, letters, labels, numbers, logos, watermark, hands, glossy advertising shine, bokeh or CGI.",
+      "sha256": "d3a88fc34612d305243766ccb1012617ec746f5e35668765b225a059321f9f2c",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial food-science cover for an article about an experiment testing partially defatted sunflower-seed flour in bread formulations, where composition and texture were measured but health benefits in people were not. Landscape 16:9, exactly 1672 × 941 pixels. On a clean baker's workbench, three modest cut bread samples sit in a shallow arc, with subtly different crumb density and color; a small dish of pale sunflower-seed flour and a few husks rest in the foreground. Keep the samples unmarked and do not imply a ranking or a health benefit. Tactile editorial gouache and colored pencil, warm neutral bread tones with a small sunflower-yellow accent, soft natural window light, restrained composition and clear thumbnail focus. Conceptual still life, not the study's actual loaves. No whole sunflower bloom, no leaves, no people, no measuring text, letters, labels, numbers, logo, watermark, glowing effects, bokeh, glossy food-ad styling or artificial perfection.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original science-magazine illustration about sunflower processing by-product being tested in experimental bread recipes. Wide 16:9, 1672 × 941 pixels. A single rustic, dark-gold loaf is cut open on a plain pale ceramic board; its airy, seed-speckled interior is the main subject. Beside it, a shallow bowl contains fine pale sunflower press-cake flour, visually distinct from whole seeds. Compose as an intimate kitchen-study still life with one quiet blue-gray kitchen towel, soft daylight, matte paper-and-gouache texture and crisp central focus. Do not show a sunflower flower, fields, nutrition claims, medical symbols, actual study data or exact test samples. No text, letters, labels, numbers, logos, watermark, hands, glossy advertising shine, bokeh or CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-sunflower-bread-study.png",
+  "alt_text": "Ilustración generada con IA: tres muestras de pan junto a un cuenco con harina de semilla de girasol.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-sunflower-bread-study.png",
+    "sha256": "cf650ceb23eac9b849ababc0e97cc423d5c6d6402c8aef13507ea459e1e9d544",
+    "bytes": 3223453,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-sunflower-bread-study.png",
+    "sha256": "cf650ceb23eac9b849ababc0e97cc423d5c6d6402c8aef13507ea459e1e9d544",
+    "bytes": 3223453,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-02-16-sunflower-bread-concept-original.webp",
+    "sha256": "39192fd64c48bfb6abea9889a58d4301c8b66356923906ae541a0a006f74de68",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Bodegón ilustrativo; no muestra panes del estudio ni un resultado clínico. Las muestras no implican superioridad, receta recomendada ni beneficio de salud.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

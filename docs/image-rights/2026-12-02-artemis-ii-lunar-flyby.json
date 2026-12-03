@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:37:35Z",
+  "article": "src/content/posts/2026-01-18-nasa-se-prepara-para-un-paso-historico-en-la-exploracion-espacial-humana-con-artemis-ii.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La primera candidata da más presencia a la cápsula y el arco ayuda a leer el sobrevuelo; la segunda era atmosférica, pero dejaba el vehículo demasiado pequeño para una miniatura.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "9231248c35ff77f5e454a110e69a62c02c554285ff99b1cb39f5a8da21506135",
+      "assessment": "Seleccionada: vehículo central legible y un arco único que sugiere el paso cercano sin representar una órbita cerrada."
+    },
+    "candidate_2": {
+      "sha256": "ff88f797be9b59f0219ab5cf2bc0920dd04ea8dded81b9d73e71ed4cfb1ce56b",
+      "assessment": "La escena tenía una atmósfera sobria, pero la cápsula pequeña perdía jerarquía en miniatura."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: an original editorial science cover illustration for a Spanish article explaining that Artemis II completed a crewed lunar flyby and returned to Earth, without landing or entering lunar orbit. Landscape 16:9, exactly 1672 × 941 pixels. A generic compact crew capsule passes in front of the curved lunar limb; Earth is visible beyond it in cool blue daylight. A single fine graphite arc sweeps past the Moon and bends back toward Earth, open-ended and understated so it reads as a flyby route, not an orbit or landing. Restrained gouache and technical pen on a pale warm-gray field, natural directional light, realistic scale relationships, crisp simple shapes, strong small-size readability. Conceptual illustration, not a depiction of the exact spacecraft, crew or mission recording. No people, faces, flags, mission patches, NASA marks, rockets, surface landing, extra vehicles, text, labels, numbers, arrows, stars as particles, neon, glow, holograms, dramatic sci-fi lighting, bokeh, glossy CGI or watermark.",
+      "sha256": "9231248c35ff77f5e454a110e69a62c02c554285ff99b1cb39f5a8da21506135",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: an original editorial magazine illustration for a Spanish article about the completed Artemis II mission, which flew past the Moon and returned to Earth without landing. Wide 16:9 landscape, exactly 1672 × 941 pixels. Seen from a calm, distant vantage, show the blue Earth at upper right, a broad charcoal lunar curve along the lower foreground, and one small unmarked capsule moving through the open space between them. No route line: the shared framing alone suggests the Earth-Moon journey. Natural sunlight, soft mineral shadows, subtle hand-painted gouache and precise pencil edges, low-saturation blue, stone gray and warm ivory, clean composition with one focal capsule. The capsule is generic and conceptual, not the exact Artemis II vehicle or a mission photograph. No people, faces, labels, text, numbers, logos, patches, landing, orbit, rocket, stars, planets beyond Earth and Moon, glowing effects, neon, holograms, bokeh, glossy CGI or watermark.",
+      "sha256": "ff88f797be9b59f0219ab5cf2bc0920dd04ea8dded81b9d73e71ed4cfb1ce56b",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: an original editorial science cover illustration for a Spanish article explaining that Artemis II completed a crewed lunar flyby and returned to Earth, without landing or entering lunar orbit. Landscape 16:9, exactly 1672 × 941 pixels. A generic compact crew capsule passes in front of the curved lunar limb; Earth is visible beyond it in cool blue daylight. A single fine graphite arc sweeps past the Moon and bends back toward Earth, open-ended and understated so it reads as a flyby route, not an orbit or landing. Restrained gouache and technical pen on a pale warm-gray field, natural directional light, realistic scale relationships, crisp simple shapes, strong small-size readability. Conceptual illustration, not a depiction of the exact spacecraft, crew or mission recording. No people, faces, flags, mission patches, NASA marks, rockets, surface landing, extra vehicles, text, labels, numbers, arrows, stars as particles, neon, glow, holograms, dramatic sci-fi lighting, bokeh, glossy CGI or watermark.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: an original editorial magazine illustration for a Spanish article about the completed Artemis II mission, which flew past the Moon and returned to Earth without landing. Wide 16:9 landscape, exactly 1672 × 941 pixels. Seen from a calm, distant vantage, show the blue Earth at upper right, a broad charcoal lunar curve along the lower foreground, and one small unmarked capsule moving through the open space between them. No route line: the shared framing alone suggests the Earth-Moon journey. Natural sunlight, soft mineral shadows, subtle hand-painted gouache and precise pencil edges, low-saturation blue, stone gray and warm ivory, clean composition with one focal capsule. The capsule is generic and conceptual, not the exact Artemis II vehicle or a mission photograph. No people, faces, labels, text, numbers, logos, patches, landing, orbit, rocket, stars, planets beyond Earth and Moon, glowing effects, neon, holograms, bokeh, glossy CGI or watermark.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-artemis-ii-lunar-flyby.png",
+  "alt_text": "Ilustración generada con IA: una cápsula espacial genérica pasa junto a la Luna, con la Tierra al fondo y un arco de trayectoria.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-artemis-ii-lunar-flyby.png",
+    "sha256": "9231248c35ff77f5e454a110e69a62c02c554285ff99b1cb39f5a8da21506135",
+    "bytes": 2628723,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-artemis-ii-lunar-flyby.png",
+    "sha256": "9231248c35ff77f5e454a110e69a62c02c554285ff99b1cb39f5a8da21506135",
+    "bytes": 2628723,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-18-artemis-ii-earthset-nasa.jpg",
+    "sha256": "52d3c4e45d465d80f67a67af0b1c82aa3be5106257d61c47d332589c9c478c6c",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Escena conceptual del sobrevuelo; la cápsula no representa al vehículo exacto ni documenta la misión, la tripulación o una observación en vuelo.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

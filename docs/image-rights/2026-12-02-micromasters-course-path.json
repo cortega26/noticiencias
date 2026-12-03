@@ -1,0 +1,61 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:44:48Z",
+  "article": "src/content/posts/2026-01-15-cursos-en-linea-abren-puertas-a-nuevas-carreras.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La candidata 2 sitúa cinco módulos de estudio entre una válvula industrial y un libro, vinculando el aprendizaje con el trabajo sin inventar a la persona ni el resultado general. La composición resulta más específica que la secuencia de libros de la candidata 1.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "a1445f74dea771f38321c713f166c5530a1481a089115a4fe50df965822f0088",
+      "assessment": "La secuencia de libros comunica una trayectoria formativa, pero no incorpora el contexto laboral que distingue el caso."
+    },
+    "candidate_2": {
+      "sha256": "af629dbe33f1a651392365868186865734d1b2e0b8287fcefffbf0015dd191b0",
+      "assessment": "Seleccionada: mantiene una silueta clara y relaciona el estudio individual con el trabajo industrial descrito."
+    }
+  },
+  "candidate_prompt_records": [],
+  "input_images": [],
+  "generation_prompt": "Create candidate direction 2 of 2, an ORIGINAL editorial science cover illustration for a Spanish article about an individual who completed a five-course online supply-chain MicroMasters while working full-time, then entered a master's program. 16:9 landscape, exactly 1672 × 941 pixels. A top-down, precise colored-pencil and muted gouache still life: a single brushed-steel industrial valve wheel cropped at the upper left, five small unmarked course cards laid in a measured row across a clean off-white work surface, and one closed dark-indigo academic book at the far right. The row suggests a personal learning route alongside industrial work, without charts or literal graduation symbolism. Natural window light, restrained palette of indigo, mineral green, warm paper and one copper accent; carefully spaced forms, editorial print texture, confident asymmetry, strong silhouette when reduced to thumbnail. The story is one person's experience, not a general outcome. No people, faces, hands, words, letters, numbers, labels, logos, identifiable refinery, computer, laptop, screen, diagrams, arrows, watermark, excess props, neon, glow, CGI gloss, stock photography, science-fiction styling, or decorative particles.",
+  "rejected_candidate_prompt": "Create a restrained editorial science magazine cover illustration, candidate direction 1 of 2, for a Spanish article about one student's route from a five-course online supply-chain MicroMasters to a master's program. Landscape, 16:9, intended final size 1672 × 941 pixels. Scene: five small, unmarked study booklets arranged in a gentle ascending path toward one larger open book, with a single simple brass chain link beside them as a quiet supply-chain cue. The books are the clear central subject, on a pale warm-gray tabletop; ample calm negative space, natural side light, tactile paper and graphite texture, precise hand-drawn edges with restrained indigo, muted teal, and ochre. Serious, specific, editorial still life; soft depth and crisp thumbnail silhouette. The article concerns one individual's experience, not a general outcome. No person, face, hands, screen, laptop, diploma, school seal, logos, readable marks, text, letters, numbers, charts, arrows, labels, watermark, glowing effects, neon, CGI gloss, stock-photo staging, piles of props, or decorative particles.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-micromasters-course-path.png",
+  "alt_text": "Ilustración generada con IA: cinco tarjetas de estudio, una válvula industrial y un libro oscuro sobre una mesa clara.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-micromasters-course-path.png",
+    "sha256": "af629dbe33f1a651392365868186865734d1b2e0b8287fcefffbf0015dd191b0",
+    "bytes": 2945359,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-micromasters-course-path.png",
+    "sha256": "af629dbe33f1a651392365868186865734d1b2e0b8287fcefffbf0015dd191b0",
+    "bytes": 2945359,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-15-micromasters-learning-original.webp",
+    "sha256": "4bc1fe4140556eadfa1fbd82957d3214c3c98e14d7abda91f148797eb996f2d6",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Escena editorial conceptual sobre la experiencia individual; la válvula no identifica la refinería ni acredita resultados educativos generales.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

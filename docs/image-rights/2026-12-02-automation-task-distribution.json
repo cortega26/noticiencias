@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:10:35Z",
+  "article": "src/content/posts/2026-05-07-el-mit-descubre-que-la-automatizacion-no-mejora-la-productividad-como-se-creia.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 representa la exposición desigual de tareas a la automatización en dos procesos, un mecanismo central del estudio. La candidata 2 mezcla mecanismos, fichas y un mapa de Estados Unidos que puede hacer que la desigualdad parezca una medida geográfica. La primera evita trabajadores sintéticos, no promete un efecto actual y mejora la imagen anterior de un trabajador genérico mirando un brazo robótico.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "9b03d0d506c939bd815f36d88080193232b5790f27bc0162a85b84f1c7a8ad53",
+      "assessment": "Seleccionada: dos líneas de tareas y un brazo robótico, con lectura clara y sin personas inventadas."
+    },
+    "candidate_2": {
+      "sha256": "6c2a4fd13edd87ca04296bd2831f8d29c7092e274c9169b5095a85ff68bb8133",
+      "assessment": "Rechazada: mapa, engranajes y fichas producen una metáfora más confusa y casi cartográfica."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial illustration for an economics explainer about a study estimating how automation related to wage inequality between groups across US industries from 1980 to 2016. Landscape 16:9, 1672 × 941 pixels. A quiet, empty factory floor is seen as a clean paper-cut diagram: two parallel conveyor lines carry identical unmarked work-task blocks; a small industrial robot arm has taken over only a few blocks on one line, while the two lines lead toward separate workbenches at different distances. No person is shown and no direct wage amount is depicted. Muted steel blue, warm gray and restrained rust, tactile gouache and pencil, soft daylight, ordered shapes and strong readable composition. Conceptual illustration of tasks and groups, not a measured factory or a prediction. No text, symbols, labels, numbers, logos, human figures, faces, hands, coin stacks, charts, axes, glow, neon, hologram, sci-fi, bokeh or glossy 3D.",
+      "sha256": "9b03d0d506c939bd815f36d88080193232b5790f27bc0162a85b84f1c7a8ad53",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial illustration for a Spanish article about an economic study estimating automation's contribution to wage inequality between groups in the United States during 1980–2016. Wide 16:9, exactly 1672 × 941 pixels. On a pale economist's desk, two distinct small clusters of blank wooden task tokens sit at different heights; a compact, unbranded gear mechanism rests between them, with a few tokens from one cluster replaced by smooth metal pieces. The arrangement suggests that technology can change the distribution of tasks without depicting individual workers or declaring an outcome for today. Quiet still-life composition, matte colored pencil and restrained gouache, natural light, desaturated slate, warm wood and one muted brass accent. Entirely symbolic, not a chart, not a literal wage comparison, no exact numerical proportions. No writing, labels, numbers, brand, logo, faces, hands, coins, interface, glow, particles, neon, hologram, sci-fi, bokeh or polished CGI.",
+      "sha256": "6c2a4fd13edd87ca04296bd2831f8d29c7092e274c9169b5095a85ff68bb8133",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial illustration for an economics explainer about a study estimating how automation related to wage inequality between groups across US industries from 1980 to 2016. Landscape 16:9, 1672 × 941 pixels. A quiet, empty factory floor is seen as a clean paper-cut diagram: two parallel conveyor lines carry identical unmarked work-task blocks; a small industrial robot arm has taken over only a few blocks on one line, while the two lines lead toward separate workbenches at different distances. No person is shown and no direct wage amount is depicted. Muted steel blue, warm gray and restrained rust, tactile gouache and pencil, soft daylight, ordered shapes and strong readable composition. Conceptual illustration of tasks and groups, not a measured factory or a prediction. No text, symbols, labels, numbers, logos, human figures, faces, hands, coin stacks, charts, axes, glow, neon, hologram, sci-fi, bokeh or glossy 3D.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original editorial illustration for a Spanish article about an economic study estimating automation's contribution to wage inequality between groups in the United States during 1980–2016. Wide 16:9, exactly 1672 × 941 pixels. On a pale economist's desk, two distinct small clusters of blank wooden task tokens sit at different heights; a compact, unbranded gear mechanism rests between them, with a few tokens from one cluster replaced by smooth metal pieces. The arrangement suggests that technology can change the distribution of tasks without depicting individual workers or declaring an outcome for today. Quiet still-life composition, matte colored pencil and restrained gouache, natural light, desaturated slate, warm wood and one muted brass accent. Entirely symbolic, not a chart, not a literal wage comparison, no exact numerical proportions. No writing, labels, numbers, brand, logo, faces, hands, coins, interface, glow, particles, neon, hologram, sci-fi, bokeh or polished CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-automation-task-distribution.png",
+  "alt_text": "Ilustración generada con IA: un brazo robótico manipula una pieza en una de dos líneas de trabajo paralelas.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-automation-task-distribution.png",
+    "sha256": "9b03d0d506c939bd815f36d88080193232b5790f27bc0162a85b84f1c7a8ad53",
+    "bytes": 3100698,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-automation-task-distribution.png",
+    "sha256": "9b03d0d506c939bd815f36d88080193232b5790f27bc0162a85b84f1c7a8ad53",
+    "bytes": 3100698,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-05-07-automation-wages-original.webp",
+    "sha256": "e39e18aa75363d6a5dd9e46014442c315ba36374bfb95cecfa581ae7a69e96dd",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual de tareas y automatización; no representa una fábrica, grupo demográfico, empleo, salario o pronóstico concreto. La estimación citada en el artículo se refiere a EE. UU. entre 1980 y 2016.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

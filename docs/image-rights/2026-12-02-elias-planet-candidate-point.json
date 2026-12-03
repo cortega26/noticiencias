@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:48:15Z",
+  "article": "src/content/posts/2026-09-17-a-450-anos-luz-estrella-esconde-punto-de-luz-tan-joven-como-bebe.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 2 of 2",
+  "selection_reason": "La candidata mantiene el objeto como punto débil dentro del hueco, que refleja mejor el tipo de detección y su incertidumbre que la esfera grande y luminosa de la portada anterior. Sigue siendo legible en el disco sin dibujar una órbita no medida.",
+  "candidate_comparison": "La candidata 1 sitúa una luz pequeña al extremo del disco, pero se confunde con una estrella de fondo. La candidata 2 hace más claro que el punto está junto al hueco y evita darle una superficie planetaria reconocible. La portada anterior mostraba un planeta grande y brillante y una estrella intensa, como una reconstrucción segura; se elige la candidata 2 por precisión editorial y legibilidad.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Represent a young planet candidate detected as a point of light inside a gap in a protoplanetary disk, while preserving uncertainty about its identity, mass, and orbit.\nScene/backdrop: A dark, calm astronomical field with a broad edge-on disk of gas and dust around a young star.\nSubject: A small, faint, point-like light within one visible gap of the disk; do not render it as a large recognizable sphere. The gap is visible but does not have a sharp artificial edge.\nStyle/medium: Science-magazine lithograph with fine ink and muted mineral pigments, layered dust texture and natural irregularity, restrained charcoal, ochre, and slate-blue.\nComposition/framing: The disk spans the frame diagonally; the candidate point is small but findable near the right third, with ample dark space.\nLighting/mood: Dim natural starlight, observational and tentative, not spectacular.\nConstraints: No text, labels, numbers, logos, watermark, grids, telescope interfaces, orbit lines, arrows, alien life, glowing planet surface, or sci-fi effects. Do not imply a measured orbit, a confirmed identity, or exact observed appearance.",
+      "sha256": "168e7a90efd2b3efee7063fca05da3e965dea14177411e9a71df5b38739774ef"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show the difference between a dark gap in a young star's dust disk and the still-uncertain faint point observed within it.\nScene/backdrop: A quiet black astronomical field, no constellation or identifiable real sky.\nSubject: An almost edge-on dusty disk with an uneven opening; at the edge of the opening, a single tiny muted light point partly softened by dust, neither a clear planet sphere nor an empty gap.\nStyle/medium: Restrained observational astronomy plate in charcoal, colored pencil, and subtle gouache on dark paper; textured and legible, no glossy digital effects.\nComposition/framing: Medium-wide diagonal disk with a balanced amount of negative space; the small candidate remains visible at article-cover size.\nLighting/mood: Faint reflected light and subdued contrast, careful and provisional.\nConstraints: No text, labels, numbers, orbit, scale, markers, logos, watermark, telescope interface, dramatic flares, neon, or sci-fi atmosphere. This is a conceptual illustration, not a telescope image or actual reconstruction.",
+      "sha256": "86d828af9fccf77908569b4f6cc5ef4195ebb9f76f243e447761eb79a457507b"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show the difference between a dark gap in a young star's dust disk and the still-uncertain faint point observed within it.\nScene/backdrop: A quiet black astronomical field, no constellation or identifiable real sky.\nSubject: An almost edge-on dusty disk with an uneven opening; at the edge of the opening, a single tiny muted light point partly softened by dust, neither a clear planet sphere nor an empty gap.\nStyle/medium: Restrained observational astronomy plate in charcoal, colored pencil, and subtle gouache on dark paper; textured and legible, no glossy digital effects.\nComposition/framing: Medium-wide diagonal disk with a balanced amount of negative space; the small candidate remains visible at article-cover size.\nLighting/mood: Faint reflected light and subdued contrast, careful and provisional.\nConstraints: No text, labels, numbers, orbit, scale, markers, logos, watermark, telescope interface, dramatic flares, neon, or sci-fi atmosphere. This is a conceptual illustration, not a telescope image or actual reconstruction.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Represent a young planet candidate detected as a point of light inside a gap in a protoplanetary disk, while preserving uncertainty about its identity, mass, and orbit.\nScene/backdrop: A dark, calm astronomical field with a broad edge-on disk of gas and dust around a young star.\nSubject: A small, faint, point-like light within one visible gap of the disk; do not render it as a large recognizable sphere. The gap is visible but does not have a sharp artificial edge.\nStyle/medium: Science-magazine lithograph with fine ink and muted mineral pigments, layered dust texture and natural irregularity, restrained charcoal, ochre, and slate-blue.\nComposition/framing: The disk spans the frame diagonally; the candidate point is small but findable near the right third, with ample dark space.\nLighting/mood: Dim natural starlight, observational and tentative, not spectacular.\nConstraints: No text, labels, numbers, logos, watermark, grids, telescope interfaces, orbit lines, arrows, alien life, glowing planet surface, or sci-fi effects. Do not imply a measured orbit, a confirmed identity, or exact observed appearance.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-elias-planet-candidate-point.png",
+  "alt_text": "Ilustración conceptual de un disco de polvo alrededor de una estrella joven y un pequeño punto de luz dentro de un hueco; no es una imagen del telescopio ni confirma un planeta.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-elias-planet-candidate-point.png",
+    "sha256": "86d828af9fccf77908569b4f6cc5ef4195ebb9f76f243e447761eb79a457507b",
+    "bytes": 2511238,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-elias-planet-candidate-point.png",
+    "sha256": "86d828af9fccf77908569b4f6cc5ef4195ebb9f76f243e447761eb79a457507b",
+    "bytes": 2511238,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-17-young-planet-disk-gap-original.webp",
+    "sha256": "a000b1fdb5acd079d5d3dabbd9351f54b91e024a0dccfcf49b6ec1627665aa62",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Disco y punto de luz genéricos, no imagen de Keck, VLT ni ALMA. El punto no confirma por sí solo que sea un planeta; no se representa una masa, un movimiento orbital o rasgos observados directamente.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

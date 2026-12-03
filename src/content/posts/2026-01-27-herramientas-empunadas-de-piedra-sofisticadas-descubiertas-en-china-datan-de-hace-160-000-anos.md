@@ -13,8 +13,8 @@ tags:
   - petraglia
   - marwick
   - denisovano
-image: ~/assets/images/2026-01-27-xigou-stone-concept-original.webp
-image_alt: 'Ilustración conceptual generada con IA de una lasca de piedra genérica; no representa una pieza de Xigou.'
+image: '~/assets/images/2026-12-02-xigou-possible-hafting.png'
+image_alt: 'Ilustración generada con IA: una lasca de piedra gris y un mango corto de madera se mantienen separados por un trazo discontinuo.'
 source_url: https://livescience.com/archaeology/human-evolution/160-000-year-old-sophisticated-stone-tools-discovered-in-china-may-not-have-been-made-by-homo-sapiens
 refinery_id: '235'
 headlines_variants:

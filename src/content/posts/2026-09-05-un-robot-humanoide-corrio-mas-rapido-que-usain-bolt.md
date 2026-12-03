@@ -14,8 +14,8 @@ tags:
   - usain bolt
   - juegos mundiales de robots
 excerpt: Un robot registró 8,64 segundos en una carrera de 100 metros, según reportes desde Pekín. La comparación con el récord humano requiere matices.
-image: ~/assets/images/2026-09-05-humanoid-robot-sprint-original.webp
-image_alt: 'Ilustración generada con IA de un robot bípedo experimental corriendo solo en una pista de atletismo.'
+image: '~/assets/images/2026-12-02-robot-and-athlete-separate-tracks.png'
+image_alt: 'Ilustración conceptual de una persona corredora y un robot humanoide en pistas separadas; no representa a Usain Bolt ni al robot del evento.'
 source_url: https://livescience.com/technology/robotics/faster-than-usain-bolt-heres-all-the-records-robot-athletes-broke-at-this-years-world-humanoid-robot-games-in-china
 refinery_id: '1779'
 headlines_variants:

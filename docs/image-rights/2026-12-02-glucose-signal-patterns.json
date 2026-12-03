@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:25:36Z",
+  "article": "src/content/posts/2026-08-26-por-que-tu-sensor-de-glucosa-podria-estar-revelando-mas-de-lo-que-crees.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La candidata 2 muestra un sensor genérico, una tendencia amplia, variaciones rápidas y huecos de registro, elementos que el artículo describe. La candidata 1 fue rechazada porque incorporó texto visible a pesar de la instrucción de no incluirlo. La imagen elegida evita luces artificiales y no parece una medición clínica real, a diferencia de la portada previa basada en ondas luminosas.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "7bbb54c432071110ade4790f58863767ab2ee87ba2d56d65fe016d0d98bf0711",
+      "assessment": "Rechazada: contiene el nombre del modelo y una frase explicativa visible, en contra de las reglas de portada."
+    },
+    "candidate_2": {
+      "sha256": "90d6b7ee8bc2ed173edcdf72a9db80db257662fa886ffff07af432cde640c08c",
+      "assessment": "Seleccionada: un sensor sin marca y dos ritmos de señal con huecos esquemáticos, sin texto ni valores."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial health-technology illustration about GlucoFM learning patterns from continuous glucose-monitoring records, with retrospective prediction results that do not establish a diagnostic or treatment benefit. Landscape 16:9, exactly 1672 × 941 pixels. On a softly lit pale desk, one generic, unbranded round sensor puck rests beside a long blank strip of paper. On the strip, a broad slow pencil curve sits under a much finer, irregular line; a few clean gaps remain in the record. No axes, scale, units, or plotted values. Tactile editorial ink and colored pencil, warm paper, restrained slate blue and muted ochre, crisp focus and uncluttered hierarchy. Conceptual diagram only, not a real glucose trace, device, patient, diagnosis, or treatment recommendation. No medical cross, body, face, text, labels, numbers, grid, screen, interface, glowing dots, neon, hologram, bokeh or glossy CGI.",
+      "sha256": "7bbb54c432071110ade4790f58863767ab2ee87ba2d56d65fe016d0d98bf0711",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial science diagram for an article about a foundation model that learns patterns from continuous glucose-monitoring signals and preserves gaps in the records. Wide 16:9, 1672 × 941 pixels. A small generic sensor disk sits at the left edge; from it, one unmarked paper ribbon travels across a pale field and separates into two flat ink-wash ribbons: one broad gentle undulation and one thin rapid wavering line. A few portions of the original ribbon are absent, leaving visible blank gaps. The scene is schematic and calm, with a hand-cut paper and pencil texture, soft natural studio light, restrained slate, ivory and muted coral, clean thumbnail focus. It must not look like a chart or show any real measurement, and must not imply diagnosis. No axes, labels, text, numbers, grid, brand, real sensor design, person, skin, medical icons, glowing effects, particles, neon, hologram, sci-fi, bokeh or glossy 3D.",
+      "sha256": "90d6b7ee8bc2ed173edcdf72a9db80db257662fa886ffff07af432cde640c08c",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2: original editorial science diagram for an article about a foundation model that learns patterns from continuous glucose-monitoring signals and preserves gaps in the records. Wide 16:9, 1672 × 941 pixels. A small generic sensor disk sits at the left edge; from it, one unmarked paper ribbon travels across a pale field and separates into two flat ink-wash ribbons: one broad gentle undulation and one thin rapid wavering line. A few portions of the original ribbon are absent, leaving visible blank gaps. The scene is schematic and calm, with a hand-cut paper and pencil texture, soft natural studio light, restrained slate, ivory and muted coral, clean thumbnail focus. It must not look like a chart or show any real measurement, and must not imply diagnosis. No axes, labels, text, numbers, grid, brand, real sensor design, person, skin, medical icons, glowing effects, particles, neon, hologram, sci-fi, bokeh or glossy 3D.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2: original editorial health-technology illustration about GlucoFM learning patterns from continuous glucose-monitoring records, with retrospective prediction results that do not establish a diagnostic or treatment benefit. Landscape 16:9, exactly 1672 × 941 pixels. On a softly lit pale desk, one generic, unbranded round sensor puck rests beside a long blank strip of paper. On the strip, a broad slow pencil curve sits under a much finer, irregular line; a few clean gaps remain in the record. No axes, scale, units, or plotted values. Tactile editorial ink and colored pencil, warm paper, restrained slate blue and muted ochre, crisp focus and uncluttered hierarchy. Conceptual diagram only, not a real glucose trace, device, patient, diagnosis, or treatment recommendation. No medical cross, body, face, text, labels, numbers, grid, screen, interface, glowing dots, neon, hologram, bokeh or glossy CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-glucose-signal-patterns.png",
+  "alt_text": "Ilustración generada con IA: un sensor genérico acompaña una señal de papel dividida en curvas de distinto ritmo, con algunos huecos.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-glucose-signal-patterns.png",
+    "sha256": "90d6b7ee8bc2ed173edcdf72a9db80db257662fa886ffff07af432cde640c08c",
+    "bytes": 2296027,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-glucose-signal-patterns.png",
+    "sha256": "90d6b7ee8bc2ed173edcdf72a9db80db257662fa886ffff07af432cde640c08c",
+    "bytes": 2296027,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-26-glucofm-concept-original.webp",
+    "sha256": "d40bfffd84e92a9720d2e017ccb8f6abd4d92c8a6f99e9f3a82e9191164c83ac",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Diagrama conceptual de tendencias, variaciones y huecos de registros de monitoreo continuo. No muestra datos reales, un dispositivo específico, diagnóstico ni resultados clínicos; el estudio fue retrospectivo y no demuestra beneficios de tratamiento.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

@@ -12,8 +12,8 @@ tags:
   - 'gestión empresarial'
   - 'cursos en línea'
   - 'transformación profesional'
-image: '~/assets/images/2026-01-15-micromasters-learning-original.webp'
-image_alt: 'Ilustración generada con IA de una persona que estudia logística en una computadora, junto a un cuaderno y cajas de envío.'
+image: '~/assets/images/2026-12-02-micromasters-course-path.png'
+image_alt: 'Ilustración generada con IA: cinco tarjetas de estudio, una válvula industrial y un libro oscuro sobre una mesa clara.'
 source_url: 'https://news.mit.edu/2026/how-online-mit-course-supply-chain-management-sparked-new-career-0115'
 refinery_id: '135'
 headlines_variants:
