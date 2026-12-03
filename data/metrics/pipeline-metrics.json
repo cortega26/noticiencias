@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T19:04:00.548Z",
+  "generated_at": "2026-12-03T07:07:27.230Z",
   "content": {
-    "total_articles": 71,
-    "v2_articles": 59,
-    "total_words": 39331,
-    "avg_words": 554,
+    "total_articles": 67,
+    "v2_articles": 55,
+    "total_words": 35103,
+    "avg_words": 524,
     "categories": [
       {
         "name": "Ciencia",
@@ -12,11 +12,11 @@
       },
       {
         "name": "Tecnología",
-        "count": 18
+        "count": 16
       },
       {
         "name": "Salud",
-        "count": 12
+        "count": 10
       },
       {
         "name": "Biología",
@@ -70,10 +70,6 @@
       },
       {
         "name": "marte",
-        "count": 2
-      },
-      {
-        "name": "diabetes tipo 2",
         "count": 2
       },
       {
@@ -163,21 +159,13 @@
       {
         "name": "electridos",
         "count": 1
+      },
+      {
+        "name": "catalizadores",
+        "count": 1
       }
     ],
     "articles_by_date": [
-      {
-        "slug": "2026-11-20-una-estrella-trago-a-su-vecina-7-anos-y-estallo-primera-vez-que-se-ve-la-secuencia",
-        "title": "Una estrella tragó a su vecina 7 años y estalló: primera vez que se ve la secuencia",
-        "date": "2026-11-20",
-        "categories": [
-          "Tecnología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — estudio publicado en Nature (revisado por pares) con reconstrucción multi-telescopio y modelo coherente, pero se trata de un único evento, el polvo oculta el desenlace final y la interpretación del balance energético depende de suposiciones de modelo.",
-        "review_status": null
-      },
       {
         "slug": "2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dominante",
         "title": "Resistencia a la malaria del Cuerno de África no sigue cepa dominante",
@@ -188,18 +176,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Limitada — estudio preprint sin revisión por pares, muestra de 120 aislamientos y análisis basado en modelos poblacionales con supuestos no verificados.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-11-07-bajar-la-presion-a-120-mm-hg-protege-tras-un-derrame-pero-no-a-diabeticos",
-        "title": "Bajar la presión a 120 mm Hg protege tras un derrame, pero no a diabéticos",
-        "date": "2026-11-07",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — Los resultados de dos estudios clave fueron presentados en una conferencia; uno de ellos ya fue publicado en una revista de alto impacto (*New England Journal of Medicine*) y el otro (REDUCE) aún es preliminar y no ha pasado por revisión de pares.",
         "review_status": null
       },
       {
@@ -251,18 +227,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-11-04-edita-el-0-016-de-pesos-y-lleva-el-acierto-matematico-del-8-al-48",
-        "title": "Edita el 0,016 % de pesos y lleva el acierto matemático del 8 % al 48 %",
-        "date": "2026-11-04",
-        "categories": [
-          "Tecnología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Limitada — único reporte en blog de investigación del MIT sin revisión por pares; experimentos acotados a modelos y tareas pequeñas; resultados no replicados independientemente; los propios autores delimitan alcance y piden benchmarks estandarizados.",
-        "review_status": null
-      },
-      {
         "slug": "2026-11-03-solo-uno-de-ocho-ninos-incas-sacrificados-tenia-harmina-el-ritual-no-era-uniforme",
         "title": "Solo uno de ocho niños incas sacrificados tenía harmina: el ritual no era uniforme",
         "date": "2026-11-03",
@@ -284,18 +248,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Limitada. Es un estudio en ratones (la prueba automatizada usó ocho animales), sin datos en animales grandes ni en personas; quedan por resolver la escala, la eliminación renal del gluconato y la durabilidad del dispositivo completo.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-11-02-venden-mitocondrias-jovenes-para-la-edad-pero-el-fallo-esta-en-el-nucleo",
-        "title": "Se vende el reemplazo mitocondrial como remedio para la edad, pero la evidencia es escasa",
-        "date": "2026-11-02",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — investigación periodística de ocho meses con 45 entrevistas, revisión de contratos y registros empresariales; el resumen científico depende de datos no publicados (póster de Mazur 2019, 19 mujeres) y de un único estudio revisado por pares sobre TRM para infertilidad, de 25 pacientes. Es una sola fuente, sin verificación independiente de las afirmaciones sobre personas y empresas.",
         "review_status": null
       },
       {
@@ -1031,11 +983,11 @@
   },
   "pipeline": {
     "last_validation": null,
-    "generated_at": "2026-11-30T19:03:59.459Z"
+    "generated_at": "2026-12-03T07:07:26.509Z"
   },
   "images": {
     "delivery_mode": "github",
-    "derivatives_available": 71,
+    "derivatives_available": 67,
     "missing_derivatives": 0
   },
   "health": {
@@ -1045,16 +997,16 @@
     },
     "editorial": {
       "status": "pass",
-      "detail": "59 artículos v2 completos."
+      "detail": "55 artículos v2 completos."
     },
     "hero_images": {
       "status": "pass",
-      "detail": "71 artículo(s) con imagen y alt.",
+      "detail": "67 artículo(s) con imagen y alt.",
       "errors": 0
     },
     "derivatives": {
       "status": "pass",
-      "detail": "71 derivativos disponibles."
+      "detail": "67 derivativos disponibles."
     },
     "lint": {
       "status": "pass",
@@ -1063,10 +1015,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "262 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "278 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 262,
+        "processed": 278,
         "failed": 0
       }
     },
