@@ -45,6 +45,17 @@
   "review": {
     "visual_owner_approval": "pending",
     "independent_scientific_review": "not_performed",
-    "deployment": "not_deployed"
+    "deployment": "verified_public_2026-12-03"
+  },
+  "deployment_verification": {
+    "verified_date": "2026-12-03",
+    "main_commit": "d49df17ab91cbdac0b0cd299b7716ed087557294",
+    "github_pages_workflow_run": 47013555063,
+    "article_url": "https://noticiencias.com/biologia/2026-09-20-pelos-diminutos-la-clave-inesperada-para-la-supervivencia-nocturna-del-coral/",
+    "article_http_status": 200,
+    "hero_image_url": "https://noticiencias.com/_astro/2026-12-02-coral-cilia-heat-coordination-print.HtNEM-n4_ZAJhrR.webp",
+    "hero_image_http_status": 200,
+    "alt_text_matches_receipt": true,
+    "live_visual_screenshot": "not_performed"
   }
 }
