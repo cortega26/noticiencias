@@ -13,8 +13,8 @@ tags:
   - 'grafeno'
   - 'thomas edison'
   - 'inventor'
-image: '~/assets/images/2026-01-24-edison-bulb-concept-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de una bombilla genérica sobre una mesa; no representa un aparato histórico concreto ni el experimento.'
+image: '~/assets/images/2026-12-02-carbon-filament-graphene-question.png'
+image_alt: 'Ilustración generada con IA: una bombilla contemporánea, una lámina de carbono y la silueta vacía de otra bombilla.'
 source_url: 'https://arstechnica.com/science/2026/01/did-edison-accidentally-make-graphene-in-1879/'
 refinery_id: '36'
 headlines_variants:

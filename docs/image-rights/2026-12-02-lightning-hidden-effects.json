@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:21:34Z",
+  "article": "src/content/posts/2026-08-10-que-efectos-tiene-un-rayo-sin-rasgunos-visibles.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 transmite la diferencia entre un contorno intacto y posibles efectos internos con una figura esquemática no identificable, sin mostrar lesiones. La segunda, con un reflejo y una prenda, resulta menos clara y puede parecer una escena de ficción. La portada anterior muestra una tormenta desde la órbita y no explica el ángulo médico del artículo.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "8a320adf08d6b481e6aac2cefcf5d7ddb886f107b3d09c969d81faa66f2d6933",
+      "assessment": "Seleccionada: diagrama claro de contorno externo intacto y líneas internas esquemáticas, sin lesión gráfica."
+    },
+    "candidate_2": {
+      "sha256": "209bdeff83c554f5cf683d9399c3b319282811d52a424aca8db4132c84c1038c",
+      "assessment": "Rechazada: reflejo humano y prenda amarilla añaden ambigüedad narrativa sin explicar los efectos."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial health-science diagram for an explainer that lightning can cause serious effects even when the skin shows no visible marks. Landscape 16:9, 1672 × 941 pixels. On a pale warm-gray paper field, a single simple, featureless human silhouette is shown from the back with a smooth, unbroken outer contour. A translucent overlay reveals only a few faint branching lines through the torso and one small plain heart shape, suggesting possible internal effects without detailing organs or showing injury. A restrained forked lightning mark sits outside the figure and does not touch it. Flat hand-cut paper and soft graphite, slate blue, muted ochre and one small storm-gray cloud, no dramatic scene. Conceptual health diagram, not a specific patient or injury pathway. No visible wounds, burns, skin marks, face, detailed hands, anatomical realism, medical equipment, text, labels, numbers, icons, logos, watermark, glow, neon, bokeh or sci-fi.",
+      "sha256": "8a320adf08d6b481e6aac2cefcf5d7ddb886f107b3d09c969d81faa66f2d6933",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial illustration for a Spanish public-health article about lightning injury that may not leave obvious external marks, and why medical attention is still necessary. Wide 16:9, exactly 1672 × 941 pixels. A plain, intact raincoat hangs on a simple peg beside a softly lit window; outside, one distant, quiet lightning fork illuminates a gray sky. In the glass reflection, only a delicate, translucent outline of a faceless person appears, with two faint warm shapes at chest and head level, like a subtle visual layer beneath an unmarked surface. Keep it calm and symbolic, not a reenactment or patient portrait. Tactile watercolor and pencil, muted slate, warm paper and quiet amber, soft natural light. No body damage, person in danger, face, hands, text, labels, numbers, logos, medical interface, glowing effects, neon, bokeh or glossy CGI.",
+      "sha256": "209bdeff83c554f5cf683d9399c3b319282811d52a424aca8db4132c84c1038c",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial health-science diagram for an explainer that lightning can cause serious effects even when the skin shows no visible marks. Landscape 16:9, 1672 × 941 pixels. On a pale warm-gray paper field, a single simple, featureless human silhouette is shown from the back with a smooth, unbroken outer contour. A translucent overlay reveals only a few faint branching lines through the torso and one small plain heart shape, suggesting possible internal effects without detailing organs or showing injury. A restrained forked lightning mark sits outside the figure and does not touch it. Flat hand-cut paper and soft graphite, slate blue, muted ochre and one small storm-gray cloud, no dramatic scene. Conceptual health diagram, not a specific patient or injury pathway. No visible wounds, burns, skin marks, face, detailed hands, anatomical realism, medical equipment, text, labels, numbers, icons, logos, watermark, glow, neon, bokeh or sci-fi.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original editorial illustration for a Spanish public-health article about lightning injury that may not leave obvious external marks, and why medical attention is still necessary. Wide 16:9, exactly 1672 × 941 pixels. A plain, intact raincoat hangs on a simple peg beside a softly lit window; outside, one distant, quiet lightning fork illuminates a gray sky. In the glass reflection, only a delicate, translucent outline of a faceless person appears, with two faint warm shapes at chest and head level, like a subtle visual layer beneath an unmarked surface. Keep it calm and symbolic, not a reenactment or patient portrait. Tactile watercolor and pencil, muted slate, warm paper and quiet amber, soft natural light. No body damage, person in danger, face, hands, text, labels, numbers, logos, medical interface, glowing effects, neon, bokeh or glossy CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-lightning-hidden-effects.png",
+  "alt_text": "Ilustración generada con IA: una silueta humana intacta muestra líneas internas junto a un rayo esquemático.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-lightning-hidden-effects.png",
+    "sha256": "8a320adf08d6b481e6aac2cefcf5d7ddb886f107b3d09c969d81faa66f2d6933",
+    "bytes": 2455805,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-lightning-hidden-effects.png",
+    "sha256": "8a320adf08d6b481e6aac2cefcf5d7ddb886f107b3d09c969d81faa66f2d6933",
+    "bytes": 2455805,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-10-lightning-milan-nasa.jpg",
+    "sha256": "7b5507c0f8186440812509b263203995317084d6f0f9273aac8ca9d0172ac768",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Diagrama conceptual de posibles efectos internos sin marcas visibles. No muestra un paciente, un caso real, una vía exacta de lesión ni sustituye la valoración médica; la aparición y duración de síntomas varían.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

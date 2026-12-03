@@ -11,8 +11,8 @@ tags:
   - estrella masiva
   - agujero negro
   - colapso directo
-image: '~/assets/images/2026-02-16-fading-star-concept-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de una estrella en un cielo imaginario; no representa una observación de M31-2014-DS1.'
+image: '~/assets/images/2026-12-02-andromeda-fading-star-debate.png'
+image_alt: 'Ilustración generada con IA: una estrella dibujada entre dos láminas translúcidas con distintos esquemas de su envoltura.'
 source_url: https://scitechdaily.com/a-massive-star-suddenly-vanished-and-left-a-black-hole-behind/
 series: 'Espacio'
 refinery_id: A Massive Star Suddenly Vanished and Left a Black Hole Behind

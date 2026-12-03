@@ -13,8 +13,8 @@ tags:
   - taxonomía
   - censo oceánico nippon foundation
 excerpt: Ocean Census informó 1.121 especies marinas previamente desconocidas y explica por qué identificarlas y describirlas formalmente son pasos distintos.
-image: ~/assets/images/2026-06-14-ocean-census-concept-original.webp
-image_alt: Ilustración conceptual generada con IA de un gusano marino imaginario; no representa una especie identificada ni una observación real.
+image: '~/assets/images/2026-12-02-marine-glass-sponge-worm.png'
+image_alt: 'Ilustración conceptual generada con IA: un gusano marino estilizado atraviesa la estructura de una esponja de vidrio.'
 source_url: https://scientificamerican.com/article/ocean-census-reveals-more-than-1-100-new-species/
 refinery_id: Ocean census reveals more than 1,100 new species
 headlines_variants:

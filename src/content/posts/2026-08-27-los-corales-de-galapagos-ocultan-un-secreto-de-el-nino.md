@@ -12,8 +12,8 @@ tags:
   - isótopo de oxígeno
   - estroncio calcio
 excerpt: Un estudio usa la química de corales de Galápagos para comparar la variabilidad del Pacífico oriental durante el último milenio.
-image: ~/assets/images/2026-08-27-galapagos-modis-nasa.jpg
-image_alt: 'Las islas Galápagos vistas por el satélite Aqua en 2016. Crédito: NASA/Jeff Schmaltz, LANCE/EOSDIS Rapid Response; imagen de archivo, ajena al estudio de corales.'
+image: '~/assets/images/2026-12-02-galapagos-coral-growth-bands.png'
+image_alt: 'Ilustración conceptual: un fragmento de coral fosilizado con bandas visibles junto a una rama de coral; no representa muestras ni mediciones del estudio.'
 source_url: https://theconversation.com/galapagos-corals-show-el-nino-events-are-more-extreme-now-than-in-past-1-000-years-heres-how-my-team-made-the-discovery-272318
 refinery_id: '1181'
 headlines_variants:

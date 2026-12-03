@@ -12,8 +12,8 @@ tags:
   - rotacion rapida
   - asteroide
 excerpt: 'Rubin detecta asteroide de 700m girando cada 1,88 min, más rápido de lo esperado. Su rotación inusual desafía lo que se sabía sobre este tipo de objetos.'
-image: ~/assets/images/2026-05-15-asteroid-rotation-concept-original.webp
-image_alt: Ilustración conceptual generada con IA de un asteroide genérico iluminado; no muestra la forma ni la composición de 2025 MN45.
+image: '~/assets/images/2026-12-02-fast-asteroid-rotation.png'
+image_alt: 'Ilustración generada con IA: tres contornos de un asteroide genérico muestran posiciones sucesivas de giro.'
 source_url: https://www.quantamagazine.org/rubin-tracks-skyscraper-size-asteroids-failed-supernovas-and-interstellar-visitors-20260515/
 series: 'Espacio'
 refinery_id: Rubin Tracks Skyscraper-Size Asteroids, Failed Supernovas, and Interstellar Visitors

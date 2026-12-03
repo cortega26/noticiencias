@@ -14,8 +14,8 @@ tags:
 excerpt:
   Encuestas a jugadores describen síntomas físicos y de salud mental, pero no prueban que jugar cause una
   lesión ni representan necesariamente a todos los jugadores.
-image: ~/assets/images/2026-08-28-esports-survey-concept-original.webp
-image_alt: 'Ilustración conceptual generada con IA de un escritorio de juego vacío; no representa a un jugador ni un diagnóstico real.'
+image: '~/assets/images/2026-12-02-esports-survey-method.png'
+image_alt: 'Ilustración conceptual de un control de videojuegos junto a un cuestionario en blanco; no representa participantes ni registra síntomas reales.'
 source_url: https://theconversation.com/professional-gaming-is-brutal-on-the-body-inside-the-growing-field-of-treating-esports-injuries-288253
 refinery_id: '1309'
 headlines_variants:

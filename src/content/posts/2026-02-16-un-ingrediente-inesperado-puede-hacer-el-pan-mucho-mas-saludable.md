@@ -14,8 +14,8 @@ tags:
   - pan enriquecido
   - proteinas antioxidantes
   - desarrollo sostenible
-image: ~/assets/images/2026-02-16-sunflower-bread-concept-original.webp
-image_alt: 'Ilustración conceptual generada con IA de pan y semillas de girasol; no muestra los panes del estudio.'
+image: '~/assets/images/2026-12-02-sunflower-bread-study.png'
+image_alt: 'Ilustración generada con IA: tres muestras de pan junto a un cuenco con harina de semilla de girasol.'
 source_url: https://scitechdaily.com/this-unexpected-ingredient-makes-bread-much-healthier/
 series: 'Salud que importa'
 refinery_id: '677'

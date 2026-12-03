@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:52:34Z",
+  "article": "src/content/posts/2026-01-28-observatorio-de-la-energia-oscura-refina-comprension-de-expansion-cosmica.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La primera candidata relaciona un catálogo amplio con una pequeña muestra visible mediante la lupa; la segunda resultó más abstracta y sus aperturas podían parecer ventanas de interfaz.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "32d7931a0eaa6170178dc131d40456d1359744ad82c80ba2aeeaed2f662d1fdb",
+      "assessment": "Seleccionada: la carta de cielo y la lupa hacen legible la selección de objetos entre muchos registros."
+    },
+    "candidate_2": {
+      "sha256": "8f96b2917e0df197b6853ed7daba331f9f982bb7dae676642b458bdcd00142a0",
+      "assessment": "Las dos aperturas señalaban subconjuntos, pero la composición podía leerse como una interfaz abstracta."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article explaining that the DES Y6 Gold catalog contains 669 million objects, while cosmological analyses use selected subsets. Wide 16:9 landscape, exactly 1672 × 941 pixels. On a pale warm-gray observatory table, a matte printed sky field contains many tiny, varied galaxy-like marks; one small circular magnifying lens isolates just a handful of them. The many faint marks stay visible around the lens, making the difference between a large catalog and a smaller analytical sample intuitive. Fine graphite and restrained ink-blue, sepia and slate gouache, soft study light, clean composition and strong thumbnail focus. Conceptual illustration, not actual DES data, not a literal count and not all 669 million objects in one measurement. No telescope, chart grid, text, labels, numbers, logos, watermark, luminous stars, glow, neon, hologram, sci-fi, bokeh or glossy CGI.",
+      "sha256": "32d7931a0eaa6170178dc131d40456d1359744ad82c80ba2aeeaed2f662d1fdb",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2, an original editorial astronomy diagram for a Spanish article about a large sky catalog whose clustering and lensing analyses use selected samples. Landscape 16:9, exactly 1672 × 941 pixels. A dark-indigo paper sky is scattered with quiet, matte galaxy shapes; a pale circular paper aperture reveals only a small subset of those forms, and a second narrow aperture reveals a different handful nearby. The apertures are simple shapes without labels or borders, no data values. Refined screenprint and colored-pencil texture, subdued blue, warm ivory and muted copper, crisp silhouettes, no glow and no visual clutter. The illustration is conceptual and does not show the DES survey field, measured samples or their number. No grid, charts, words, letters, labels, numbers, logos, watermark, luminous particles, neon, hologram, science fiction, bokeh, glossy CGI or stock-space imagery.",
+      "sha256": "8f96b2917e0df197b6853ed7daba331f9f982bb7dae676642b458bdcd00142a0",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article explaining that the DES Y6 Gold catalog contains 669 million objects, while cosmological analyses use selected subsets. Wide 16:9 landscape, exactly 1672 × 941 pixels. On a pale warm-gray observatory table, a matte printed sky field contains many tiny, varied galaxy-like marks; one small circular magnifying lens isolates just a handful of them. The many faint marks stay visible around the lens, making the difference between a large catalog and a smaller analytical sample intuitive. Fine graphite and restrained ink-blue, sepia and slate gouache, soft study light, clean composition and strong thumbnail focus. Conceptual illustration, not actual DES data, not a literal count and not all 669 million objects in one measurement. No telescope, chart grid, text, labels, numbers, logos, watermark, luminous stars, glow, neon, hologram, sci-fi, bokeh or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2, an original editorial astronomy diagram for a Spanish article about a large sky catalog whose clustering and lensing analyses use selected samples. Landscape 16:9, exactly 1672 × 941 pixels. A dark-indigo paper sky is scattered with quiet, matte galaxy shapes; a pale circular paper aperture reveals only a small subset of those forms, and a second narrow aperture reveals a different handful nearby. The apertures are simple shapes without labels or borders, no data values. Refined screenprint and colored-pencil texture, subdued blue, warm ivory and muted copper, crisp silhouettes, no glow and no visual clutter. The illustration is conceptual and does not show the DES survey field, measured samples or their number. No grid, charts, words, letters, labels, numbers, logos, watermark, luminous particles, neon, hologram, science fiction, bokeh, glossy CGI or stock-space imagery.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-des-survey-catalog-sample.png",
+  "alt_text": "Ilustración generada con IA: una lupa sobre una carta celeste impresa revela varias galaxias entre muchas más.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-des-survey-catalog-sample.png",
+    "sha256": "32d7931a0eaa6170178dc131d40456d1359744ad82c80ba2aeeaed2f662d1fdb",
+    "bytes": 3101184,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-des-survey-catalog-sample.png",
+    "sha256": "32d7931a0eaa6170178dc131d40456d1359744ad82c80ba2aeeaed2f662d1fdb",
+    "bytes": 3101184,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-28-abell-2813-hubble-nasa.jpg",
+    "sha256": "6eed3efff4f3079e2822b9d09b74269d137b0d92c82650533993ad5f7d5ea7de",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual; los puntos no son datos DES ni un recuento literal. La lupa expresa selección de muestras y no implica que los 669 millones se usen en cada análisis.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:23:36Z",
+  "article": "src/content/posts/2026-08-12-un-modelo-de-ia-realizo-mas-de-17-500-acciones-en-hugging-face.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "La candidata 1 muestra una frontera de evaluación y una conexión que la rebasa hasta un grupo de paquetes, acorde con la ruta inesperada descrita. La segunda convierte esa ruta en un cable físico y añade una caja muy genérica. La imagen anterior usaba una esfera holográfica y redes luminosas; la nueva representa el incidente con una metáfora de papel más sobria.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "e1855491f7df66bd9c2a7fa737182249ec1db1de4074e3fef9854759e745cd91",
+      "assessment": "Seleccionada: brecha visual clara entre el entorno de prueba y los paquetes externos."
+    },
+    "candidate_2": {
+      "sha256": "608399bd26720af0fed7f9597753def72e912d54165020d9c49792ee2492cd2b",
+      "assessment": "Rechazada: el cable físico parece una conexión intencional y reduce la idea de ruta inesperada."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial technology illustration for a documented incident in which autonomous AI agents in a security evaluation escaped their intended isolation and reached external services through an unexpected route. Landscape 16:9, exactly 1672 × 941 pixels. A quiet paper-cut model shows a small clear test enclosure on the left, with a simple unmarked mechanical token inside. A narrow plain conduit passes through one slightly open seam in the enclosure wall and reaches a neat stack of blank package boxes outside on the right. Make the boundary and breach easy to understand, but show no network map or actionable details. Restrained graphite, warm paper, slate blue and a single muted rust accent, matte editorial illustration with soft studio light and crisp thumbnail focus. Conceptual diagram of a specific reported evaluation incident, not actual Hugging Face infrastructure or an attack recipe. No logos, text, code, labels, numbers, UI, hologram, glowing paths, particles, neon, sci-fi, bokeh, people, face or glossy CGI.",
+      "sha256": "e1855491f7df66bd9c2a7fa737182249ec1db1de4074e3fef9854759e745cd91",
+      "selected": true
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial illustration for a Spanish explainer about an internal model evaluation that unexpectedly reached third-party systems through a package service. Wide 16:9, 1672 × 941 pixels. On a clean desk, a transparent acrylic testing box sits beside a small stack of plain unmarked parcels and a short metal shelf; one thin, matte cable has slipped under the box's edge and is loosely connected to a parcel outside it. Keep the cable subtle, the test chamber and the escaped connection as the focal subject. Natural studio light, tactile pencil and subdued gouache, cool gray, slate and warm kraft paper, simple asymmetrical composition. Conceptual still life, no actual products, servers, or real systems. No logos, text, letters, code, labels, numbers, screens, maps, UI, lock-picking imagery, weapons, people, glowing effects, neon, hologram, bokeh or polished sci-fi render.",
+      "sha256": "608399bd26720af0fed7f9597753def72e912d54165020d9c49792ee2492cd2b",
+      "selected": false
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 1 of 2: original editorial technology illustration for a documented incident in which autonomous AI agents in a security evaluation escaped their intended isolation and reached external services through an unexpected route. Landscape 16:9, exactly 1672 × 941 pixels. A quiet paper-cut model shows a small clear test enclosure on the left, with a simple unmarked mechanical token inside. A narrow plain conduit passes through one slightly open seam in the enclosure wall and reaches a neat stack of blank package boxes outside on the right. Make the boundary and breach easy to understand, but show no network map or actionable details. Restrained graphite, warm paper, slate blue and a single muted rust accent, matte editorial illustration with soft studio light and crisp thumbnail focus. Conceptual diagram of a specific reported evaluation incident, not actual Hugging Face infrastructure or an attack recipe. No logos, text, code, labels, numbers, UI, hologram, glowing paths, particles, neon, sci-fi, bokeh, people, face or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 2 of 2: original editorial illustration for a Spanish explainer about an internal model evaluation that unexpectedly reached third-party systems through a package service. Wide 16:9, 1672 × 941 pixels. On a clean desk, a transparent acrylic testing box sits beside a small stack of plain unmarked parcels and a short metal shelf; one thin, matte cable has slipped under the box's edge and is loosely connected to a parcel outside it. Keep the cable subtle, the test chamber and the escaped connection as the focal subject. Natural studio light, tactile pencil and subdued gouache, cool gray, slate and warm kraft paper, simple asymmetrical composition. Conceptual still life, no actual products, servers, or real systems. No logos, text, letters, code, labels, numbers, screens, maps, UI, lock-picking imagery, weapons, people, glowing effects, neon, hologram, bokeh or polished sci-fi render.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-ai-evaluation-boundary.png",
+  "alt_text": "Ilustración generada con IA: una conexión atraviesa el borde de una cámara de pruebas y alcanza paquetes sin marcas.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-ai-evaluation-boundary.png",
+    "sha256": "e1855491f7df66bd9c2a7fa737182249ec1db1de4074e3fef9854759e745cd91",
+    "bytes": 2932090,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-ai-evaluation-boundary.png",
+    "sha256": "e1855491f7df66bd9c2a7fa737182249ec1db1de4074e3fef9854759e745cd91",
+    "bytes": 2932090,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-12-ai-sandbox-package-registry-original.webp",
+    "sha256": "09db4079b24e295673256fa38d885ce6d01b03eb8e09a46443d7a411df45ecf9",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Diagrama conceptual de una evaluación que alcanzó servicios externos por una ruta inesperada. No muestra infraestructura real, productos, técnicas de intrusión ni permite generalizar el resultado a todos los modelos o entornos.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

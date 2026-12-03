@@ -1,0 +1,69 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T04:01:01Z",
+  "article": "src/content/posts/2026-10-28-rubin-estrena-su-camara-y-ya-encuentra-un-candidato-a-planeta-enano.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 1 of 2",
+  "selection_reason": "Las observaciones repetidas muestran el tipo de evidencia de detección sin inventar la forma de un cuerpo que aún no se ha confirmado redondo. La alternativa del objeto rocoso difuso representa una morfología específica que no está medida.",
+  "candidate_comparison": "La candidata 1 muestra un punto débil repetido en campos de estrellas, sin dibujar una órbita ni una forma física. La candidata 2 presenta un objeto rocoso irregular reconocible, pero el estudio no ha medido su silueta. Se elige la candidata 1 por respetar mejor lo observado y la incertidumbre de clasificación.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Represent a newly detected distant Solar System object as a candidate whose physical shape and dwarf-planet status are still unknown.\nScene/backdrop: A sparse outer-Solar-System star field without a recognizable constellation.\nSubject: Three small, subtle telescope observations of the same faint point of light, separated by generous dark space; the point shifts slightly against the fixed star field, but no orbit or trajectory is drawn.\nStyle/medium: Restrained astronomical print illustration in charcoal, muted graphite, and faint cream ink on dark paper, gentle grain and low contrast.\nComposition/framing: The repeated faint point is findable but remains small among ordinary stars; no telescope or interface is shown.\nLighting/mood: Careful, exploratory, provisional.\nConstraints: No text, labels, numbers, grids, markers, circles, logos, watermark, visible planet disk, spherical body, rings, telescope UI, or glowing effects. Do not imply a confirmed dwarf planet or known shape.",
+      "sha256": "5445801672d1641a9bb2f418531369330beb8bc466dd78cb0915ea2d5b6a0e9d"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show why a distant dwarf-planet candidate's shape is not yet confirmed.\nScene/backdrop: Deep, quiet outer space with a few unremarkable stars.\nSubject: One small, dim, irregular rocky body with an unresolved, slightly softened outline; its form is neither clearly spherical nor sharply detailed.\nStyle/medium: Natural-history inspired ink and mineral-pigment plate, restrained gray, brown, and cream against dark blue-black, subtle printed grain.\nComposition/framing: The body is modest in size and sits off-center, surrounded by open space; readable at thumbnail size without looking like a close-up specimen.\nLighting/mood: A faint natural rim light, calm and tentative.\nConstraints: No text, labels, numbers, scale, moons, rings, orbit lines, telescope interface, dramatic flare, logos, watermark, or sci-fi glow. Do not imply the exact appearance or a confirmed spherical shape of 2026 ED138.",
+      "sha256": "fbd03f83b0858849002c25d46bf8199740b3acc57f17186366081f400c67d6f0"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Represent a newly detected distant Solar System object as a candidate whose physical shape and dwarf-planet status are still unknown.\nScene/backdrop: A sparse outer-Solar-System star field without a recognizable constellation.\nSubject: Three small, subtle telescope observations of the same faint point of light, separated by generous dark space; the point shifts slightly against the fixed star field, but no orbit or trajectory is drawn.\nStyle/medium: Restrained astronomical print illustration in charcoal, muted graphite, and faint cream ink on dark paper, gentle grain and low contrast.\nComposition/framing: The repeated faint point is findable but remains small among ordinary stars; no telescope or interface is shown.\nLighting/mood: Careful, exploratory, provisional.\nConstraints: No text, labels, numbers, grids, markers, circles, logos, watermark, visible planet disk, spherical body, rings, telescope UI, or glowing effects. Do not imply a confirmed dwarf planet or known shape.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Show why a distant dwarf-planet candidate's shape is not yet confirmed.\nScene/backdrop: Deep, quiet outer space with a few unremarkable stars.\nSubject: One small, dim, irregular rocky body with an unresolved, slightly softened outline; its form is neither clearly spherical nor sharply detailed.\nStyle/medium: Natural-history inspired ink and mineral-pigment plate, restrained gray, brown, and cream against dark blue-black, subtle printed grain.\nComposition/framing: The body is modest in size and sits off-center, surrounded by open space; readable at thumbnail size without looking like a close-up specimen.\nLighting/mood: A faint natural rim light, calm and tentative.\nConstraints: No text, labels, numbers, scale, moons, rings, orbit lines, telescope interface, dramatic flare, logos, watermark, or sci-fi glow. Do not imply the exact appearance or a confirmed spherical shape of 2026 ED138.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-rubin-faint-object-detections.png",
+  "alt_text": "Tres observaciones conceptuales muestran un punto de luz tenue en posiciones distintas frente a estrellas; no es una imagen de Rubin ni muestra la forma de 2026 ED138.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-rubin-faint-object-detections.png",
+    "sha256": "5445801672d1641a9bb2f418531369330beb8bc466dd78cb0915ea2d5b6a0e9d",
+    "bytes": 2294931,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": null,
+    "sha256": "5445801672d1641a9bb2f418531369330beb8bc466dd78cb0915ea2d5b6a0e9d",
+    "bytes": 2294931,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    },
+    "reason_not_included": "La propuesta se rechazó tras la comparación visual; no forma parte de los activos del sitio."
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-28-distant-object-concept-original.webp",
+    "sha256": "87fae710ac2575d331aacad0d33348c41f1bfcb4639507921c04903a72fef368",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Los puntos son una representación conceptual de detecciones repetidas, no observaciones de Rubin ni una secuencia exacta del estudio. No muestran la forma, el tamaño, la órbita o la condición de planeta enano del objeto.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_applicable_rejected_candidate",
+    "decision": "rejected",
+    "decision_reason": "La comparación a tamaño de portada mostró que la propuesta queda casi negra y no permite distinguir el punto clave en miniatura; se conserva la portada previa, donde el observatorio ofrece un foco reconocible.",
+    "retained_article_image": "~/assets/images/2026-10-28-distant-object-concept-original.webp"
+  },
+  "site_asset_included": false,
+  "archived_candidate_path": "docs/image-rights/originals/2026-12-02-rubin-faint-object-detections.png"
+}

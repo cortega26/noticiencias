@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:48:15Z",
+  "article": "src/content/posts/2026-09-20-el-plomo-en-la-tinta-lee-los-rollos-del-vesubio-sin-abrirlos.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 2 of 2",
+  "selection_reason": "La escena separa la muestra moderna del rollo oscuro y evita sugerir que se probó el procedimiento en un objeto auténtico de Herculano. El contraste de materiales es más fiel al estado del estudio que la imagen previa, que mostraba un rollo carbonizado dentro de un tomógrafo.",
+  "candidate_comparison": "La candidata 1 añade una cruz roja, una flecha y un haz que funcionan como marcas gráficas y contradicen el requisito de una imagen sin anotaciones. La candidata 2 separa una hoja de papiro clara de un rollo genérico oscuro, y usa ampliaciones discretas sin texto. Se elige la candidata 2 porque evita representar un artefacto real o un resultado probado en los rollos de Herculano.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Depict a laboratory test using a modern papyrus model with lead-containing ink and X-ray methods, while making clear visually that authentic Herculaneum scrolls have not yet been screened this way.\nScene/backdrop: A restrained pale work surface, no recognizable laboratory or archaeological collection.\nSubject: A clean, modern papyrus strip gently curled at one edge with a single short, non-letter-like dark ink stroke; a narrow X-ray beam passes through a small section and reveals a simple gray cross-section beside it.\nStyle/medium: Hand-printed science-magazine diagram with ink, watercolor, and subtle paper grain; warm papyrus, graphite gray, muted blue.\nComposition/framing: Close still life with the modern sample clearly in the foreground; a separate simplified cross-section sits beside it, not on a screen.\nLighting/mood: Calm, careful, experimental.\nConstraints: No readable or pseudo-readable text, ancient artifact, carbonized relic, recognizable scroll collection, eruption imagery, labels, numbers, logos, watermark, realistic equipment, glowing beam, or interface. Do not imply the method has been demonstrated on authentic Herculaneum rolls.",
+      "sha256": "56d1a138f1a3a191a085a54ffc769855922ae70d38e388dfcb9b66ee6c372bf6"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Explain conceptually why lead-containing ink may be distinguishable from a carbon-rich papyrus sample during X-ray analysis, while retaining that proposed screening of authentic Herculaneum scrolls remains untested.\nScene/backdrop: A simple soft-gray studio field with generous quiet space.\nSubject: Two separate generic paper forms: a flat pale modern papyrus sample with one small dark non-letter mark, and a small rolled carbon-dark sample set apart in the distance as a fragile object not yet tested. A faint translucent cross-section silhouette suggests scanning, without showing any readable writing.\nStyle/medium: Editorial cut-paper and charcoal illustration, tactile fibrous surfaces, muted ivory, ash gray, and a restrained lead-blue accent.\nComposition/framing: Foreground modern sample is clean and distinct; the dark rolled form is smaller and offset, with a visible gap separating them.\nLighting/mood: Neutral, explanatory, cautious.\nConstraints: No text, letters, numbers, logos, watermark, scanner UI, grid, labels, arrows, heat, ash cloud, Vesuvian landscape, or claim that the dark roll was tested. Do not depict an actual archaeological artifact or study specimen.",
+      "sha256": "f951c1332fa516bcf4edc5d478f1c9dff20b21191eda88afe9146a41a6b217dc"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Explain conceptually why lead-containing ink may be distinguishable from a carbon-rich papyrus sample during X-ray analysis, while retaining that proposed screening of authentic Herculaneum scrolls remains untested.\nScene/backdrop: A simple soft-gray studio field with generous quiet space.\nSubject: Two separate generic paper forms: a flat pale modern papyrus sample with one small dark non-letter mark, and a small rolled carbon-dark sample set apart in the distance as a fragile object not yet tested. A faint translucent cross-section silhouette suggests scanning, without showing any readable writing.\nStyle/medium: Editorial cut-paper and charcoal illustration, tactile fibrous surfaces, muted ivory, ash gray, and a restrained lead-blue accent.\nComposition/framing: Foreground modern sample is clean and distinct; the dark rolled form is smaller and offset, with a visible gap separating them.\nLighting/mood: Neutral, explanatory, cautious.\nConstraints: No text, letters, numbers, logos, watermark, scanner UI, grid, labels, arrows, heat, ash cloud, Vesuvian landscape, or claim that the dark roll was tested. Do not depict an actual archaeological artifact or study specimen.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science article, wide 16:9.\nPrimary request: Depict a laboratory test using a modern papyrus model with lead-containing ink and X-ray methods, while making clear visually that authentic Herculaneum scrolls have not yet been screened this way.\nScene/backdrop: A restrained pale work surface, no recognizable laboratory or archaeological collection.\nSubject: A clean, modern papyrus strip gently curled at one edge with a single short, non-letter-like dark ink stroke; a narrow X-ray beam passes through a small section and reveals a simple gray cross-section beside it.\nStyle/medium: Hand-printed science-magazine diagram with ink, watercolor, and subtle paper grain; warm papyrus, graphite gray, muted blue.\nComposition/framing: Close still life with the modern sample clearly in the foreground; a separate simplified cross-section sits beside it, not on a screen.\nLighting/mood: Calm, careful, experimental.\nConstraints: No readable or pseudo-readable text, ancient artifact, carbonized relic, recognizable scroll collection, eruption imagery, labels, numbers, logos, watermark, realistic equipment, glowing beam, or interface. Do not imply the method has been demonstrated on authentic Herculaneum rolls.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-papyrus-lead-ink-test.png",
+  "alt_text": "Diagrama conceptual con una lámina de papiro moderna, una marca de tinta oscura y un rollo carbonizado genérico separado; no representa un rollo de Herculano ni una prueba en él.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-papyrus-lead-ink-test.png",
+    "sha256": "f951c1332fa516bcf4edc5d478f1c9dff20b21191eda88afe9146a41a6b217dc",
+    "bytes": 2552175,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-papyrus-lead-ink-test.png",
+    "sha256": "f951c1332fa516bcf4edc5d478f1c9dff20b21191eda88afe9146a41a6b217dc",
+    "bytes": 2552175,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-20-vesuvius-scroll-xray-original.webp",
+    "sha256": "f6183187cb566e983ec05474dfac2e6c8d6dade418788370209e2b723057cdd4",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Los elementos son una muestra moderna genérica y un rollo carbonizado no identificado; no representan los rollos de Herculano, no reproducen el experimento ni muestran un texto leído. El artículo describe pruebas con papiro modelo y una propuesta aún no validada en rollos auténticos.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:07:51Z",
+  "article": "src/content/posts/2026-04-06-nuevos-experimentos-desafian-la-afirmacion-sobre-la-deteccion-de-materia-oscura.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La candidata 2 muestra dos detectores comparables y una muestra separada, una composición sobria y concreta para el cruce entre experimentos. La candidata 1 añade dos curvas sinusoidales que pueden confundirse con datos o una señal medida. La ilustración elegida amplía el esquema anterior de un solo detector con logo, pero no presenta una conclusión sobre el origen de la modulación.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "794c8a804909e68ec25203082ecc7de6fc23ace4d7fed149fb34c5ca5c66683d",
+      "assessment": "Rechazada: las curvas podrían interpretarse como resultados o datos del estudio, pese a no tener ejes."
+    },
+    "candidate_2": {
+      "sha256": "53ea50e93b95b55180ccc820b4614a11fc39779dcd9482bde132bec9aa2fe3b0",
+      "assessment": "Seleccionada: dos detectores genéricos permiten entender que hubo una comparación entre experimentos."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial diagram for a Spanish article about two sodium-iodide dark-matter experiments that compared their measurements with a reported annual modulation from another detector; the comparison does not identify the signal's cause. Landscape 16:9, exactly 1672 × 941 pixels. A clean, unlabelled cutaway drawing shows two compact detector modules side by side, each with a small amber crystal at its center and thick quiet layers of shielding around it. Over the modules, two thin paper arcs follow an annual cycle, subtly different but not marked as a win or loss. Keep dark matter invisible; show no particles entering the crystals. Restrained graphite, warm gray, muted blue and crystal amber, editorial technical illustration with hand-inked outlines, simple spatial depth, crisp thumbnail hierarchy. The apparatus is generic and not to scale, not ANAIS or COSINE hardware, and arcs are not measured data. No text, labels, symbols, numbers, logos, seals, charts, axes, glow, particles, neon, hologram, sci-fi, bokeh or glossy CGI.",
+      "sha256": "794c8a804909e68ec25203082ecc7de6fc23ace4d7fed149fb34c5ca5c66683d",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial science cover about ANAIS-112 and COSINE-100 comparing their sodium-iodide detector results with a modulation reported by DAMA/LIBRA, while the origin of that signal remains unresolved. Wide 16:9, 1672 × 941 pixels. A sober physics laboratory still life has two identical plain lead-shielded enclosures on a pale bench, each opened just enough to reveal one honey-colored crystal cube inside; between them rests a third small closed crystal case, slightly offset, suggesting a cross-check without assigning a result. Draw with matte colored-pencil and gouache, cool slate and warm ivory with restrained amber, natural lab light, strong simple silhouette. Generic conceptual instruments only; no actual experimental equipment or observed signal. No logos, brand marks, texts, labels, numbers, chart, graph, visible particle tracks, glowing effects, neon, hologram, sci-fi, bokeh, or polished product-render style.",
+      "sha256": "53ea50e93b95b55180ccc820b4614a11fc39779dcd9482bde132bec9aa2fe3b0",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2: original editorial science cover about ANAIS-112 and COSINE-100 comparing their sodium-iodide detector results with a modulation reported by DAMA/LIBRA, while the origin of that signal remains unresolved. Wide 16:9, 1672 × 941 pixels. A sober physics laboratory still life has two identical plain lead-shielded enclosures on a pale bench, each opened just enough to reveal one honey-colored crystal cube inside; between them rests a third small closed crystal case, slightly offset, suggesting a cross-check without assigning a result. Draw with matte colored-pencil and gouache, cool slate and warm ivory with restrained amber, natural lab light, strong simple silhouette. Generic conceptual instruments only; no actual experimental equipment or observed signal. No logos, brand marks, texts, labels, numbers, chart, graph, visible particle tracks, glowing effects, neon, hologram, sci-fi, bokeh, or polished product-render style.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2: original editorial diagram for a Spanish article about two sodium-iodide dark-matter experiments that compared their measurements with a reported annual modulation from another detector; the comparison does not identify the signal's cause. Landscape 16:9, exactly 1672 × 941 pixels. A clean, unlabelled cutaway drawing shows two compact detector modules side by side, each with a small amber crystal at its center and thick quiet layers of shielding around it. Over the modules, two thin paper arcs follow an annual cycle, subtly different but not marked as a win or loss. Keep dark matter invisible; show no particles entering the crystals. Restrained graphite, warm gray, muted blue and crystal amber, editorial technical illustration with hand-inked outlines, simple spatial depth, crisp thumbnail hierarchy. The apparatus is generic and not to scale, not ANAIS or COSINE hardware, and arcs are not measured data. No text, labels, symbols, numbers, logos, seals, charts, axes, glow, particles, neon, hologram, sci-fi, bokeh or glossy CGI.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-dark-matter-detector-comparison.png",
+  "alt_text": "Ilustración generada con IA: dos detectores experimentales abiertos muestran cristales ámbar y una muestra cerrada en primer plano.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-dark-matter-detector-comparison.png",
+    "sha256": "53ea50e93b95b55180ccc820b4614a11fc39779dcd9482bde132bec9aa2fe3b0",
+    "bytes": 2756845,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-dark-matter-detector-comparison.png",
+    "sha256": "53ea50e93b95b55180ccc820b4614a11fc39779dcd9482bde132bec9aa2fe3b0",
+    "bytes": 2756845,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-04-06-anais-112-equipo.jpg",
+    "sha256": "a232ee9508c68d51f3f95cb44055ffeb6e99e22f88b4229002f6e2a9f01288b0",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración esquemática de detectores genéricos y cristales conceptuales. No es hardware ANAIS, COSINE o DAMA, no muestra datos y no identifica la causa de la modulación reportada.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

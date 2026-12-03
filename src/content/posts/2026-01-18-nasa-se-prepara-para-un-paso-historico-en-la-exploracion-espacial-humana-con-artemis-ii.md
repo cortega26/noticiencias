@@ -9,8 +9,8 @@ categories:
 permalink: 'ciencia/2026-01-18-nasa-se-prepara-para-un-paso-historico-en-la-exploracion-espacial-humana-con-artemis-ii'
 tags:
   - 'misión'
-image: '~/assets/images/2026-01-18-artemis-ii-earthset-nasa.jpg'
-image_alt: 'La Tierra se oculta tras la superficie lunar durante el sobrevuelo de Artemis II, el 6 de abril de 2026. Foto: NASA.'
+image: '~/assets/images/2026-12-02-artemis-ii-lunar-flyby.png'
+image_alt: 'Ilustración generada con IA: una cápsula espacial genérica pasa junto a la Luna, con la Tierra al fondo y un arco de trayectoria.'
 source_url: 'https://nasa.gov/news-release/what-you-need-to-know-about-nasas-artemis-ii-moon-mission/'
 series: 'Espacio'
 refinery_id: '64'

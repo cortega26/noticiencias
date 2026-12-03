@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:50:39Z",
+  "article": "src/content/posts/2026-01-27-nuevas-plataformas-estratosfericas-podrian-revolucionar-la-conectividad-en-areas-remotas.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La segunda candidata ofrece una silueta más legible del vehículo y una antena de tierra; la primera dejaba el dirigible demasiado pequeño. La imagen no asigna una cobertura real a ninguno de los dos tipos de plataforma.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "5055eac97f22d3c6ddad2a8afcec8cf67bb44f1d2fa61c8225973d2be0900364",
+      "assessment": "La escena del dirigible y el valle era clara, aunque el vehículo quedaba demasiado pequeño a tamaño de portada."
+    },
+    "candidate_2": {
+      "sha256": "d13e6a4f4b48a32a6a14b138bfe104fdbceeaa9103188216d349c6197ae0b461",
+      "assessment": "Seleccionada: el avión genérico de alas largas y la antena hacen legible el concepto sin beams ni datos de cobertura."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article about high-altitude platforms that could extend internet access, with coverage and performance depending on each deployment. Wide 16:9 landscape, exactly 1672 × 941 pixels. A single generic stratospheric airship, small but clearly shaped, floats above a pale cloud layer; far below, a compact mountain valley holds three tiny unmarked settlements and one plain communications mast. A thin, broken graphite arc between mast and airship suggests a possible link without claiming universal coverage. Fine ink and soft mineral gouache, open sky, quiet natural daylight, restrained blue-gray, warm ivory and muted green; clear silhouettes, no clutter. Conceptual scene, not a real platform, service footprint or specific deployment. No logos, text, labels, numbers, glowing signal beams, grids, maps, screens, code, neon, holograms, sci-fi, bokeh, glossy CGI or stock-photo staging.",
+      "sha256": "5055eac97f22d3c6ddad2a8afcec8cf67bb44f1d2fa61c8225973d2be0900364",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2, an original editorial magazine illustration for a Spanish science article on high-altitude connectivity platforms such as airships and drones. Landscape 16:9, exactly 1672 × 941 pixels. A clean side view of one unmarked, long-wing high-altitude aircraft crossing a soft band of cloud above a remote valley; a small ground antenna on a ridge is visible far below. The aircraft is the clear central subject, with natural distance and atmospheric depth, no beams or signal arcs. Render as restrained colored-pencil and matte watercolor, pale sky, slate blue and sage green, crisp silhouette and ample negative space. The illustration is generic and says nothing about real coverage, cost or performance. No actual vehicle design, logos, readable marks, text, labels, numbers, people, screens, glowing effects, neon, hologram, sci-fi, bokeh, glossy CGI or stock-photo composition.",
+      "sha256": "d13e6a4f4b48a32a6a14b138bfe104fdbceeaa9103188216d349c6197ae0b461",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2, an original editorial magazine illustration for a Spanish science article on high-altitude connectivity platforms such as airships and drones. Landscape 16:9, exactly 1672 × 941 pixels. A clean side view of one unmarked, long-wing high-altitude aircraft crossing a soft band of cloud above a remote valley; a small ground antenna on a ridge is visible far below. The aircraft is the clear central subject, with natural distance and atmospheric depth, no beams or signal arcs. Render as restrained colored-pencil and matte watercolor, pale sky, slate blue and sage green, crisp silhouette and ample negative space. The illustration is generic and says nothing about real coverage, cost or performance. No actual vehicle design, logos, readable marks, text, labels, numbers, people, screens, glowing effects, neon, hologram, sci-fi, bokeh, glossy CGI or stock-photo composition.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2, an original editorial science cover illustration for a Spanish article about high-altitude platforms that could extend internet access, with coverage and performance depending on each deployment. Wide 16:9 landscape, exactly 1672 × 941 pixels. A single generic stratospheric airship, small but clearly shaped, floats above a pale cloud layer; far below, a compact mountain valley holds three tiny unmarked settlements and one plain communications mast. A thin, broken graphite arc between mast and airship suggests a possible link without claiming universal coverage. Fine ink and soft mineral gouache, open sky, quiet natural daylight, restrained blue-gray, warm ivory and muted green; clear silhouettes, no clutter. Conceptual scene, not a real platform, service footprint or specific deployment. No logos, text, labels, numbers, glowing signal beams, grids, maps, screens, code, neon, holograms, sci-fi, bokeh, glossy CGI or stock-photo staging.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-high-altitude-platform.png",
+  "alt_text": "Ilustración generada con IA: un avión no tripulado de alas largas cruza sobre un valle montañoso con una antena en una loma.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-high-altitude-platform.png",
+    "sha256": "d13e6a4f4b48a32a6a14b138bfe104fdbceeaa9103188216d349c6197ae0b461",
+    "bytes": 2690919,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-high-altitude-platform.png",
+    "sha256": "d13e6a4f4b48a32a6a14b138bfe104fdbceeaa9103188216d349c6197ae0b461",
+    "bytes": 2690919,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-27-haps-airship-concept-original.webp",
+    "sha256": "f4a95d3ced68a274bafa5a92bb406cf55d893d2c7a336adfb5616df9fc438b9d",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Vehículo y paisaje genéricos; no representan un modelo, despliegue, cobertura o rendimiento real de una plataforma HAPS.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

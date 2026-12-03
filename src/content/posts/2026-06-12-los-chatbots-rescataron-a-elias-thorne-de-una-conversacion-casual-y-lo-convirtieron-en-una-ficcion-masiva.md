@@ -12,8 +12,8 @@ tags:
   - generación de ficción
   - modelos de lenguaje
 excerpt: 'Un estudio de 20.000 relatos encontró que el 88,3 % incluía al menos uno de once términos recurrentes. Los investigadores no demostraron qué causa esa repetición.'
-image: ~/assets/images/2026-06-12-lighthouse-fiction-concept-original.webp
-image_alt: 'Ilustración conceptual generada con IA de un faro imaginario junto al mar al atardecer; no representa un lugar real.'
+image: '~/assets/images/2026-12-02-recurring-lighthouse-stories.png'
+image_alt: 'Ilustración generada con IA: un faro de papel aparece delante de cuatro bocetos ligeramente distintos del mismo motivo.'
 source_url: https://arxiv.org/abs/2605.26492
 series: 'IA en la práctica'
 refinery_id: Chatbots Keep Telling Stories About Lighthouse Keeper 'Elias Thorne'. We Might Know Why

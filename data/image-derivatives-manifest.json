@@ -1,760 +1,4 @@
 {
-  "~/assets/images/2026-01-15-micromasters-learning-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "4bc1fe4140556ead",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-15-micromasters-learning-original.4bc1fe4140556ead.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-17-cheetah-cave-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "c61a57f919aa3782",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-17-cheetah-cave-concept-original.c61a57f919aa3782.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-18-artemis-ii-earthset-nasa.jpg": {
-    "originalWidth": 2048,
-    "originalHeight": 1365,
-    "hash": "52d3c4e45d465d80",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.1400.avif"
-      },
-      {
-        "width": 2048,
-        "height": 1365,
-        "format": "avif",
-        "objectKey": "posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.2048.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-18-artemis-ii-earthset-nasa.52d3c4e45d465d80.2048.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-23-brazil-bone-harpoon-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "f85131c1de76b688",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-23-brazil-bone-harpoon-original.f85131c1de76b688.1500.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-24-edison-bulb-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "5eea97acabda8b21",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-24-edison-bulb-concept-original.5eea97acabda8b21.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-27-haps-airship-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "f4a95d3ced68a274",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-haps-airship-concept-original.f4a95d3ced68a274.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-27-measles-vaccination-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "81ff8472f82ad912",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-27-xigou-stone-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "db1977ec6b59efae",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-xigou-stone-concept-original.db1977ec6b59efae.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-28-abell-2813-hubble-nasa.jpg": {
-    "originalWidth": 3001,
-    "originalHeight": 2521,
-    "hash": "6eed3efff4f3079e",
-    "variants": [
-      {
-        "width": 400,
-        "height": 336,
-        "format": "avif",
-        "objectKey": "posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 756,
-        "format": "avif",
-        "objectKey": "posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 1176,
-        "format": "avif",
-        "objectKey": "posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.1400.avif"
-      },
-      {
-        "width": 3001,
-        "height": 2521,
-        "format": "avif",
-        "objectKey": "posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.3001.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-28-abell-2813-hubble-nasa.6eed3efff4f3079e.3001.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-31-hubble-ultra-deep-field-nasa.jpg": {
-    "originalWidth": 3100,
-    "originalHeight": 3100,
-    "hash": "1541fe079103ad56",
-    "variants": [
-      {
-        "width": 400,
-        "height": 400,
-        "format": "avif",
-        "objectKey": "posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 900,
-        "format": "avif",
-        "objectKey": "posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 1400,
-        "format": "avif",
-        "objectKey": "posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.1400.avif"
-      },
-      {
-        "width": 3100,
-        "height": 3100,
-        "format": "avif",
-        "objectKey": "posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.3100.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-31-hubble-ultra-deep-field-nasa.1541fe079103ad56.3100.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-02-16-fading-star-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "2f85cf4b9bb997f7",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-fading-star-concept-original.2f85cf4b9bb997f7.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-02-16-sunflower-bread-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "39192fd64c48bfb6",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-03-27-complejo-judicial-santa-fe-allens.jpg": {
-    "originalWidth": 2880,
-    "originalHeight": 2160,
-    "hash": "6c3d85105aa90a34",
-    "variants": [
-      {
-        "width": 400,
-        "height": 300,
-        "format": "avif",
-        "objectKey": "posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 675,
-        "format": "avif",
-        "objectKey": "posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 1050,
-        "format": "avif",
-        "objectKey": "posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.1400.avif"
-      },
-      {
-        "width": 2880,
-        "height": 2160,
-        "format": "avif",
-        "objectKey": "posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.2880.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-03-27-complejo-judicial-santa-fe-allens.6c3d85105aa90a34.2880.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.jpg": {
-    "originalWidth": 2000,
-    "originalHeight": 1333,
-    "hash": "eef630d43925d53f",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.1400.avif"
-      },
-      {
-        "width": 2000,
-        "height": 1333,
-        "format": "avif",
-        "objectKey": "posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.2000.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-02-lincoln-laboratory-laser-communications-terminal-launches-on-historic-artemis-ii-moon-mission.eef630d43925d53f.2000.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-04-06-anais-112-equipo.jpg": {
-    "originalWidth": 786,
-    "originalHeight": 536,
-    "hash": "a232ee9508c68d51",
-    "variants": [
-      {
-        "width": 400,
-        "height": 273,
-        "format": "avif",
-        "objectKey": "posts/2026-04-06-anais-112-equipo.a232ee9508c68d51.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-06-anais-112-equipo.a232ee9508c68d51.400.avif"
-      },
-      {
-        "width": 786,
-        "height": 536,
-        "format": "avif",
-        "objectKey": "posts/2026-04-06-anais-112-equipo.a232ee9508c68d51.786.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-06-anais-112-equipo.a232ee9508c68d51.786.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-05-07-automation-wages-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "e39e18aa75363d6a",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-07-automation-wages-original.e39e18aa75363d6a.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-05-15-asteroid-rotation-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "c414fd7aa1eff784",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-15-asteroid-rotation-concept-original.c414fd7aa1eff784.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-05-23-starship-vuelo-5-jurvetson.jpg": {
-    "originalWidth": 3648,
-    "originalHeight": 2631,
-    "hash": "55eb3ede440514f6",
-    "variants": [
-      {
-        "width": 400,
-        "height": 288,
-        "format": "avif",
-        "objectKey": "posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 649,
-        "format": "avif",
-        "objectKey": "posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 1010,
-        "format": "avif",
-        "objectKey": "posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.1400.avif"
-      },
-      {
-        "width": 3648,
-        "height": 2631,
-        "format": "avif",
-        "objectKey": "posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.3648.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-05-23-starship-vuelo-5-jurvetson.55eb3ede440514f6.3648.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-06-12-lighthouse-fiction-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "071ef8657d756af5",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-12-lighthouse-fiction-concept-original.071ef8657d756af5.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-06-14-ocean-census-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "b76c54547037abe5",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-06-14-ocean-census-concept-original.b76c54547037abe5.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-08-10-lightning-milan-nasa.jpg": {
-    "originalWidth": 4128,
-    "originalHeight": 2752,
-    "hash": "7b5507c0f8186440",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.1400.avif"
-      },
-      {
-        "width": 4128,
-        "height": 2752,
-        "format": "avif",
-        "objectKey": "posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.4128.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-10-lightning-milan-nasa.7b5507c0f8186440.4128.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-08-12-ai-sandbox-package-registry-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "09db4079b24e2956",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-12-ai-sandbox-package-registry-original.09db4079b24e2956.1500.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-08-26-galapagos-tortoise-lineage-print-v2.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -790,174 +34,6 @@
       }
     ]
   },
-  "~/assets/images/2026-08-26-glucofm-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "d40bfffd84e92a97",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-glucofm-concept-original.d40bfffd84e92a97.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-08-27-galapagos-modis-nasa.jpg": {
-    "originalWidth": 1280,
-    "originalHeight": 995,
-    "hash": "47f5e66c094a2ad2",
-    "variants": [
-      {
-        "width": 400,
-        "height": 311,
-        "format": "avif",
-        "objectKey": "posts/2026-08-27-galapagos-modis-nasa.47f5e66c094a2ad2.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-27-galapagos-modis-nasa.47f5e66c094a2ad2.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 700,
-        "format": "avif",
-        "objectKey": "posts/2026-08-27-galapagos-modis-nasa.47f5e66c094a2ad2.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-27-galapagos-modis-nasa.47f5e66c094a2ad2.900.avif"
-      },
-      {
-        "width": 1280,
-        "height": 995,
-        "format": "avif",
-        "objectKey": "posts/2026-08-27-galapagos-modis-nasa.47f5e66c094a2ad2.1280.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-27-galapagos-modis-nasa.47f5e66c094a2ad2.1280.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-08-28-esports-survey-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "6470dde4b72e4957",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-esports-survey-concept-original.6470dde4b72e4957.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-08-28-total-eclipse-2024-nasa.jpg": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "bd6ad7813caf3d7e",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-28-total-eclipse-2024-nasa.bd6ad7813caf3d7e.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-09-05-humanoid-robot-sprint-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "aaa00049493e2330",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-05-humanoid-robot-sprint-original.aaa00049493e2330.1536.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-09-10-panama-canal-el-nino-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -990,111 +66,6 @@
         "format": "avif",
         "objectKey": "posts/2026-09-10-panama-canal-el-nino-original.d2b10ba238f0c43b.1536.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-09-10-panama-canal-el-nino-original.d2b10ba238f0c43b.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-09-17-young-planet-disk-gap-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "a000b1fdb5acd079",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-17-young-planet-disk-gap-original.a000b1fdb5acd079.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-09-20-vesuvius-scroll-xray-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "f6183187cb566e98",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-vesuvius-scroll-xray-original.f6183187cb566e98.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-09-21-exoplanet-radio-aurora-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "b2a84f95b01d0461",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-21-exoplanet-radio-aurora-original.b2a84f95b01d0461.1536.avif"
       }
     ]
   },
@@ -1308,34 +279,6 @@
       }
     ]
   },
-  "~/assets/images/2026-10-28-bellingshausen-icebridge-nasa.jpg": {
-    "originalWidth": 1280,
-    "originalHeight": 853,
-    "hash": "481c453d492d641c",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-10-28-bellingshausen-icebridge-nasa.481c453d492d641c.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-28-bellingshausen-icebridge-nasa.481c453d492d641c.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-10-28-bellingshausen-icebridge-nasa.481c453d492d641c.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-28-bellingshausen-icebridge-nasa.481c453d492d641c.900.avif"
-      },
-      {
-        "width": 1280,
-        "height": 853,
-        "format": "avif",
-        "objectKey": "posts/2026-10-28-bellingshausen-icebridge-nasa.481c453d492d641c.1280.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-28-bellingshausen-icebridge-nasa.481c453d492d641c.1280.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-10-28-distant-object-concept-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -1368,41 +311,6 @@
         "format": "avif",
         "objectKey": "posts/2026-10-28-distant-object-concept-original.87fae710ac2575d3.1536.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-10-28-distant-object-concept-original.87fae710ac2575d3.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-10-29-calibracion-color-friedrich-haag.jpg": {
-    "originalWidth": 2878,
-    "originalHeight": 1737,
-    "hash": "61a616e928a09bb1",
-    "variants": [
-      {
-        "width": 400,
-        "height": 241,
-        "format": "avif",
-        "objectKey": "posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 543,
-        "format": "avif",
-        "objectKey": "posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 845,
-        "format": "avif",
-        "objectKey": "posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.1400.avif"
-      },
-      {
-        "width": 2878,
-        "height": 1737,
-        "format": "avif",
-        "objectKey": "posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.2878.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-29-calibracion-color-friedrich-haag.61a616e928a09bb1.2878.avif"
       }
     ]
   },
@@ -1546,6 +454,41 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-ai-evaluation-boundary.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "e1855491f7df66bd",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ai-evaluation-boundary.e1855491f7df66bd.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-alginate-islet-microbead-cutaway-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1578,6 +521,41 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-andromeda-fading-star-debate.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "e76dfc40cf58be79",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-andromeda-fading-star-debate.e76dfc40cf58be79.1672.avif"
       }
     ]
   },
@@ -1616,6 +594,181 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-artemis-ii-lunar-flyby.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "9231248c35ff77f5",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-artemis-ii-optical-link.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "c9e5be91fff23446",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-optical-link.c9e5be91fff23446.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-automation-task-distribution.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "9b03d0d506c939bd",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-automation-task-distribution.9b03d0d506c939bd.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-beta-pictoris-possible-aurora.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "0adc25857cff0a44",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-beta-pictoris-possible-aurora.0adc25857cff0a44.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-brazil-whale-bone-inference.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "7681e7dcf7159d05",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-brazil-whale-bone-inference.7681e7dcf7159d05.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-cancer-risk-exposure-study-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1648,6 +801,76 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-carbon-filament-graphene-question.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "2936ea873e091469",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-carbon-filament-graphene-question.2936ea873e091469.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-cheetah-two-lineages.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "bc3115754eca95a0",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cheetah-two-lineages.bc3115754eca95a0.1672.avif"
       }
     ]
   },
@@ -1686,6 +909,41 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-dark-matter-detector-comparison.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "53ea50e93b95b551",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-daycare-microbiome-sharing-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1718,6 +976,76 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-des-less-lumpy-comparison.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "9680733205799306",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-less-lumpy-comparison.9680733205799306.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-des-survey-catalog-sample.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "32d7931a0eaa6170",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-des-survey-catalog-sample.32d7931a0eaa6170.1672.avif"
       }
     ]
   },
@@ -1756,6 +1084,76 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-display-color-matching.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "fbd15e27c5807c73",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-display-color-matching.fbd15e27c5807c73.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-display-color-matching.fbd15e27c5807c73.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-display-color-matching.fbd15e27c5807c73.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-display-color-matching.fbd15e27c5807c73.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-display-color-matching.fbd15e27c5807c73.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-display-color-matching.fbd15e27c5807c73.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-display-color-matching.fbd15e27c5807c73.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-display-color-matching.fbd15e27c5807c73.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-eclipse-totality-track-diagram.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "d5f92c920b420995",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-eclipse-totality-track-diagram.d5f92c920b420995.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-electride-crystal-cavities-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1788,6 +1186,216 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-elias-planet-candidate-point.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "86d828af9fccf779",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-elias-planet-candidate-point.86d828af9fccf779.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-esports-survey-method.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "95280ad6411838ca",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-esports-survey-method.95280ad6411838ca.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-esports-survey-method.95280ad6411838ca.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-esports-survey-method.95280ad6411838ca.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-esports-survey-method.95280ad6411838ca.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-esports-survey-method.95280ad6411838ca.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-esports-survey-method.95280ad6411838ca.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-esports-survey-method.95280ad6411838ca.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-esports-survey-method.95280ad6411838ca.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-fast-asteroid-rotation.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "11eaadec0f28cbee",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-fast-asteroid-rotation.11eaadec0f28cbee.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-galapagos-coral-growth-bands.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "55bcb020bba0816f",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-galapagos-coral-growth-bands.55bcb020bba0816f.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-glucose-signal-patterns.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "90d6b7ee8bc2ed17",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-glucose-signal-patterns.90d6b7ee8bc2ed17.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-high-altitude-platform.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "d13e6a4f4b48a32a",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1672.avif"
       }
     ]
   },
@@ -1858,6 +1466,41 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-lightning-hidden-effects.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "8a320adf08d6b481",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-lightning-hidden-effects.8a320adf08d6b481.1672.avif"
       }
     ]
   },
@@ -1966,6 +1609,76 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-marine-glass-sponge-worm.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "92838aa5dc646586",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-measles-coverage-gap.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "9b57bf50d9773a04",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-measles-coverage-gap.9b57bf50d9773a04.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-microglial-ahr-amyloid-concept-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1998,6 +1711,41 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-micromasters-course-path.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "af629dbe33f1a651",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.1672.avif"
       }
     ]
   },
@@ -2106,6 +1854,41 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-papyrus-lead-ink-test.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "f951c1332fa516bc",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-papyrus-lead-ink-test.f951c1332fa516bc.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-piezo1-bone-mechanosensor-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -2211,6 +1994,76 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-recurring-lighthouse-stories.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "46594172921c8f35",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-recurring-lighthouse-stories.46594172921c8f35.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-robot-and-athlete-separate-tracks.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "76233f31a4361169",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-solar-geoengineering-no-consensus-paper.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -2246,6 +2099,146 @@
       }
     ]
   },
+  "~/assets/images/2026-12-02-southern-ocean-salinity-layers.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "4ce1db7e316c95f2",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-southern-ocean-salinity-layers.4ce1db7e316c95f2.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-starship-two-stage-outcome.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "0a941ae24883e3a9",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-starship-two-stage-outcome.0a941ae24883e3a9.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-sunflower-bread-study.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "cf650ceb23eac9b8",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-sunflower-bread-study.cf650ceb23eac9b8.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-two-platform-court-cases.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "cf8b405e1b030469",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-vibe-coding-prototype-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -2278,6 +2271,41 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-xigou-possible-hafting.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "6751c2284066ab1a",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1672.avif"
       }
     ]
   },

@@ -1,0 +1,84 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T02:37:35Z",
+  "article": "src/content/posts/2026-01-17-cientificos-descubren-adn-preservado-en-guepardos-momificados.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 3,
+  "selected_candidate": 3,
+  "selection_reason": "La tercera candidata deja dos perfiles y una sola doble hélice ramificada como foco; se entiende como comparación genética y mantiene fuera de escena las muestras y el lugar real.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "73a5b06945b06e3a1278fec39d9862d6abbaf20ee4545cb3385a9dc71b52af55",
+      "assessment": "El diagrama era legible, pero la salida duplicó los perfiles felinos y sobrecargó el centro."
+    },
+    "candidate_2": {
+      "sha256": "1bab86eda84b611c9410cc7066eac3f302fa8a25720ed70cf171dc3a2e017858",
+      "assessment": "La cueva y los perfiles recortados dominaron la comparación de linajes."
+    },
+    "candidate_3": {
+      "sha256": "bc3115754eca95a0a83c8fb3b6adb1fcbe980690184992629fc4d4de1ea5c926",
+      "assessment": "Seleccionada: dos perfiles, doble hélice central, lectura clara a tamaño pequeño y sin reconstruir el sitio ni las muestras."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: an original editorial science cover illustration for a Spanish article about ancient cheetah DNA from Arabian caves linking different animals to two historical lineages. Landscape 16:9, exactly 1672 × 941 pixels. One clear, wide composition on warm pale limestone: two elegant, generic cheetah silhouettes in profile face inward across a fine branching double-helix motif, the two strands distinguished only by muted indigo and ochre. Keep the animals small enough to feel like a comparative diagram, not portraits; crisp silhouettes, careful negative space, refined woodcut linework with sparse watercolour, natural diffused light and a quiet mineral palette. Conceptual lineage comparison only: no actual specimen, no real cave, no precise geographic map, and no claim that one origin was established. No text, labels, numbers, letters, logos, watermark, photorealistic animal reconstruction, anatomy close-up, gore, glowing DNA, neon, hologram, sci-fi, bokeh, glossy CGI or decorative particles.",
+      "sha256": "73a5b06945b06e3a1278fec39d9862d6abbaf20ee4545cb3385a9dc71b52af55",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: an original editorial science cover illustration for a Spanish article about ancient cheetah DNA recovered from caves in Arabia, with samples related to two distinct lineages. Wide 16:9 landscape, exactly 1672 × 941 pixels. A close, oblique view of a quiet limestone cave threshold in soft natural morning light. Across the sandy stone floor, a narrow indigo line and a separate warm ochre line emerge from one small abstract genetic double strand and curve toward two simple, generic cheetah-profile silhouettes at opposite edges. Tactile dry-brush and graphite, restrained colors, one focus, no dramatic darkness, elegant clear negative space. The scene is conceptual and must not resemble an actual Saudi site, animal, fossil or excavation; do not imply a single origin. No real specimen, footprints, people, text, labels, numbers, logos, watermark, glow, neon, hologram, sci-fi effects, bokeh, glossy CGI or stock-photo staging.",
+      "sha256": "1bab86eda84b611c9410cc7066eac3f302fa8a25720ed70cf171dc3a2e017858",
+      "selected": false
+    },
+    {
+      "candidate": 3,
+      "prompt": "Create candidate 3 of 3, an ORIGINAL editorial science cover for a Spanish article about ancient cheetah DNA from Arabian caves revealing links to two different historical lineages. Wide 16:9 landscape, exactly 1672 × 941 pixels. A spare visual comparison on warm ivory paper: exactly two small, graceful generic cheetah profiles, one on each side of the composition, connected by a single large branching double-helix form in the center; each side of the helix uses a different restrained ink color, deep indigo and muted ochre. The DNA structure is the central focal subject; animal silhouettes are secondary and anatomically simple. Fine etching and matte gouache, crisp contours, subtle paper grain, clean negative space and strong thumbnail legibility. It is a conceptual comparison of genetic lineages, not a map of origin or a depiction of real animals, specimens or cave sites. No extra animals, no landscapes, no fossils, no cave, no footprints, no text, labels, numbers, arrows, logos, watermark, glowing DNA, neon, hologram, science fiction, bokeh, CGI gloss, photorealism or decorative particles.",
+      "sha256": "bc3115754eca95a0a83c8fb3b6adb1fcbe980690184992629fc4d4de1ea5c926",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 3 of 3, an ORIGINAL editorial science cover for a Spanish article about ancient cheetah DNA from Arabian caves revealing links to two different historical lineages. Wide 16:9 landscape, exactly 1672 × 941 pixels. A spare visual comparison on warm ivory paper: exactly two small, graceful generic cheetah profiles, one on each side of the composition, connected by a single large branching double-helix form in the center; each side of the helix uses a different restrained ink color, deep indigo and muted ochre. The DNA structure is the central focal subject; animal silhouettes are secondary and anatomically simple. Fine etching and matte gouache, crisp contours, subtle paper grain, clean negative space and strong thumbnail legibility. It is a conceptual comparison of genetic lineages, not a map of origin or a depiction of real animals, specimens or cave sites. No extra animals, no landscapes, no fossils, no cave, no footprints, no text, labels, numbers, arrows, logos, watermark, glowing DNA, neon, hologram, science fiction, bokeh, CGI gloss, photorealism or decorative particles.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2: an original editorial science cover illustration for a Spanish article about ancient cheetah DNA from Arabian caves linking different animals to two historical lineages. Landscape 16:9, exactly 1672 × 941 pixels. One clear, wide composition on warm pale limestone: two elegant, generic cheetah silhouettes in profile face inward across a fine branching double-helix motif, the two strands distinguished only by muted indigo and ochre. Keep the animals small enough to feel like a comparative diagram, not portraits; crisp silhouettes, careful negative space, refined woodcut linework with sparse watercolour, natural diffused light and a quiet mineral palette. Conceptual lineage comparison only: no actual specimen, no real cave, no precise geographic map, and no claim that one origin was established. No text, labels, numbers, letters, logos, watermark, photorealistic animal reconstruction, anatomy close-up, gore, glowing DNA, neon, hologram, sci-fi, bokeh, glossy CGI or decorative particles.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-cheetah-two-lineages.png",
+  "alt_text": "Ilustración generada con IA: dos guepardos estilizados flanquean una doble hélice ramificada en tonos azul y ocre.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-cheetah-two-lineages.png",
+    "sha256": "bc3115754eca95a0a83c8fb3b6adb1fcbe980690184992629fc4d4de1ea5c926",
+    "bytes": 2686971,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-cheetah-two-lineages.png",
+    "sha256": "bc3115754eca95a0a83c8fb3b6adb1fcbe980690184992629fc4d4de1ea5c926",
+    "bytes": 2686971,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-17-cheetah-cave-concept-original.webp",
+    "sha256": "c61a57f919aa3782897d2097515c4943c87756bb0175ac4642633f11b548adcf",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Comparación genética conceptual; los animales no representan ejemplares reales y la ilustración no localiza un origen único, un sitio de muestreo ni un proyecto de reintroducción.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

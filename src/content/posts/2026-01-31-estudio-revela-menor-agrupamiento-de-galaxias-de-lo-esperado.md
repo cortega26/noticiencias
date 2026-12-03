@@ -13,8 +13,8 @@ tags:
   - universo
   - galaxias
   - cosmología
-image: ~/assets/images/2026-01-31-hubble-ultra-deep-field-nasa.jpg
-image_alt: 'El campo ultraprofundo de Hubble, con numerosas galaxias. Crédito: NASA, ESA, S. Beckwith y equipo HUDF (STScI), y B. Mobasher (STScI); imagen de archivo, ajena a los datos de DES.'
+image: '~/assets/images/2026-12-02-des-less-lumpy-comparison.png'
+image_alt: 'Ilustración generada con IA: dos cartas de galaxias con distribuciones ligeramente distintas, superpuestas sobre una mesa clara.'
 source_url: https://scientificamerican.com/article/largest-galaxy-survey-yet-confirms-that-the-universe-is-not-clumpy-enough/
 series: Espacio
 refinery_id: '520'

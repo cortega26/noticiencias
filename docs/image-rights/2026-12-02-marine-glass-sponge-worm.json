@@ -1,0 +1,74 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:19:17Z",
+  "article": "src/content/posts/2026-06-14-1-121-especies-marinas-nuevas-descubiertas-y-la-mayoria-ya-estaban-en-los-estantes-de-los-museos.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "La candidata 2 tiene la lectura más clara y sobria: una esponja de vidrio y un gusano, dibujados como lámina naturalista en vez de fingir una fotografía o reconstrucción de espécimen. La primera sitúa la escena en un paisaje submarino más convencional y añade formas decorativas. El texto menciona este ejemplo, mientras aclara que el programa incluye identificación y descripción formal en etapas distintas. La nueva versión mejora la anterior criatura casi fotorrealista.",
+  "candidate_comparison": {
+    "candidate_1": {
+      "sha256": "36364eae9c02a7f751c3a739fb1a0511f23acac53e3d979e96462c6ca8d6d455",
+      "assessment": "Rechazada: el paisaje marino suma formas decorativas y acerca la portada al imaginario submarino genérico."
+    },
+    "candidate_2": {
+      "sha256": "92838aa5dc64658637a239298f23a78bda4ebc315b257d2bdf11a45c060b8bcd",
+      "assessment": "Seleccionada: lámina naturalista sobria con el ejemplo mencionado en el artículo, sin presentarlo como fotografía."
+    }
+  },
+  "candidate_prompt_records": [
+    {
+      "candidate": 1,
+      "prompt": "Create candidate 1 of 2: original editorial marine-science illustration inspired by the article's example of a polychaete worm living inside a glass sponge, within a census that distinguished identification from formal description. Landscape 16:9, exactly 1672 × 941 pixels. At a quiet seamount floor, a pale lattice-like glass sponge rises from a dark blue-gray rock; a small generic segmented worm curves partly through one opening, visible but not enlarged into a monster. Add two or three distant, simple silhouettes of other marine forms to suggest biodiversity without becoming a species inventory. Use hand-cut paper and matte watercolor, muted ink blue, ivory and one restrained coral accent, soft diffuse underwater light without glowing. Conceptual drawing only, not an accurate reconstruction of the named species, a photographed specimen or a specific location. No text, labels, numbers, people, diver, submersible, bubbles as decoration, luminous particles, bokeh, neon, hologram, sci-fi or photorealism.",
+      "sha256": "36364eae9c02a7f751c3a739fb1a0511f23acac53e3d979e96462c6ca8d6d455",
+      "selected": false
+    },
+    {
+      "candidate": 2,
+      "prompt": "Create candidate 2 of 2: original editorial natural-history plate for a Spanish article about a marine census identifying previously unknown species, including a polychaete worm that lives in a glass sponge. Wide 16:9, 1672 × 941 pixels. On warm pale paper, draw one airy glass-sponge lattice in precise graphite and restrained blue wash; a slim generic segmented worm threads through a few of its openings. A broad area of negative space keeps the forms readable. Elegant hand-inked scientific illustration with delicate line weight and quiet muted colors, no decorative glow, no real labels or specimen number. The drawing is a conceptual example, not the actual described species, a specimen photograph, or an exhaustive portrait of the census. No text, letters, labels, numbers, grids, scientific arrows, logos, watermark, human face, extra limbs, bubbles, bioluminescence, neon, hologram, sci-fi, bokeh, hyperrealism or glossy CGI.",
+      "sha256": "92838aa5dc64658637a239298f23a78bda4ebc315b257d2bdf11a45c060b8bcd",
+      "selected": true
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Create candidate 2 of 2: original editorial natural-history plate for a Spanish article about a marine census identifying previously unknown species, including a polychaete worm that lives in a glass sponge. Wide 16:9, 1672 × 941 pixels. On warm pale paper, draw one airy glass-sponge lattice in precise graphite and restrained blue wash; a slim generic segmented worm threads through a few of its openings. A broad area of negative space keeps the forms readable. Elegant hand-inked scientific illustration with delicate line weight and quiet muted colors, no decorative glow, no real labels or specimen number. The drawing is a conceptual example, not the actual described species, a specimen photograph, or an exhaustive portrait of the census. No text, letters, labels, numbers, grids, scientific arrows, logos, watermark, human face, extra limbs, bubbles, bioluminescence, neon, hologram, sci-fi, bokeh, hyperrealism or glossy CGI.",
+  "rejected_candidate_prompt": "Create candidate 1 of 2: original editorial marine-science illustration inspired by the article's example of a polychaete worm living inside a glass sponge, within a census that distinguished identification from formal description. Landscape 16:9, exactly 1672 × 941 pixels. At a quiet seamount floor, a pale lattice-like glass sponge rises from a dark blue-gray rock; a small generic segmented worm curves partly through one opening, visible but not enlarged into a monster. Add two or three distant, simple silhouettes of other marine forms to suggest biodiversity without becoming a species inventory. Use hand-cut paper and matte watercolor, muted ink blue, ivory and one restrained coral accent, soft diffuse underwater light without glowing. Conceptual drawing only, not an accurate reconstruction of the named species, a photographed specimen or a specific location. No text, labels, numbers, people, diver, submersible, bubbles as decoration, luminous particles, bokeh, neon, hologram, sci-fi or photorealism.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-marine-glass-sponge-worm.png",
+  "alt_text": "Ilustración conceptual generada con IA: un gusano marino estilizado atraviesa la estructura de una esponja de vidrio.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-marine-glass-sponge-worm.png",
+    "sha256": "92838aa5dc64658637a239298f23a78bda4ebc315b257d2bdf11a45c060b8bcd",
+    "bytes": 2713451,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-marine-glass-sponge-worm.png",
+    "sha256": "92838aa5dc64658637a239298f23a78bda4ebc315b257d2bdf11a45c060b8bcd",
+    "bytes": 2713451,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-06-14-ocean-census-concept-original.webp",
+    "sha256": "b76c54547037abe5c262f4a533e5b65f7c5754aac94befab169bed6a45eb9fa4",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "Ilustración conceptual de un ejemplo nombrado en el artículo. No reproduce la morfología real de _Dalhousiella yabukii_ ni un ejemplar observado; tampoco representa las 1.121 especies o afirma que la mayoría provenga de colecciones.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}

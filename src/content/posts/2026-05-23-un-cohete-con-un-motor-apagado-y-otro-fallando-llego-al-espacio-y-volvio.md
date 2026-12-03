@@ -12,8 +12,8 @@ tags:
   - super heavy
   - reentrada espacial
 excerpt: En su duodécima prueba, la nave Starship amerizó en el Índico después de desplegar cargas de prueba; el propulsor Super Heavy no completó el regreso previsto.
-image: ~/assets/images/2026-05-23-starship-vuelo-5-jurvetson.jpg
-image_alt: Starship despega en su quinto vuelo de prueba, en 2024; imagen de archivo, no del vuelo 12. «SpaceX Ignition», foto de Steve Jurvetson, CC BY 2.0; recortada para portada.
+image: '~/assets/images/2026-12-02-starship-two-stage-outcome.png'
+image_alt: 'Ilustración generada con IA: dos etapas genéricas de un cohete aparecen en posiciones distintas sobre el océano.'
 source_url: https://scientificamerican.com/article/spacex-launches-starship-v3-the-worlds-most-powerful-and-tallest-rocket-ever/
 series: 'Espacio'
 refinery_id: SpaceX launches Starship V3—the world's most powerful and tallest rocket ever

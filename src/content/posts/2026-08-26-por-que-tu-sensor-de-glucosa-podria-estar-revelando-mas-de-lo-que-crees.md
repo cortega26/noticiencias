@@ -15,8 +15,8 @@ tags:
 excerpt:
   GlucoFM aprende patrones de registros de glucosa y mejora varias evaluaciones de predicción. Esas métricas
   no prueban que sustituya pruebas diagnósticas ni mejore tratamientos.
-image: ~/assets/images/2026-08-26-glucofm-concept-original.webp
-image_alt: 'Ilustración conceptual generada con IA de un sensor y señales abstractas de glucosa; no muestra datos reales ni el dispositivo del estudio.'
+image: '~/assets/images/2026-12-02-glucose-signal-patterns.png'
+image_alt: 'Ilustración generada con IA: un sensor genérico acompaña una señal de papel dividida en curvas de distinto ritmo, con algunos huecos.'
 source_url: https://research.google/blog/glucofm-foundation-model-for-continuous-glucose-monitoring/
 series: Salud que importa
 refinery_id: '980'

@@ -14,8 +14,8 @@ tags:
   - salinidad
   - circulación oceánica
 excerpt: Un estudio relaciona la pérdida de hielo marino antártico con un aumento de salinidad en el Agua Intermedia Antártica; las consecuencias futuras siguen siendo inciertas.
-image: ~/assets/images/2026-10-28-bellingshausen-icebridge-nasa.jpg
-image_alt: 'Hielo marino y un iceberg en el mar de Bellingshausen, fotografiados por la misión IceBridge en 2014. Crédito: NASA IceBridge/DMS y NASA DAAC en el NSIDC; imagen de archivo, ajena al estudio.'
+image: '~/assets/images/2026-12-02-southern-ocean-salinity-layers.png'
+image_alt: 'Sección conceptual del océano austral: hielo fragmentado en superficie y una banda de agua más oscura a media profundidad; no representa una medición concreta.'
 source_url: https://arstechnica.com/science/2026/10/antarctic-sea-ice-loss-could-reshape-weather-far-beyond-the-pole/
 refinery_id: '4412'
 headlines_variants:

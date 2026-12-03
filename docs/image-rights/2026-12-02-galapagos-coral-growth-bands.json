@@ -1,0 +1,63 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T03:33:53Z",
+  "article": "src/content/posts/2026-08-27-los-corales-de-galapagos-ocultan-un-secreto-de-el-nino.md",
+  "base_commit": "89b0e11f596a882547984cc08e7550fd0edfb599",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": "candidate 2 of 2",
+  "selection_reason": "La composición de naturaleza muerta hace reconocibles, incluso en miniatura, el coral ramificado y la sección fosilizada; explica qué tipo de material conserva señales ambientales sin afirmar un resultado observado ni sugerir un lugar específico.",
+  "candidate_comparison": "La candidata 1 situaba una sección de coral muy grande delante de un arrecife submarino; era más atmosférica, pero la sección se leía como una roca del paisaje y la escena podía sugerir una localización concreta. La candidata 2 separa con claridad la pieza fosilizada y el coral ramificado sobre un fondo neutro y mantiene ambos como objetos conceptuales. Se elige la 2 por legibilidad de portada y relación directa con el uso de muestras.",
+  "candidate_prompt_records": [
+    {
+      "candidate": "candidate 1",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science news article, wide 16:9.\nPrimary request: Explain visually how coral skeletons can preserve clues to past Pacific climate, while keeping the image a conceptual illustration rather than a record of measured data.\nScene/backdrop: A calm, shallow tropical Pacific reef with a soft, natural water surface and muted volcanic stone; no recognizable island, coast, or site.\nSubject: One living branching coral colony in the middle distance and, clearly in the foreground, a small pale fossil coral cross-section with visible natural growth bands. Keep the two forms physically plausible and visually distinct.\nStyle/medium: Restrained science-magazine gouache and colored-pencil illustration, believable coral anatomy, tactile paper grain, natural light, nuanced teal, cream, and warm stone colors; avoid polished digital smoothness.\nComposition/framing: Strong close foreground sample on the right half, reef receding softly to the left; enough tonal separation to read at thumbnail size.\nLighting/mood: Soft daylight through water, thoughtful and observational.\nConstraints: No text, letters, numbers, labels, logos, watermark, map, graph, plotted data, glowing effects, people, or equipment. Do not imply that individual growth bands are a direct year-by-year record or show any particular study measurement. No photoreal reconstruction of an actual sample or place.",
+      "sha256": "ef25cb06de8d7368ade36242404d8f8283c68de913096c5c9c9ce9af7d58104b"
+    },
+    {
+      "candidate": "candidate 2",
+      "prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science news article, wide 16:9.\nPrimary request: Show the physical basis for using coral samples to compare past and recent climate variability, without presenting a scientific result as a literal observation.\nScene/backdrop: A quiet pale limestone work surface with a softly painted blue-green ocean wash in the distant upper edge, no identifiable location.\nSubject: A sculptural still life of two generic coral objects: a living cream-and-muted-rose branching fragment, and a weathered fossil coral slice with irregular concentric growth bands visible on its cut face. Their different ages are suggested by texture alone.\nStyle/medium: Hand-painted natural-history plate in ink and watercolor with restrained editorial sophistication, accurate organic branching and porous carbonate texture, subtle paper fibers, modest warm shadows.\nComposition/framing: Asymmetric overhead composition with the fossil slice large and crisp in the foreground and the living coral fragment partly behind it; simple negative space and clear silhouette.\nLighting/mood: Soft studio daylight, calm and credible.\nConstraints: No text, letters, numbers, labels, logos, watermark, people, laboratory tools, chart, map, numerical pattern, glowing effects, or artificial symmetry. Do not encode study measurements or imply a continuous record covering every year. Do not depict actual collected specimens or a real place.",
+      "sha256": "55bcb020bba0816fc002e494152af4f1f9a70c231d71438e79126fd0c13e4800"
+    }
+  ],
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science news article, wide 16:9.\nPrimary request: Show the physical basis for using coral samples to compare past and recent climate variability, without presenting a scientific result as a literal observation.\nScene/backdrop: A quiet pale limestone work surface with a softly painted blue-green ocean wash in the distant upper edge, no identifiable location.\nSubject: A sculptural still life of two generic coral objects: a living cream-and-muted-rose branching fragment, and a weathered fossil coral slice with irregular concentric growth bands visible on its cut face. Their different ages are suggested by texture alone.\nStyle/medium: Hand-painted natural-history plate in ink and watercolor with restrained editorial sophistication, accurate organic branching and porous carbonate texture, subtle paper fibers, modest warm shadows.\nComposition/framing: Asymmetric overhead composition with the fossil slice large and crisp in the foreground and the living coral fragment partly behind it; simple negative space and clear silhouette.\nLighting/mood: Soft studio daylight, calm and credible.\nConstraints: No text, letters, numbers, labels, logos, watermark, people, laboratory tools, chart, map, numerical pattern, glowing effects, or artificial symmetry. Do not encode study measurements or imply a continuous record covering every year. Do not depict actual collected specimens or a real place.",
+  "rejected_candidate_prompt": "Use case: scientific-educational\nAsset type: Original editorial cover illustration for a Spanish science news article, wide 16:9.\nPrimary request: Explain visually how coral skeletons can preserve clues to past Pacific climate, while keeping the image a conceptual illustration rather than a record of measured data.\nScene/backdrop: A calm, shallow tropical Pacific reef with a soft, natural water surface and muted volcanic stone; no recognizable island, coast, or site.\nSubject: One living branching coral colony in the middle distance and, clearly in the foreground, a small pale fossil coral cross-section with visible natural growth bands. Keep the two forms physically plausible and visually distinct.\nStyle/medium: Restrained science-magazine gouache and colored-pencil illustration, believable coral anatomy, tactile paper grain, natural light, nuanced teal, cream, and warm stone colors; avoid polished digital smoothness.\nComposition/framing: Strong close foreground sample on the right half, reef receding softly to the left; enough tonal separation to read at thumbnail size.\nLighting/mood: Soft daylight through water, thoughtful and observational.\nConstraints: No text, letters, numbers, labels, logos, watermark, map, graph, plotted data, glowing effects, people, or equipment. Do not imply that individual growth bands are a direct year-by-year record or show any particular study measurement. No photoreal reconstruction of an actual sample or place.",
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-galapagos-coral-growth-bands.png",
+  "alt_text": "Ilustración conceptual: un fragmento de coral fosilizado con bandas visibles junto a una rama de coral; no representa muestras ni mediciones del estudio.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-galapagos-coral-growth-bands.png",
+    "sha256": "55bcb020bba0816fc002e494152af4f1f9a70c231d71438e79126fd0c13e4800",
+    "bytes": 3508912,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-galapagos-coral-growth-bands.png",
+    "sha256": "55bcb020bba0816fc002e494152af4f1f9a70c231d71438e79126fd0c13e4800",
+    "bytes": 3508912,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-08-27-galapagos-modis-nasa.jpg",
+    "sha256": "47f5e66c094a2ad2a19ad5f30dca1a80a23f4fb254c4f64ba6a240063132797b",
+    "reason": "Se conserva el archivo anterior. La sustitución editorial no atribuye una conclusión sobre sus derechos."
+  },
+  "evidence_boundary": "La imagen muestra coral genérico ramificado y una sección conceptual con bandas. No son especímenes de Galápagos, no reproducen muestras del estudio y las bandas no equivalen a un registro año por año. El artículo compara intervalos de una reconstrucción química con cobertura incompleta; el arte no representa resultados cuantitativos.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "pending"
+  }
+}
