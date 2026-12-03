@@ -1,6 +1,6 @@
 # Plan 010: Noticiencias measurable growth + monetization operating system
 
-> **Executor instructions:** Read docs/strategy/2026-10-03-strategic-operating-system-v1.md and, in the portfolio-control-plane repository, advisor-plans/spike-reports/006-distribution-findings.md first. This is a bounded direction/measurement plan, not authorization to deploy ads, spend money, change billing or redesign unrelated systems. Preserve current in-flight UX work.
+> **Executor instructions:** Read [the current long-term strategy proposal](../docs/strategy/2026-12-02-long-term-operating-strategy.md) and, in the portfolio-control-plane repository, advisor-plans/spike-reports/006-distribution-findings.md first. Keep the 2026-10-03 strategy as historical context. This is a bounded direction/measurement plan, not authorization to deploy ads, spend money, change billing or redesign unrelated systems. Preserve current in-flight UX work.
 
 ## Status
 
@@ -11,6 +11,8 @@
 - **Category:** direction + measurement
 - **Added:** 2026-10-03 from owner-approved strategy discussion
 - **Origin:** moved 2026-10-04 from the portfolio control plane (`advisor-plans/008`) per its DEC-013 (product decisions live in the owning repository); the control plane keeps only a pointer.
+
+**Strategy alignment (2026-12-02):** the new long-term strategy consolidates the owner's content, revenue, and autonomy goals. This plan remains **TODO**: the external plan-006 evidence and current metric baseline still need reconciliation. The strategy update does not mark any plan-010 deliverable complete.
 
 ## Objective
 
