@@ -12,8 +12,8 @@ tags:
   - ratón
   - catalizador oro platino
 excerpt: Un implante convierte glucosa en gluconato excretable. En ratones normalizó el azúcar y bajó el peso hasta un 10 %, sin pruebas aún en animales grandes ni en personas.
-image: ~/assets/images/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.png
-image_alt: 'Ilustración generada con IA: Ilustración científica de un pequeño implante cilíndrico bajo la piel, transformando moléculas de glucosa rojas en moléculas de gluconato azules que se alejan.'
+image: ~/assets/images/2026-12-02-diabetes-glucose-implant-concept.png
+image_alt: 'Ilustración generada con IA: corte esquemático de la piel con una cápsula porosa y gotas ámbar y azul verdoso a sus lados. No representa el dispositivo exacto ni un tratamiento en personas.'
 source_url: https://sciencenews.org/article/diabetes-device-experiment-blood-sugar
 refinery_id: '5632'
 headlines_variants:

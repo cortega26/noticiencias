@@ -11,8 +11,8 @@ tags:
   - almacenamiento de datos duradero
   - vidrio para almacenamiento
   - tecnología silica
-image: ~/assets/images/2026-02-18-glass-storage-concept-original.webp
-image_alt: 'Ilustración conceptual generada con IA de una placa de vidrio genérica; no muestra el dispositivo ni datos del experimento.'
+image: '~/assets/images/2026-12-02-project-silica-glass-data-print.png'
+image_alt: 'Ilustración generada con IA: una placa de vidrio conceptual con marcas internas discretas. No muestra el dispositivo, datos ni prueba la duración estimada.'
 source_url: https://microsoft.com/en-us/research/blog/project-silicas-advances-in-glass-storage-technology/
 refinery_id: '849'
 headlines_variants:

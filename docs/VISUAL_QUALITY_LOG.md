@@ -51,6 +51,14 @@ Una entrada por ciclo completado. Registrar también los empates y retrocesos pa
 - **Evidencia:** smoke dirigido: 14 combinaciones de ruta/viewport aprobadas en la revisión local.
 - **Límites:** revisión visual local de las primeras vistas en ambos anchos; no hubo despliegue ni comprobación en Producción.
 
-## Validación de la rama aislada
+## Validación anterior de la rama aislada — cambios previos
 
 `npm run lint`, `npm run typecheck`, `npm run validate:content`, `npm run build`, `npm run test:dist`, `npm run test:audit` y `npm run test:visual` pasaron sobre el `main` actualizado. El build generó 397 páginas; `test:dist` verificó 419 archivos; Vitest pasó 101 archivos y 1052 pruebas; el smoke general pasó 16 combinaciones de ruta/viewport. Los cambios visuales también pasaron los 4 checks dirigidos de formulario/listado y los 6 de artículos. Sin despliegue ni comprobación en Producción.
+
+## 2026-12-02 — auditoría y renovación de 22 portadas
+
+- **Alcance:** comparación de las 67 portadas activas en hojas de contacto; 22 se renovaron cuando la imagen previa no comunicaba bien el ángulo, presentaba como observado algo inferido o no tenía una relación visual suficientemente clara con el artículo. Las otras 45 se conservaron al no encontrar una mejora concreta.
+- **Decisiones:** las nuevas ilustraciones usan diagramas o escenas editoriales conceptuales y hacen visible la incertidumbre en los artículos preliminares o modelados. Las alternativas iniciales con elementos ajenos al texto o detalles que sugerían evidencia directa se rechazaron. Los recibos registran cada prompt, hash, activo anterior y límite de representación.
+- **Revisión de página:** las 22 rutas se comprobaron a 375 × 812 y 1280 × 900; 44 de 44 combinaciones del smoke visual pasaron. Las hojas antes/después para las 67 portadas y capturas de las páginas y sus imágenes principales están en [`docs/visual-evidence/2026-12-02/all-article-covers/`](visual-evidence/2026-12-02/all-article-covers/).
+- **Validación:** `npm run lint`, `npm run typecheck`, `npm run validate:content`, `npm run publish:image-derivatives`, `npm run build`, `npm run test:dist` y `npm run test:audit` pasaron. El build generó 397 páginas y 874 variantes; `test:dist` verificó 419 archivos; Vitest pasó 101 archivos y 1052 pruebas, con 3 omitidas. La publicación de derivados quedó en modo `github-local-only`, sin subir objetos a R2.
+- **Estado y límites:** todo se verificó en la rama local antes de su integración. Las portadas no tienen aprobación editorial independiente ni revisión científica externa. El despliegue y las respuestas públicas se verificarán por separado tras el merge.

@@ -12,8 +12,8 @@ tags:
   - licencia apache 20
   - parámetros 30b
 excerpt: Meta lanza Muse Glimmer, modelo multimodal de 30 000 millones de parámetros que según Meta funcionaría en una sola GPU H100 bajo licencia Apache 2.0, permitiendo uso local y abierto.
-image: '~/assets/images/2026-11-01-multimodal-chip-concept-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de un procesador y señales multimedia; no representa hardware ni resultados de Muse Glimmer.'
+image: '~/assets/images/2026-12-02-muse-glimmer-single-gpu-print.png'
+image_alt: 'Ilustración generada con IA: una tarjeta gráfica genérica de una sola placa sobre un fondo claro. No representa el hardware exacto ni un resultado de Muse Glimmer.'
 source_url: https://huggingface.co/blog/muse-glimmer
 series: 'IA en la práctica'
 refinery_id: '492'

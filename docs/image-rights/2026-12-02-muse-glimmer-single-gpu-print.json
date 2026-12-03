@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-08-10-muse-glimmer-ia-de-30-b-que-cabe-en-una-sola-gpu.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "Se descartó la primera alternativa porque añadía una fotografía y una forma de onda sin relación clara con la composición. La segunda se limita a una tarjeta gráfica genérica, sin presentarla como el hardware exacto ni como evidencia del rendimiento de Muse Glimmer.",
+  "input_images": [],
+  "generation_prompt": "Create candidate 2, an ORIGINAL restrained editorial science illustration for a Spanish article about the Muse Glimmer 30-billion-parameter AI model running on a single GPU. Landscape composition, exactly 1672 × 941 pixels. Show one generic graphics card (single-board GPU) alone, viewed from a clear three-quarter angle, resting on a plain warm-white work surface. Make the card the only subject: one fan, a simple heatsink, circuit-board edge, no readable marks. Render it as precise graphite linework with sparse muted slate-blue and copper watercolor, more like a technical magazine engraving than a glossy render. Soft natural studio light, crisp silhouette, ample negative space, understated detail. This is an illustrative generic component, not the exact hardware used in the article. No extra objects or props of any kind: no pictures, landscape, charts, waveform, papers, desk clutter, computer, screen, code, cable, logos, brand, labels, text, numbers, arrows, glow, neon, hologram, dramatic lighting, sci-fi effects, plastic 3D look or stock-photo staging.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-muse-glimmer-single-gpu-print.png",
+  "alt_text": "Ilustración generada con IA: una tarjeta gráfica genérica de una sola placa sobre un fondo claro. No representa el hardware exacto ni un resultado de Muse Glimmer.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-muse-glimmer-single-gpu-print.png",
+    "sha256": "934518578e2d9833820525bbf4a1da3b15c960a27c4996567d4cdc9f6a27fc0d",
+    "bytes": 3042898,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-muse-glimmer-single-gpu-print.png",
+    "sha256": "934518578e2d9833820525bbf4a1da3b15c960a27c4996567d4cdc9f6a27fc0d",
+    "bytes": 3042898,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-01-multimodal-chip-concept-original.webp",
+    "sha256": "82c39a3746360bd8653b5e28f0b25d4a809d9b60000deca7066a9dab678c93c0",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual technology still life only; the card is not an H100 or Muse Glimmer hardware. It does not prove a benchmark or the provider’s single-GPU claim.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

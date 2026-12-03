@@ -1,0 +1,49 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:03:29Z",
+  "article": "src/content/posts/2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dominante.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 3,
+  "selected_candidate": 3,
+  "selection_reason": "A small cell-and-parasite motif establishes the subject while three equal, thin paths communicate multiple routes without an empirical phylogeny or dominant strain.",
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational. Asset type: full-bleed editorial science illustration, no typography or page design. At the left, draw one simple pale red circular blood-cell outline containing a tiny clean ring-shaped malaria parasite mark. From this origin, three fine separate ink paths diverge across the cream paper toward three small, simple, distinct parasite-like silhouettes. Give all three paths equal visual weight and avoid a dominant branch. The three paths are only an illustrative metaphor for multiple evolutionary routes, not a measured count or actual genomic data. Style: restrained linocut and colored-pencil on uncoated cream paper, spare and tactile, clear shapes with generous blank space, sober science magazine illustration. Landscape 16:9. Palette limited to muted brick red, charcoal, desaturated blue, and ochre. Scientific boundary: conceptual picture about population-genomics research on Plasmodium falciparum; not microscopy, not actual isolates, mutations, proportions, or a phylogenetic plot. Avoid arrows, repeated blood cells, realistic blood, map, flag, DNA helix, text, letters, numbers, labels, interface, glowing effects, neon, glossy 3D, logos, watermark, malformed anatomy.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-malaria-multiple-trajectories-concept-print.png",
+  "source_url": "https://biorxiv.org/content/10.64898/2026.11.09.764565v1?rss=1",
+  "alt_text": "Ilustración generada con IA: un círculo rosado con un pequeño anillo azul conecta mediante tres trazos con formas orgánicas distintas. Es un diagrama conceptual, no una micrografía ni un árbol genómico observado.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-malaria-multiple-trajectories-concept-print.png",
+    "sha256": "fb049fad109fc7690c6d8a9b73c719ae3a636f25745e9e85d57c50c4f9b30845",
+    "bytes": 2731876,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-malaria-multiple-trajectories-concept-print.png",
+    "sha256": "fb049fad109fc7690c6d8a9b73c719ae3a636f25745e9e85d57c50c4f9b30845",
+    "bytes": 2731876,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.png",
+    "sha256": "cff4a54982308fbf67171eb5eb92d9f96ffae215e27619d806aa07e36ae0b8e1",
+    "reason": "The previous AI-labelled cover had no repository receipt matching its exact active path and SHA-256. This replacement records its own prompt and bytes; no rights conclusion is drawn about the earlier file."
+  },
+  "evidence_boundary": "Conceptual illustration only; the three paths are an artistic metaphor, not a count of lineages, observed microscopic forms, actual isolates, mutations, proportions or phylogenetic data. The article summarizes a preprint and describes model-based genomic inference.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

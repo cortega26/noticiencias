@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-10-23-como-el-parasito-de-la-malaria-atraviesa-el-globulo-rojo-sin-romperlo.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "Se descartó una primera propuesta porque añadió un segundo organismo y formas sin explicar. La segunda limita la escena a un parásito genérico y una membrana que se pliega, sin representar estructuras moleculares exactas.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about how one malaria parasite enters a red blood cell. Show exactly one small, generic, oval parasite touching a single broad terracotta cell membrane; at the point of contact, draw one simple inward fold that forms a narrow opening. The whole image contains only these two biological forms and the membrane: no second parasite, no protein blobs, no floating particles, no other cells. Use a restrained natural-history textbook engraving in graphite and muted red watercolor on cream paper, with soft light and generous blank space. This is a qualitative conceptual diagram, not a micrograph, a precise molecular structure, or a human treatment. No labels, text, letters, numbers, arrows, blood drops, rupturing tissue, glow, neon, hologram, interface, logo, watermark, glossy 3D or science-fiction style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-malaria-red-cell-portal-print.png",
+  "alt_text": "Ilustración generada con IA: un parásito genérico toca una membrana de glóbulo rojo que se pliega hacia una abertura. No es una micrografía ni una estructura molecular exacta.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-malaria-red-cell-portal-print.png",
+    "sha256": "48124a739a82873665547ea324d0c59a133d38f5da6272f1a6abf0aa53d41050",
+    "bytes": 2814287,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-malaria-red-cell-portal-print.png",
+    "sha256": "48124a739a82873665547ea324d0c59a133d38f5da6272f1a6abf0aa53d41050",
+    "bytes": 2814287,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-23-malaria-merozoite-invasion-original.webp",
+    "sha256": "07964cd8589a2b196420d2539a9c55db8a9376a0d25386861da8608c5e8e5017",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Qualitative conceptual diagram only; it is not microscopy, a precise protein structure, an observed sample or a clinical treatment. The article describes cryo-EM and an experimental protein tested in cell culture.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

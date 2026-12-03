@@ -15,10 +15,8 @@ tags:
 excerpt:
   La optogenética combina proteínas y luz para intervenir en células seleccionadas. El Nobel 2026 reconoce
   sus bases; su uso experimental no equivale a una cura general.
-image: ~/assets/images/2026-10-05-optogenetics-light-neuron-original.webp
-image_alt:
-  Ilustración generada con IA de una fibra óptica que ilumina una neurona con luz azul en una escena celular
-  conceptual.
+image: '~/assets/images/2026-12-02-optogenetics-light-neuron-print.png'
+image_alt: 'Ilustración generada con IA: una fibra óptica dirige un haz azul estrecho hacia un canal dibujado en la membrana de una neurona. Es conceptual, no una micrografía ni una estructura proteica exacta.'
 source_url: https://arstechnica.com/science/2026/10/controlling-the-brain-with-light-earns-a-physiology-nobel/
 refinery_id: '3104'
 headlines_variants:

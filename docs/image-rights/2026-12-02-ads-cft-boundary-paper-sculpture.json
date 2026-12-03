@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-09-25-la-gravedad-como-proyector-holografico-del-universo.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior convertía la palabra holografía en un volumen luminoso futurista. El modelo de papel propone una metáfora física más sobria y deja claro que la teoría es una dualidad matemática, no una proyección observada.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article explaining AdS/CFT: a proposed mathematical duality between a gravitational theory in a curved space and a field theory on its boundary, with open questions remaining. Use a restrained physical metaphor on a study table: a gently curved paper volume rises from a single flat boundary sheet, and a few sparse, matching hand-drawn marks appear on the curved surface and along the sheet's edge. Keep the relation suggestive and incomplete, not a proven physical hologram. Refined editorial paper sculpture and fine graphite on warm ivory stock, subtle slate and muted ochre, natural studio light, clean composition with ample negative space. Conceptual visual only; it is not a hologram, literal space-time, data plot, proof or exact mathematical diagram. No grid, text, labels, symbols, formulas, numbers, arrows, glowing particles, neon, holographic screen, interface, logos, watermark, glossy 3D or science-fiction styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-ads-cft-boundary-paper-sculpture.png",
+  "alt_text": "Ilustración generada con IA: una forma de papel curva se eleva desde una hoja plana, como metáfora de una dualidad teórica. No es un holograma, diagrama matemático ni prueba de la teoría.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-ads-cft-boundary-paper-sculpture.png",
+    "sha256": "89c824c5b627d7b43e9cb6c65ab69b8503d9c2d3ca26623a5070ffaa7f537446",
+    "bytes": 2365328,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-ads-cft-boundary-paper-sculpture.png",
+    "sha256": "89c824c5b627d7b43e9cb6c65ab69b8503d9c2d3ca26623a5070ffaa7f537446",
+    "bytes": 2365328,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-25-ads-cft-holography-original.webp",
+    "sha256": "5d1c09daf53b0abd535e33c8323992401a1f28e0c66871bd8405de6619da8956",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Physical metaphor only; not a hologram, literal space-time, mathematical diagram or proof of the AdS/CFT conjecture. The article discusses a proposed duality and open questions.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

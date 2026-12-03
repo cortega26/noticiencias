@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-01-27-piezo1-identificado-como-sensor-de-ejercicio-interno-crucial.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior era una membrana azul luminosa sin una relación visible con el hueso. Esta ilustración sitúa el concepto en tejido óseo y evita sugerir una estructura exacta de Piezo1 o un tratamiento.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about a preclinical study linking the mechanosensor Piezo1 with bone's response to movement. Show a single pale bone trabecula in close cross-section, with one small embedded osteocyte in a lacuna and a few branching canaliculi. The tissue is gently flexed, shown by a subtle bend in the layered matrix; a small neighboring membrane detail may suggest a channel responding to mechanical force, but must not look like an exact molecular structure. Refined anatomical textbook engraving with graphite and muted terracotta watercolor on cream paper, clean natural study light and generous negative space. This is a conceptual drawing, not a micrograph, exact Piezo1 structure, human treatment or proof of a therapy. No whole skeleton, person, hands, labels, text, letters, numbers, arrows, luminous particles, glowing channels, neon, holograms, screens, logos, watermark, glossy 3D or science-fiction style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-piezo1-bone-mechanosensor-print.png",
+  "alt_text": "Ilustración generada con IA: una trabécula ósea contiene una célula ramificada en una cavidad y la matriz aparece suavemente flexionada. No representa una muestra ni una estructura molecular exacta.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-piezo1-bone-mechanosensor-print.png",
+    "sha256": "78f961fd890dc24ae371f924fdb346fda8e8671d3dbcc928a02a08c53c4aad64",
+    "bytes": 2839502,
+    "width": 1672,
+    "height": 940,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-piezo1-bone-mechanosensor-print.png",
+    "sha256": "ddb70924f4da00a3d913ff26362447a15e342085e2f2faf8a311d0e12dae0e6d",
+    "bytes": 2592638,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 1
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-27-piezo1-mechanosensor-original.webp",
+    "sha256": "8370243a7b55904a6748da217d62f21c03912dcdcea7d81411209e7c770ef431",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual bone-tissue drawing only; it is not a micrograph, exact Piezo1 molecular structure, human treatment or proof of therapy. The article describes preclinical mouse and cell-culture research.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

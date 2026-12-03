@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-01-31-como-claude-code-esta-llevando-el-vibe-coding-a-todos.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "Se descartó una primera propuesta porque añadió un símbolo de destellos asociado a IA. Esta segunda dirección sustituye la pantalla con código ilegible por un prototipo de papel y conserva la idea de iterar y revisar.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish explainer about describing a software idea in ordinary language, generating a first version with an AI assistant, and then testing and reviewing it. Use a quiet top-down still life of blank paper cards, a sharpened graphite pencil, and one small folded-paper model assembled from simple geometric pieces. Let two unfinished paper pieces sit beside the assembled model to suggest iteration and revision. Keep every surface completely blank: no page mockup, screen, interface, symbols, code, or writing. Refined hand-cut paper and pencil illustration, cream stock, charcoal, muted blue and a small clay-red accent, natural daylight, restrained craft and strong focus. Conceptual metaphor only; it is not an application screen and does not suggest the generated result is correct before testing. No AI sparkle icon, robot, person, hand, text, letters, numerals, labels, arrows, logos, watermark, neon, glow, glossy 3D or stock-photo staging.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-vibe-coding-prototype-print.png",
+  "alt_text": "Ilustración generada con IA: tarjetas vacías, un lápiz y piezas de papel que forman un pequeño prototipo. Es una metáfora del proceso, no una interfaz ni código.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-vibe-coding-prototype-print.png",
+    "sha256": "7f7e817c27e6dc2249a2705836718eedadbe5fe454c7f87b7bde7189ef17ec84",
+    "bytes": 2791525,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-vibe-coding-prototype-print.png",
+    "sha256": "7f7e817c27e6dc2249a2705836718eedadbe5fe454c7f87b7bde7189ef17ec84",
+    "bytes": 2791525,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-01-coding-assistant-concept-original.webp",
+    "sha256": "f8d3ecc27ec138ab4f17e52534e99d8f69050888444e86953e3fd644ee372d7a",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual metaphor only; it is not a software interface, source code or a claim that generated software works without testing.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

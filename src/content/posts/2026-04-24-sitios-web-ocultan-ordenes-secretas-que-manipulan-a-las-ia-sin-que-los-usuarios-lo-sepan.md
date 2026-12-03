@@ -12,8 +12,8 @@ tags:
   - common crawl
   - google threat intelligence
 excerpt: Un análisis de Google encontró intentos de dirigir asistentes de IA mediante instrucciones en páginas web; sus resultados no abarcan toda la internet.
-image: ~/assets/images/2026-04-24-indirect-prompt-injection-original.webp
-image_alt: 'Ilustración conceptual generada con IA de una página web con instrucciones ocultas en una capa subyacente que desvían la respuesta de un asistente de IA'
+image: '~/assets/images/2026-12-02-indirect-prompt-injection-cutaway-print.png'
+image_alt: 'Ilustración generada con IA: una hoja de papel levantada revela una tira oscura que desvía la aguja de una brújula. Es una metáfora, no una página web ni el resultado completo del estudio.'
 source_url: https://security.googleblog.com/2026/04/ai-threats-in-wild-current-state-of.html
 series: 'IA en la práctica'
 refinery_id: 'AI threats in the wild: The current state of prompt injections on the web'

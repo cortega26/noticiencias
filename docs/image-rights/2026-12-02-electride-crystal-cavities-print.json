@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:51:59Z",
+  "article": "src/content/posts/2026-01-27-conoce-a-los-misteriosos-electridos.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La imagen anterior era un render oscuro con puntos luminosos que podía pasar por una estructura observada. El nuevo corte esquemático indica espacios intersticiales sin atribuirlos a una muestra o estructura concreta.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish explainer about electrides: crystalline materials in which electrons can occupy spaces between atoms, and a separate still-unconfirmed hypothesis about Earth's core. Compose one quiet close study of a small anonymous pale ceramic crystal block, with a clean hand-drawn cutaway edge showing a regular solid lattice and a few shaded interstitial cavities. Use muted blue-gray graphite and soft ochre watercolor to mark electron-rich spaces as diffuse shaded regions, not glowing dots. Keep the background mostly warm white paper; no Earth or dramatic planetary scene. Refined textbook-quality scientific illustration with natural studio light, accurate simple geometry, tactile paper and a strong readable focal point. The lattice is a generic explanatory diagram, not an exact electride structure, sample, or evidence about Earth's core. No text, labels, symbols, numbers, arrows, atoms with faces, molecular models, bright particles, neon, glow, holograms, screens, logos, watermark, people, 3D render or science-fiction style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-electride-crystal-cavities-print.png",
+  "alt_text": "Ilustración generada con IA: un bloque cerámico conceptual con una red cristalina y cavidades sombreadas. No representa una estructura, muestra ni evidencia sobre el núcleo terrestre.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-electride-crystal-cavities-print.png",
+    "sha256": "c8cc743ed3f4c288dec84c8ae5a47178bf7c77148f3cc5ae1fd17294bbbb637b",
+    "bytes": 2892916,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-electride-crystal-cavities-print.png",
+    "sha256": "c8cc743ed3f4c288dec84c8ae5a47178bf7c77148f3cc5ae1fd17294bbbb637b",
+    "bytes": 2892916,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-27-electride-concept-original.webp",
+    "sha256": "729f1bd5b13d5b02387b0a8e8e17b8528404bf3ca68236b3dc7a5758423c8416",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. This original text-only replacement has its own receipt. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Generic explanatory lattice only; it is not an exact electride structure, sample, measured electron density or evidence for the separate hypothesis about Earth’s core.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

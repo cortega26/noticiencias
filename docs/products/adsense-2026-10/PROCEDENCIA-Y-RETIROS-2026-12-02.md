@@ -1,14 +1,14 @@
 # Imágenes sin registro de procedencia y retiros propuestos — 2 de diciembre de 2026
 
-Generado por agente sobre `main` (f6ce2d25). **Verificación mecánica, no revisión humana.** Una imagen figura como «sin registro» si su nombre no aparece en `docs/image-rights-register.md`, en `IMAGE_PROVENANCE.md` ni en `docs/image-rights/`.
+Auditoría generada sobre `main` en `f6ce2d25`; las 31 filas originales son una **referencia histórica basada en búsqueda por nombre, no una revisión humana**. El método omitía recibos JSON que vinculan activos mediante `exported.path` y no comparaba los SHA-256. La etiqueta «sin registro» de la tabla original no significaba ausencia confirmada de recibo ni infracción.
 
-## Hallazgo principal
+## Hallazgo principal en el corte histórico `f6ce2d25`
 
 - Las sustituciones hechas con Codex no están en `main` ni en ninguna PR abierta. Esta comprobación no puede verificarlas: hace falta que se suban a una rama.
 - 31 portadas sin registro de procedencia. Se agrupan así: 19 ilustraciones `*-concept-original` añadidas en #394 (3-nov-2026); 1 `*-original` de cuántica; 11 PNG con nombre en inglés añadidos por commits «Update article» o «News» entre el 6 y el 21 de noviembre.
 - Las dos imágenes de noviembre que revisé visualmente (Ars Technica 11-20 y dinosaurio 11-06) parecen arte generado, no fotografías de prensa. Eso no sustituye un recibo de generación.
 
-## Imágenes sin registro
+## 31 imágenes marcadas «sin registro» por el método histórico
 
 | Post                                                                                                                                              | Fecha      | Imagen                                                                                                                     | Primer commit que la añade                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -44,7 +44,22 @@ Generado por agente sobre `main` (f6ce2d25). **Verificación mecánica, no revis
 | 2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dominante.md                                                               | 2026-11-10 | `2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.png` | e51d6dcd 2026-11-11 Update article: 2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dom |
 | 2026-11-20-una-estrella-trago-a-su-vecina-7-anos-y-estallo-primera-vez-que-se-ve-la-secuencia.md                                                  | 2026-11-20 | `2026-11-20-watching-as-a-giant-star-swallowed-its-neighbor-and-exploded.png`                                              | 4fb1c12c 2026-11-21 Update article: 2026-11-20-una-estrella-trago-a-su-vecina-7-anos-y-estallo-primera-vez-que |
 
-## Retiros propuestos para veto (sin fuente primaria con DOI, preprint, institución ni `role: primary`)
+## Reconciliación del corte histórico — 2 de diciembre de 2026
+
+Las 31 filas anteriores se contrastaron con los artículos y activos actuales. **27 están en la colección actual y tienen un recibo cuyo `exported.path` y SHA-256 coinciden con los bytes activos**: 20 recibos anteriores a PR #456, dos reemplazos integrados en #456 y cinco renovaciones añadidas en esta rama. Las cinco nuevas renovaciones corresponden a los artículos de harmina en ocho momias, implante experimental de glucosa, insectos de Madagascar, microglía/AhR y trayectorias de resistencia a la malaria. Sus recibos incluyen los PNG originales, prompts completos, hashes, alternativas consideradas y límites científicos.
+
+Estas cuatro filas del corte **no tienen un archivo correspondiente en la colección actual**:
+
+- `2026-11-02-venden-mitocondrias-jovenes-para-la-edad-pero-el-fallo-esta-en-el-nucleo.md`
+- `2026-11-04-edita-el-0-016-de-pesos-y-lleva-el-acierto-matematico-del-8-al-48.md`
+- `2026-11-07-bajar-la-presion-a-120-mm-hg-protege-tras-un-derrame-pero-no-a-diabeticos.md`
+- `2026-11-20-una-estrella-trago-a-su-vecina-7-anos-y-estallo-primera-vez-que-se-ve-la-secuencia.md`
+
+Su ausencia local no prueba que la ruta pública esté retirada ni que exista una redirección; hace falta comprobar la respuesta HTTP por separado. La coincidencia exacta de recibo y hash documenta la identidad del activo generado, no una garantía de derechos exclusivos, revisión científica o aprobación editorial. La ausencia de coincidencia no constituye una conclusión de infracción.
+
+## Propuestas de retirada de la rama del 1 de diciembre — estado histórico
+
+La lista siguiente registró propuestas de la rama `fix/primary-source-hold-20261201`; no demuestra el estado actual de las rutas. Los cuatro archivos no aparecen hoy en `src/content/posts/`, pero no se ha comprobado aquí si sus URL públicas responden, redirigen o fueron retiradas.
 
 Según la comprobación por host de `primary_source_gate` (rama `fix/primary-source-hold-20261201`, sin fusionar), estos cuatro posts de noviembre citan solo medios:
 
@@ -54,3 +69,7 @@ Según la comprobación por host de `primary_source_gate` (rama `fix/primary-sou
 - `2026-11-20-una-estrella-trago-a-su-vecina-7-anos-y-estallo-primera-vez-que-se-ve-la-secuencia.md` — arstechnica.com
 
 Recomendación: buscar la investigación original de cada uno. Si aparece, reescribir con esa fuente. Si no, proponer retirada (301 o `noindex`). Ninguna retirada se ha ejecutado.
+
+## Auditoría visual posterior de portadas activas — 2 de diciembre de 2026
+
+En un ciclo separado de la reconciliación histórica anterior, se compararon las 67 portadas activas actuales; se renovaron 22 y se conservaron 45 al no encontrar una mejora concreta. Las 22 páginas pasaron revisión local a 375 × 812 y 1280 × 900 (44 combinaciones). Las comparativas y capturas se conservan en [`docs/visual-evidence/2026-12-02/all-article-covers/`](../../visual-evidence/2026-12-02/all-article-covers/) y el registro de los activos y sus recibos está en [`image-rights-register.md`](../../image-rights-register.md). Esta auditoría visual no cambia las conclusiones sobre procedencia del corte histórico ni acredita derechos para los activos anteriores, aprobación editorial, revisión científica o despliegue público.

@@ -12,8 +12,8 @@ tags:
   - temperatura
   - arrecife
 excerpt: En Porites lutea, la coordinación ciliar empezó a deteriorarse a 37 °C; los vórtices desaparecieron a 39 °C y a 41 °C hubo poca o ninguna actividad y mortalidad total en el experimento.
-image: ~/assets/images/2026-09-20-coral-cilia-vortices-original.webp
-image_alt: 'Ilustración generada con IA: los cilios de un coral generan remolinos de agua que se debilitan de izquierda a derecha, como ocurre con el calor agudo.'
+image: '~/assets/images/2026-12-02-coral-cilia-heat-coordination-print.png'
+image_alt: 'Ilustración generada con IA: cilios dibujados sobre un tejido coralino pasan de una disposición coordinada a otra irregular bajo tonos más cálidos. Es un esquema conceptual, no una micrografía ni una escala de temperatura.'
 source_url: https://wired.com/story/tiny-hairs-that-help-corals-breathe-may-malfunction-in-warming-oceans/
 refinery_id: '2422'
 headlines_variants:

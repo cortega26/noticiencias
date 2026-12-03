@@ -11,8 +11,8 @@ tags:
   - 'física cuántica'
   - 'superposición'
   - 'ordenadores cuánticos'
-image: '~/assets/images/2026-01-25-quantum-interferometry-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de una nanopartícula, redes luminosas e interferencia; no es una imagen del experimento.'
+image: '~/assets/images/2026-12-02-quantum-interferometry-print.png'
+image_alt: 'Ilustración generada con IA: una nanopartícula entre dos elementos ópticos y dos trazos discontinuos que se separan y vuelven a unirse. Es un esquema conceptual, no el aparato ni un resultado del experimento.'
 source_url: 'https://scientificamerican.com/article/quantum-physicists-just-supersized-schroedingers-cat/'
 refinery_id: '87'
 headlines_variants:

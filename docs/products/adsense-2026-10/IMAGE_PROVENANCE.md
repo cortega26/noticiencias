@@ -1,6 +1,6 @@
-# Procedencia de imágenes revisada — 22 de octubre de 2026
+# Procedencia de imágenes revisada — snapshot histórico del 22 de octubre de 2026
 
-No se certifican licencias por el nombre del archivo. El snapshot del archivo contiene el SHA-256 actual de las 52 imágenes usadas en producción y las rutas del origen local. 19 hashes coinciden exactamente con el registro de derechos o la renovación del 19-oct. El inventario histórico y las fuentes SVG antiguas no prueban que todos los bytes actuales sean esos originales.
+Esta sección conserva un snapshot de producción fechado el 22 de octubre de 2026; sus 52 rutas y hashes no describen el inventario actual. No se certifican licencias por el nombre del archivo. En aquel corte, 19 hashes coincidían exactamente con los registros inspeccionados. El inventario histórico y las fuentes SVG antiguas no prueban que todos los bytes actuales fueran esos originales.
 
 ## Hongos 3822
 
@@ -25,13 +25,13 @@ El [recibo de generación](../../image-rights/2026-10-24-shanidar-image-generati
 
 - Original: `docs/image-rights/originals/2026-10-24-shanidar-scapula-study.png`.
 - Activo propuesto: `src/assets/images/2026-10-17-shanidar-scapula-study-original.webp`, SHA-256 `483809951141cd6521d35f09cd360453b5a73271e235629a881830959572f500`.
-- **Estado: revisión visual y publicación pendientes.** En esta rama hay un reemplazo documentado más: 21 de las 52 portadas tienen procedencia trazada y quedan 31 pendientes. El recuento de producción sigue siendo 32 pendientes hasta aprobar, desplegar y comprobar este reemplazo.
+- **Estado histórico de esa revisión:** en aquella rama había un reemplazo documentado más: 21 de las 52 portadas tenían procedencia trazada y quedaban 31 pendientes. El snapshot de producción mantenía 32 pendientes hasta aprobar, desplegar y comprobar aquel reemplazo. Estos recuentos no describen el estado actual.
 
 El snapshot del 22-oct y el triage de las imágenes observadas entonces permanecen históricos; no se reescriben sus rutas o hashes para aparentar que el reemplazo ya estaba publicado.
 
-## Pendientes
+## Pendientes en el snapshot histórico del 22 de octubre
 
-En la referencia de producción siguen pendientes 32 activos sin hash vinculado a una autorización en los registros inspeccionados; la propuesta de Shanidar reduce ese conjunto a 31 solo en esta rama. El snapshot identifica exactamente artículo/ruta/hash. La falta de registro no demuestra infracción, pero impide declarar resuelta la procedencia. Revisar recibos backend, autor, licencia y condiciones de cada imagen; aprobar alternativas específicas cuando no pueda cerrarse el permiso. La revisión visual de relevancia de todo el archivo está pendiente: ni disponer de alt ni de un archivo propio demuestra que una imagen no induzca a error.
+En aquella referencia de producción figuraban 32 activos sin hash vinculado a una autorización en los registros inspeccionados; la propuesta de Shanidar reducía ese conjunto a 31 solo en esa rama. La falta de registro no demuestra infracción. La revisión visual de relevancia de todo el catálogo es una tarea distinta de comprobar hashes y licencias. Para el estado de las 31 filas auditadas en diciembre, véase la reconciliación siguiente.
 
 ## Portada conceptual v1 de tortuga gigante — sustituida el 2 de diciembre de 2026
 
@@ -119,4 +119,19 @@ Se compararon cuatro variantes para las notas sobre ADN antiguo de tortugas y mi
 
 Se compararon cuatro variantes y se eligió un grabado en papel con una forma celular central y trazos incompletos hacia formas de hueso y cartílago. El artículo presenta un preprint preliminar con experimentos principalmente en ratones y sin revisión por pares; la escena no representa datos observados ni un tratamiento en personas. PNG local de 1672 × 941; SHA-256 `051bd5af6d41c867144ae08f7788f62c296e633aabdc889d289952711447402e`. El [recibo](../../image-rights/2026-12-02-skeletal-stem-cell-state-print-v2.json) conserva el prompt exacto, la variante elegida, el activo anterior y los límites de evidencia. La revisión local en el artículo a 375 y 1280 px pasó. Aprobación del titular, revisión científica independiente y despliegue pendientes.
 
+## Reconciliación mecánica de las 31 filas auditadas — 2 de diciembre de 2026
+
+La tabla histórica de [PROCEDENCIA-Y-RETIROS-2026-12-02.md](./PROCEDENCIA-Y-RETIROS-2026-12-02.md) se generó sobre `f6ce2d25` con búsqueda por nombre de archivo. Ese método no contó algunos recibos JSON que vinculan la ruta mediante `exported.path`; además, la frase que afirmaba que Codex aún no aparecía en `main` quedó obsoleta tras PR #456. Se recalcularon las filas comparando el artículo de la colección actual, su ruta de portada, los bytes activos y el SHA-256 del recibo.
+
+- 20 filas activas ya tenían coincidencia de ruta y hash en recibos anteriores a PR #456.
+- 2 filas activas ya tenían recibos para reemplazos integrados en PR #456: microestructuras fósiles y células madre esqueléticas.
+- 5 filas activas reciben en esta rama una ilustración nueva con PNG original y recibo: harmina en ocho momias, implante experimental de glucosa, insectos de Madagascar, microglía/AhR y trayectorias de resistencia a la malaria.
+- Resultado para las 31 filas: **27 artículos presentes en la colección con hash activo coincidente con un recibo; 4 nombres de artículo no están presentes en `src/content/posts/`**. Esto no establece si aquellas rutas responden, redirigen o están retiradas en producción.
+
+Los cinco recibos nuevos documentan generación desde texto, sin imágenes de referencia, el modelo no expuesto, los límites de representación y la selección entre candidatos. No equivalen a una opinión jurídica, revisión científica independiente ni aprobación editorial. El estado del resto de las portadas activas requiere la inspección visual descrita en `docs/VISUAL_QUALITY_PROCESS.md`; esta reconciliación no la sustituye. Una coincidencia de hash acredita identidad de bytes, no permiso o exactitud científica; una ausencia de coincidencia tampoco demuestra infracción.
+
 Los intentos para notas retiradas durante la auditoría editorial no se incorporan a este inventario de portadas activas ni a la rama de renovación.
+
+## Auditoría visual de 67 portadas activas — 2 de diciembre de 2026
+
+La inspección visual cubrió las 67 portadas activas de la colección en hojas de contacto. Se renovaron 22: cinco registradas en la sección de portadas activas anterior y 17 adicionales documentadas en el [registro de derechos](../../image-rights-register.md). Las otras 45 se conservaron porque no se encontró una mejora clara. Las 22 páginas se revisaron en móvil (375 × 812) y escritorio (1280 × 900): 44 combinaciones pasaron el smoke visual. Las hojas antes/después y capturas de artículos están en [`docs/visual-evidence/2026-12-02/all-article-covers/`](../../visual-evidence/2026-12-02/all-article-covers/). Esto documenta revisión local de presentación, no aprobación editorial o científica ni publicación.

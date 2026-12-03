@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-10-12-simulacion-de-guerra-mostro-efecto-inesperado-al-enfriar-la-tierra.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior mostraba un grupo ficticio alrededor de un globo, como foto de archivo. La escena de papel representa tres simulaciones separadas sin sugerir que fueran gobiernos reales ni una decisión de política climática.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial diagram-like illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about three simulated solar-geoengineering crisis exercises that exposed distrust and strategic competition rather than agreement. Use one quiet top-down scene on a pale round table: a small neutral globe in the center, with three separate paper scenario sheets around it. Each sheet contains only simple, unlabeled shapes: a sun disk, a faint atmospheric veil, and a different incomplete route that stops short of connecting to the others. Keep the three arrangements distinct and equally weighted, so they read as separate exercises without claiming an actual policy decision. Refined cut-paper and pencil editorial art, warm white stock, muted slate, ochre and dusty blue, natural light, spare composition. Conceptual visual only, not climate data, a real negotiation or a forecast. No people, hands, flags, maps with borders, labels, text, letters, numbers, arrows, interface, glowing effects, neon, holograms, logos, watermark, glossy 3D or stock-photo styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-solar-geoengineering-no-consensus-paper.png",
+  "alt_text": "Ilustración generada con IA: un globo rodeado de tres láminas separadas con esquemas distintos de sol y atmósfera. Es una metáfora de simulaciones, no datos climáticos ni una decisión política.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-solar-geoengineering-no-consensus-paper.png",
+    "sha256": "be6e10da00a458b325c020ff4f6a22e883f3a2333e9e6818409e8a43c9190b89",
+    "bytes": 2876191,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-solar-geoengineering-no-consensus-paper.png",
+    "sha256": "be6e10da00a458b325c020ff4f6a22e883f3a2333e9e6818409e8a43c9190b89",
+    "bytes": 2876191,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-12-solar-geoengineering-wargame-original.webp",
+    "sha256": "dd5d038bd4bfad8fef48763140810cd202e94a96639658380bbf1060f87e5c19",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual diagram only; it is not climate data, a real negotiation, a government decision or a forecast. The article summarizes three simulated exercises.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

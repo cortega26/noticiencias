@@ -1,0 +1,49 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:03:29Z",
+  "article": "src/content/posts/2026-11-03-un-implante-que-elimina-la-glucosa-en-vez-de-moverla-prueba-en-ratones.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "The skin cutaway and porous capsule read clearly at thumbnail size; the qualitative color marks suggest conversion without pretending to show an exact device or clinical result.",
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: editorial cover for a Spanish science-news story about an experimental implant that converts excess glucose into gluconate in diabetic mice.\nScene/backdrop: warm off-white paper, softly lit like a carefully composed editorial still life.\nSubject: one small charcoal-colored porous catalyst capsule beside a simple curved cutaway of skin; a few amber and blue-green droplets indicate a chemical conversion without depicting a person or readable data.\nStyle/medium: tactile block-print and colored-pencil illustration, restrained magazine science art, slightly imperfect ink edges and natural paper grain.\nComposition/framing: landscape 16:9, strong close-up of the capsule and skin edge, no extra focal objects.\nColor palette: parchment, graphite, muted amber, slate teal.\nConstraints: imagined conceptual visual of an animal-study device; no exact blueprint, no depiction of human therapy, and no claim of proven safety or human efficacy.\nAvoid: photorealism, shiny metallic render, glowing molecules, sci-fi lab, wires reaching to a phone, blood, faces, animal face, text, labels, numbers, icons, logos, watermark.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-diabetes-glucose-implant-concept.png",
+  "source_url": "https://pubmed.ncbi.nlm.nih.gov/42912137/",
+  "alt_text": "Ilustración generada con IA: corte esquemático de la piel con una cápsula porosa y gotas ámbar y azul verdoso a sus lados. No representa el dispositivo exacto ni un tratamiento en personas.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-diabetes-glucose-implant-concept.png",
+    "sha256": "4db6a75562c5040d3abf169983ca794a5bbcc0d0144f85c82bf995ad15dd3b63",
+    "bytes": 3308404,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-diabetes-glucose-implant-concept.png",
+    "sha256": "4db6a75562c5040d3abf169983ca794a5bbcc0d0144f85c82bf995ad15dd3b63",
+    "bytes": 3308404,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.png",
+    "sha256": "0b65d9cd8b6996938eaccb9f06703e536acc443f283f4850e0fe2ef71bef6a61",
+    "reason": "The previous AI-labelled cover had no repository receipt matching its exact active path and SHA-256. This replacement records its own prompt and bytes; no rights conclusion is drawn about the earlier file."
+  },
+  "evidence_boundary": "Conceptual diagram only; it is not a photograph, exact device blueprint, human implant, clinical result or evidence of efficacy in people. The article describes preclinical mouse research; no human trial is represented.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

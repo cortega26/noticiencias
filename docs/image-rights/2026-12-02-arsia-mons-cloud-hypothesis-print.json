@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-10-24-un-modelo-explica-una-nube-marciana-de-1-600-km-con-fisica-teorica-nunca-observada.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior mostraba la nube propuesta como un paisaje casi fotorrealista. El nuevo contorno discontinuo y el flujo dibujado hacen visible que se trata de una hipótesis no observada.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about a model proposing how an unobserved, 1,600-km cloud might form near the Martian volcano Arsia Mons. Show a simple hand-engraved profile of a broad Martian shield volcano in a muted rust-colored landscape. Above its slope, draw a long, faint cloud as a broken, unfinished contour that fades before it becomes a solid form; a few delicate pencil streamlines suggest modeled airflow without implying a direct observation. Use warm mineral reds, dusty cream and slate-gray watercolor on paper, with natural soft study light, restrained detail and generous sky. Make the hypothesis and its uncertainty visually clear: this is a conceptual model diagram, not an observed cloud, satellite image or accurate map. No text, labels, letters, numbers, arrows, grid, people, equipment, glowing effects, neon, hologram, photorealistic Mars terrain, logos, watermark or science-fiction style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-arsia-mons-cloud-hypothesis-print.png",
+  "alt_text": "Ilustración generada con IA: perfil de un volcán marciano bajo un contorno de nube discontinuo y trazos de flujo. Representa una hipótesis modelada, no una nube observada ni un mapa.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-arsia-mons-cloud-hypothesis-print.png",
+    "sha256": "8bd7cbc23113ee44c62b1130e03569837f979c659b106d7f9b029bb86c635e54",
+    "bytes": 2925126,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-arsia-mons-cloud-hypothesis-print.png",
+    "sha256": "8bd7cbc23113ee44c62b1130e03569837f979c659b106d7f9b029bb86c635e54",
+    "bytes": 2925126,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-24-arsia-mons-elongated-cloud-original.webp",
+    "sha256": "caaf524384a619ed2a04e4cbc8d975ffb088487672713bd1166315e4b110f193",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual model diagram only; it is not an observed cloud, satellite image, accurate map or direct observation. The article describes a modeled formation hypothesis.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

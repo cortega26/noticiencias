@@ -12,8 +12,8 @@ tags:
   - cuerno de áfrica
   - pfk13
 excerpt: Genomas de Plasmodium falciparum en el Cuerno de África revelan múltiples rutas evolutivas, no una sola cepa dominante.
-image: ~/assets/images/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.png
-image_alt: 'Ilustración generada con IA: Ilustración científica de un parásito Plasmodium falciparum, del que emergen múltiples filamentos genéticos de colores distintos que se ramifican.'
+image: ~/assets/images/2026-12-02-malaria-multiple-trajectories-concept-print.png
+image_alt: 'Ilustración generada con IA: un círculo rosado con un pequeño anillo azul conecta mediante tres trazos con formas orgánicas distintas. Es un diagrama conceptual, no una micrografía ni un árbol genómico observado.'
 source_url: https://biorxiv.org/content/10.64898/2026.11.09.764565v1?rss=1
 refinery_id: '6736'
 headlines_variants:

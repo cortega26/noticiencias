@@ -174,111 +174,6 @@
       }
     ]
   },
-  "~/assets/images/2026-01-25-daycare-microbiome-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "df003ed69203434e",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-daycare-microbiome-original.df003ed69203434e.1500.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-25-quantum-interferometry-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "8f866b250b75a636",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-25-quantum-interferometry-original.8f866b250b75a636.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-27-electride-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "729f1bd5b13d5b02",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-electride-concept-original.729f1bd5b13d5b02.1536.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-01-27-haps-airship-concept-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -346,41 +241,6 @@
         "format": "avif",
         "objectKey": "posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.1536.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-measles-vaccination-concept-original.81ff8472f82ad912.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-01-27-piezo1-mechanosensor-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "8370243a7b55904a",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-01-27-piezo1-mechanosensor-original.8370243a7b55904a.1500.avif"
       }
     ]
   },
@@ -489,41 +349,6 @@
       }
     ]
   },
-  "~/assets/images/2026-02-05-cancer-risk-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "3662ce1ecc564ec9",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-05-cancer-risk-concept-original.3662ce1ecc564ec9.1536.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-02-16-fading-star-concept-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -591,41 +416,6 @@
         "format": "avif",
         "objectKey": "posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.1536.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-02-16-sunflower-bread-concept-original.39192fd64c48bfb6.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-02-18-glass-storage-concept-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "73a81df7ee40dbbd",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-02-18-glass-storage-concept-original.73a81df7ee40dbbd.1536.avif"
       }
     ]
   },
@@ -717,41 +507,6 @@
         "format": "avif",
         "objectKey": "posts/2026-04-06-anais-112-equipo.a232ee9508c68d51.786.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-04-06-anais-112-equipo.a232ee9508c68d51.786.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-04-24-indirect-prompt-injection-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "ee2ffb4ce0234ac1",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-04-24-indirect-prompt-injection-original.ee2ffb4ce0234ac1.1500.avif"
       }
     ]
   },
@@ -1273,76 +1028,6 @@
       }
     ]
   },
-  "~/assets/images/2026-09-18-pancreatic-islet-alginate-beads-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "22e763a61c85c9ad",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-18-pancreatic-islet-alginate-beads-original.22e763a61c85c9ad.1500.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-09-20-coral-cilia-vortices-original.webp": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "c65dfe80367b1794",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-20-coral-cilia-vortices-original.c65dfe80367b1794.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-09-20-vesuvius-scroll-xray-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -1448,76 +1133,6 @@
       }
     ]
   },
-  "~/assets/images/2026-09-25-ads-cft-holography-original.webp": {
-    "originalWidth": 1500,
-    "originalHeight": 1000,
-    "hash": "5d1c09daf53b0abd",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.1400.avif"
-      },
-      {
-        "width": 1500,
-        "height": 1000,
-        "format": "avif",
-        "objectKey": "posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.1500.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-09-25-ads-cft-holography-original.5d1c09daf53b0abd.1500.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-10-05-optogenetics-light-neuron-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "b69e8b2c407cd7ec",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-05-optogenetics-light-neuron-original.b69e8b2c407cd7ec.1536.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-10-12-secondary-forest-recovery-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -1550,41 +1165,6 @@
         "format": "avif",
         "objectKey": "posts/2026-10-12-secondary-forest-recovery-original.d303612d65976fba.1536.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-10-12-secondary-forest-recovery-original.d303612d65976fba.1536.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-10-12-solar-geoengineering-wargame-original.webp": {
-    "originalWidth": 1536,
-    "originalHeight": 1024,
-    "hash": "dd5d038bd4bfad8f",
-    "variants": [
-      {
-        "width": 400,
-        "height": 267,
-        "format": "avif",
-        "objectKey": "posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 600,
-        "format": "avif",
-        "objectKey": "posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 933,
-        "format": "avif",
-        "objectKey": "posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.1400.avif"
-      },
-      {
-        "width": 1536,
-        "height": 1024,
-        "format": "avif",
-        "objectKey": "posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.1536.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-12-solar-geoengineering-wargame-original.dd5d038bd4bfad8f.1536.avif"
       }
     ]
   },
@@ -1690,76 +1270,6 @@
         "format": "avif",
         "objectKey": "posts/2026-10-17-shanidar-scapula-perforation-original.83e68712de62c8d2.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-10-17-shanidar-scapula-perforation-original.83e68712de62c8d2.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-10-23-malaria-merozoite-invasion-original.webp": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "07964cd8589a2b19",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-23-malaria-merozoite-invasion-original.07964cd8589a2b19.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-10-24-arsia-mons-elongated-cloud-original.webp": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "caaf524384a619ed",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-10-24-arsia-mons-elongated-cloud-original.caaf524384a619ed.1672.avif"
       }
     ]
   },
@@ -1931,181 +1441,6 @@
       }
     ]
   },
-  "~/assets/images/2026-11-01-coding-assistant-concept-original.webp": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "f8d3ecc27ec138ab",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-coding-assistant-concept-original.f8d3ecc27ec138ab.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-01-multimodal-chip-concept-original.webp": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "82c39a3746360bd8",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-multimodal-chip-concept-original.82c39a3746360bd8.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-01-personal-assistant-concept-original.webp": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "d8871a6cc52d2304",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-01-personal-assistant-concept-original.d8871a6cc52d2304.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "0b65d9cd8b699693",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-a-drug-free-diabetes-treatment-an-implant-lowers-blood-sugar-in-mice.0b65d9cd8b699693.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "f62a152017db95be",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.f62a152017db95be.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-11-06-dinosaur-bone-uncertainty-print-v2.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -2138,76 +1473,6 @@
         "format": "avif",
         "objectKey": "posts/2026-11-06-dinosaur-bone-uncertainty-print-v2.30340016eb3cdec5.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-dinosaur-bone-uncertainty-print-v2.30340016eb3cdec5.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "81490b8cefc10774",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.81490b8cefc10774.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "6bbca698bbb44876",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.6bbca698bbb44876.1672.avif"
       }
     ]
   },
@@ -2246,38 +1511,773 @@
       }
     ]
   },
-  "~/assets/images/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.png": {
+  "~/assets/images/2026-12-02-ads-cft-boundary-paper-sculpture.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
-    "hash": "cff4a54982308fbf",
+    "hash": "89c824c5b627d7b4",
     "variants": [
       {
         "width": 400,
         "height": 225,
         "format": "avif",
-        "objectKey": "posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.400.avif"
+        "objectKey": "posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.400.avif"
       },
       {
         "width": 900,
         "height": 507,
         "format": "avif",
-        "objectKey": "posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.900.avif"
+        "objectKey": "posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.900.avif"
       },
       {
         "width": 1400,
         "height": 788,
         "format": "avif",
-        "objectKey": "posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.1400.avif"
+        "objectKey": "posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.1400.avif"
       },
       {
         "width": 1672,
         "height": 941,
         "format": "avif",
-        "objectKey": "posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-10-multiple-adaptive-trajectories-shape-antimalarial-resistance-evolution-in-ethiopian-plasmodium-falciparum.cff4a54982308fbf.1672.avif"
+        "objectKey": "posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-ads-cft-boundary-paper-sculpture.89c824c5b627d7b4.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-alginate-islet-microbead-cutaway-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "c86f1084a649ec3f",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-alginate-islet-microbead-cutaway-print.c86f1084a649ec3f.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-arsia-mons-cloud-hypothesis-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "8bd7cbc23113ee44",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-arsia-mons-cloud-hypothesis-print.8bd7cbc23113ee44.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-cancer-risk-exposure-study-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "deb7c6a60aadc8a9",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-cancer-risk-exposure-study-print.deb7c6a60aadc8a9.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-coral-cilia-heat-coordination-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "320d3b6da3218033",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-daycare-microbiome-sharing-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "b35238fcb5a59480",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-diabetes-glucose-implant-concept.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "4db6a75562c5040d",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-diabetes-glucose-implant-concept.4db6a75562c5040d.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-electride-crystal-cavities-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "c8cc743ed3f4c288",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-electride-crystal-cavities-print.c8cc743ed3f4c288.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-inca-hair-nail-samples-concept.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "a4ecfca62338a103",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-inca-hair-nail-samples-concept.a4ecfca62338a103.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-indirect-prompt-injection-cutaway-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "88f48025175535a8",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-indirect-prompt-injection-cutaway-print.88f48025175535a8.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-madagascar-insect-diversity-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "a48e7af0a8c66c1e",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-madagascar-insect-diversity-print.a48e7af0a8c66c1e.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-malaria-multiple-trajectories-concept-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "fb049fad109fc769",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-malaria-red-cell-portal-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "48124a739a828736",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-microglial-ahr-amyloid-concept-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "bc6fad38cd2f7eec",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-microglial-ahr-amyloid-concept-print.bc6fad38cd2f7eec.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-muse-glimmer-single-gpu-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "934518578e2d9833",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-openclaw-scoped-permissions-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "d78f2ebeb5e34977",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-optogenetics-light-neuron-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "2a8addf0244c90f8",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-optogenetics-light-neuron-print.2a8addf0244c90f8.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-piezo1-bone-mechanosensor-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "ddb70924f4da00a3",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-piezo1-bone-mechanosensor-print.ddb70924f4da00a3.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-project-silica-glass-data-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "fb8ff58f21b6041c",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-project-silica-glass-data-print.fb8ff58f21b6041c.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-quantum-interferometry-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "5431632b3e6605d0",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-quantum-interferometry-print.5431632b3e6605d0.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-solar-geoengineering-no-consensus-paper.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "be6e10da00a458b3",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-solar-geoengineering-no-consensus-paper.be6e10da00a458b3.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-02-vibe-coding-prototype-print.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "7f7e817c27e6dc22",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1672.avif"
       }
     ]
   },
