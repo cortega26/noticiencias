@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:51:59Z",
+  "article": "src/content/posts/2026-01-25-la-guarderia-un-lugar-donde-los-bebes-intercambian-microorganismos-y-desarrollan-su-microbioma.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior mostraba bebés y partículas microbianas flotantes con apariencia genérica. Esta escena vacía conserva el contexto de guardería y usa juguetes compartidos como metáfora, sin inventar retratos ni hacer visible lo microscópico.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about a study tracking bacterial strains shared among infants, families and staff across three day-care centers. Show one calm, empty nursery play area from a slightly elevated angle: two simple wooden blocks and a cloth toy sit on separate small rugs, with a third shared toy between them. Along the cloth weave, include a few tiny, restrained hand-drawn bacterial silhouettes repeated in different places as a visual metaphor for shared strains; keep them flat, inked and non-luminous, not floating particles. Refined natural-history watercolor and colored-pencil on warm paper, soft window light, tactile materials, specific but uncluttered composition. This is a conceptual illustration, not the studied nurseries, measured samples, identified strains or evidence of health benefits. No children, faces, people, hands, labels, text, letters, numbers, arrows, maps, icons, glowing effects, bokeh, interface, logos, watermark, plastic 3D, stock-photo staging or science-fiction style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-daycare-microbiome-sharing-print.png",
+  "alt_text": "Ilustración generada con IA: una sala de juegos vacía con juguetes de tela y bloques que comparten un motivo microbiano dibujado. No representa guarderías, muestras ni beneficios de salud observados.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-daycare-microbiome-sharing-print.png",
+    "sha256": "b35238fcb5a5948004ebe91d260ac407dbd8461e3c2e7b23dc705a520ac764be",
+    "bytes": 3686570,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-daycare-microbiome-sharing-print.png",
+    "sha256": "b35238fcb5a5948004ebe91d260ac407dbd8461e3c2e7b23dc705a520ac764be",
+    "bytes": 3686570,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-25-daycare-microbiome-original.webp",
+    "sha256": "df003ed69203434e038e3f001c243afcb05e481901866f9ebbdb159987fbfe99",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. This original text-only replacement has its own receipt. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual nursery still life only; it is not one of the study sites, a sampled object, an identified strain, a measured transmission route or evidence of health benefits. The article says the study tracked sharing across three centers.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

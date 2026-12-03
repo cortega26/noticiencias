@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-09-18-noticia-cientifica.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 2,
+  "selection_reason": "Se descartó una primera propuesta porque añadió un ratón y una jaula que podían parecer la escena del experimento. La segunda composición se limita a la microesfera y su contenido celular, sin equipamiento ni animales.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about a preprint testing alginate microbeads that protect insulin-producing cell clusters during culture. Make one large, quiet close-up of a single pale blue-gray gel sphere on warm paper, with a carefully drawn cutaway showing a small cluster of simplified muted pink cells held inside. Place only two smaller intact spheres nearby for depth. Use fine scientific pen lines and matte watercolor transparency, soft natural study light and a restrained cream, slate and dusty-rose palette. Keep the cutaway and cell cluster as the sole focal point; no equipment, mouse, cage, lab glassware, body parts, or extra scene. This is a conceptual diagram, not a microscopy image, exact formulation, measured result, or treatment in people. No text, labels, numbers, arrows, icons, particles, glow, neon, hologram, screen, logo, watermark, glossy plastic 3D, realistic tissue or sci-fi style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-alginate-islet-microbead-cutaway-print.png",
+  "alt_text": "Ilustración generada con IA: una microesfera de gel contiene un grupo de células esquemáticas y otras esferas la acompañan. No es una micrografía ni muestra una formulación exacta o terapia humana.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-alginate-islet-microbead-cutaway-print.png",
+    "sha256": "c86f1084a649ec3f45b8f7ad423281bd284dbf481709b674fd78726b24093c4b",
+    "bytes": 2674495,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-alginate-islet-microbead-cutaway-print.png",
+    "sha256": "c86f1084a649ec3f45b8f7ad423281bd284dbf481709b674fd78726b24093c4b",
+    "bytes": 2674495,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-18-pancreatic-islet-alginate-beads-original.webp",
+    "sha256": "22e763a61c85c9adf605b75fa5072d145a0003ad1305150acdb0ad4d68d87c43",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual diagram only; it is not microscopy, an exact bead formulation, a measured result, a depiction of study animals or a human therapy. The article describes a preprint with culture and mouse experiments.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

@@ -13,8 +13,8 @@ tags:
   - riesgo geopolítico
   - simulación climática
 excerpt: Un informe de tres ejercicios de crisis encontró obstáculos de confianza y competencia estratégica; sus resultados describen simulaciones, no predicen decisiones reales.
-image: ~/assets/images/2026-10-12-solar-geoengineering-wargame-original.webp
-image_alt: 'Ilustración generada con IA de un ejercicio de discusión con mapas climáticos, tarjetas y un globo terrestre sobre una mesa.'
+image: '~/assets/images/2026-12-02-solar-geoengineering-no-consensus-paper.png'
+image_alt: 'Ilustración generada con IA: un globo rodeado de tres láminas separadas con esquemas distintos de sol y atmósfera. Es una metáfora de simulaciones, no datos climáticos ni una decisión política.'
 source_url: https://cfg.eu/negotiating-solar-radiation-modification-governance/
 refinery_id: '3274'
 correction_summary: 'Se sustituyó una adaptación de WIRED por una síntesis del informe original y se precisaron las reglas de votación, el método y el alcance de las observaciones.'

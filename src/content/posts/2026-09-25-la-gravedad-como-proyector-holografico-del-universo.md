@@ -12,8 +12,8 @@ tags:
   - entropía
   - principio
 excerpt: 'La correspondencia AdS/CFT relaciona gravedad en modelos anti-de Sitter con una teoría cuántica en su frontera; aplicarla a nuestro universo sigue siendo una pregunta abierta.'
-image: ~/assets/images/2026-09-25-ads-cft-holography-original.webp
-image_alt: 'Ilustración conceptual generada con IA de una geometría de espacio-tiempo conectada con una frontera representada como una malla.'
+image: '~/assets/images/2026-12-02-ads-cft-boundary-paper-sculpture.png'
+image_alt: 'Ilustración generada con IA: una forma de papel curva se eleva desde una hoja plana, como metáfora de una dualidad teórica. No es un holograma, diagrama matemático ni prueba de la teoría.'
 source_url: https://www.quantamagazine.org/gravity-seems-holographic-what-does-that-mean-for-reality-20260925/
 refinery_id: '2671'
 headlines_variants:

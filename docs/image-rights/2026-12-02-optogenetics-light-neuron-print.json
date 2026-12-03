@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-10-05-como-una-alga-que-busca-luz-controla-el-cerebro-de-un-mamifero.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior era un render oscuro con brillos intensos. La nueva ilustración muestra el vínculo entre fibra óptica, membrana y neurona como un esquema dibujado y sin afirmar una estructura molecular exacta.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about optogenetics: a light-sensitive protein derived from algae lets researchers control activity in neurons. Show one large, elegant neuron in a simple anatomical cutaway, with a thin glass optical fiber ending beside the cell membrane. At one small membrane patch, include a single dark blue channel shape and a narrow, soft blue beam entering it; the beam should be a solid painted line with no glow. Refined scientific engraving and colored pencil on warm paper, restrained indigo, muted gold and terracotta, natural study light, clean composition. This is a conceptual illustration, not a micrograph, exact protein structure or depiction of a specific person's brain. No extra organs, synapses as glowing networks, floating particles, labels, text, letters, numbers, arrows, screens, holograms, neon, logos, watermark, glossy 3D or science-fiction styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-optogenetics-light-neuron-print.png",
+  "alt_text": "Ilustración generada con IA: una fibra óptica dirige un haz azul estrecho hacia un canal dibujado en la membrana de una neurona. Es conceptual, no una micrografía ni una estructura proteica exacta.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-optogenetics-light-neuron-print.png",
+    "sha256": "2a8addf0244c90f81aa4effe06a8279ff4bc3b51a95768b4b0d8aae15494efa6",
+    "bytes": 3306688,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-optogenetics-light-neuron-print.png",
+    "sha256": "2a8addf0244c90f81aa4effe06a8279ff4bc3b51a95768b4b0d8aae15494efa6",
+    "bytes": 3306688,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-10-05-optogenetics-light-neuron-original.webp",
+    "sha256": "b69e8b2c407cd7eca6ff14db51a9ff7bcb1fc7efb03db93c2e4bede8b75111e7",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual illustration only; it is not microscopy, an exact opsin structure or an image of a specific person’s brain. The article describes optogenetic methods and the Nobel-recognized field.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

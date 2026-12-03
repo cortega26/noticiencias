@@ -14,8 +14,8 @@ tags:
   - moving junction
   - inhibidor proteico
 excerpt: Criomicroscopía revela la estructura del portal que usa Plasmodium para invadir células; una proteína experimental reduce la invasión en cultivo; no es un tratamiento clínico.
-image: ~/assets/images/2026-10-23-malaria-merozoite-invasion-original.webp
-image_alt: 'Ilustración conceptual generada con IA de un parásito entrando en un glóbulo rojo; no muestra una observación ni la estructura molecular real.'
+image: '~/assets/images/2026-12-02-malaria-red-cell-portal-print.png'
+image_alt: 'Ilustración generada con IA: un parásito genérico toca una membrana de glóbulo rojo que se pliega hacia una abertura. No es una micrografía ni una estructura molecular exacta.'
 source_url: https://quantamagazine.org/malaria-parasite-caught-in-the-act-of-breaking-and-entering-20261023/
 refinery_id: '4021'
 headlines_variants:

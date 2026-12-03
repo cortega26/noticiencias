@@ -12,8 +12,8 @@ tags:
   - microbiota intestinal
   - sesgo sexual
 excerpt: Un preprint en ratones sugiere que el receptor AhR de la microglía modula la placa amiloide y que su efecto es mayor en hembras; las cohortes humanas son pequeñas y no hay revisión por pares.
-image: ~/assets/images/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.png
-image_alt: 'Ilustración generada con IA: Ilustración científica de una microglía activa que regula placas amiloides en el cerebro, con metabolitos cercanos. Destaca su mayor impacto en hembras.'
+image: ~/assets/images/2026-12-02-microglial-ahr-amyloid-concept-print.png
+image_alt: 'Ilustración generada con IA: una célula ramificada azul junto a un grupo irregular color óxido, con puntos y un trazo discontinuo entre ambos. Es un esquema conceptual, no una micrografía ni datos observados.'
 source_url: https://biorxiv.org/content/10.64898/2026.11.05.764518v1?rss=1
 refinery_id: '6175'
 headlines_variants:

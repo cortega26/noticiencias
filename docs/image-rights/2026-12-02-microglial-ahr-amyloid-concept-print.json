@@ -1,0 +1,49 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:03:29Z",
+  "article": "src/content/posts/2026-11-06-que-une-a-la-microbiota-con-mas-placa-amiloide-en-el-cerebro-femenino.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 3,
+  "selected_candidate": 3,
+  "selection_reason": "The cell and plaque form a simple focal pair; the visibly broken pathway reads as an incomplete proposed link, and the hand-printed surface avoids an invented micrograph.",
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: editorial cover for a Spanish science-news article about a preprint studying microglial AhR and amyloid in mice.\nPrimary request: create an original, quiet editorial illustration centered on one branching microglial cell beside a small irregular amyloid plaque. At the far edge, place only a few tiny muted metabolite dots; a short broken dotted path stops before reaching the cell.\nStyle/medium: precise hand-printed linocut with fine colored-pencil detail on warm uncoated paper; matte, restrained, credible science-magazine craft.\nComposition/framing: landscape 16:9, the cell and plaque form one clear focal group, ample uncluttered paper around them.\nColor palette: parchment, charcoal, faded indigo, and a small muted rust accent.\nConstraints: conceptual image of mouse research, not microscopy, not human evidence, not a treatment, and not a claim of proven causation. Keep the broken path visibly incomplete.\nAvoid: any text, letters, numbers, labels, arrows, icons, symbols, question marks, outlines of heads or brains, mouse silhouettes, extra organs, glossy 3D, neon, glow, interfaces, logos, watermarks, and decorative particles.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-microglial-ahr-amyloid-concept-print.png",
+  "source_url": "https://biorxiv.org/content/10.64898/2026.11.05.764518v1?rss=1",
+  "alt_text": "Ilustración generada con IA: una célula ramificada azul junto a un grupo irregular color óxido, con puntos y un trazo discontinuo entre ambos. Es un esquema conceptual, no una micrografía ni datos observados.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-microglial-ahr-amyloid-concept-print.png",
+    "sha256": "bc6fad38cd2f7eec0ae1501ff5968480dcb3977b924147ba22808a08625fb70a",
+    "bytes": 3045627,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-microglial-ahr-amyloid-concept-print.png",
+    "sha256": "bc6fad38cd2f7eec0ae1501ff5968480dcb3977b924147ba22808a08625fb70a",
+    "bytes": 3045627,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-06-microglial-ahr-drives-sex-biased-amyloid-pathology.png",
+    "sha256": "6bbca698bbb4487640733bf72ff5b544fff46cc538bf8e08d1445be106c6272d",
+    "reason": "The previous AI-labelled cover had no repository receipt matching its exact active path and SHA-256. This replacement records its own prompt and bytes; no rights conclusion is drawn about the earlier file."
+  },
+  "evidence_boundary": "Conceptual illustration only; not a micrograph, anatomical map, measured result or observed mechanism. The article describes a preprint with main experimental evidence in mice; small human-cohort associations do not establish causal effects or a treatment in people.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

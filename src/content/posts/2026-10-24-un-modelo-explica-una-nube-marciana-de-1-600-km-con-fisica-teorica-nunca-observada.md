@@ -14,8 +14,8 @@ tags:
   - marte
   - física atmosférica
 excerpt: 'Un modelo de la nube alargada de Arsia Mons sugiere nucleación homogénea; el mecanismo aún no cuenta con medición directa.'
-image: ~/assets/images/2026-10-24-arsia-mons-elongated-cloud-original.webp
-image_alt: 'Ilustración generada con IA: una nube blanca y alargada nace en el flanco del volcán escudo Arsia Mons y se extiende sobre la superficie de Marte.'
+image: '~/assets/images/2026-12-02-arsia-mons-cloud-hypothesis-print.png'
+image_alt: 'Ilustración generada con IA: perfil de un volcán marciano bajo un contorno de nube discontinuo y trazos de flujo. Representa una hipótesis modelada, no una nube observada ni un mapa.'
 source_url: https://arstechnica.com/science/2026/10/a-1000-mile-cloud-on-mars-may-reveal-physics-never-seen-in-nature/
 refinery_id: '3941'
 headlines_variants:

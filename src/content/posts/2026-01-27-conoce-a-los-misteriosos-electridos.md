@@ -15,8 +15,8 @@ tags:
   - 'núcleo terrestre'
   - 'física'
   - 'química'
-image: '~/assets/images/2026-01-27-electride-concept-original.webp'
-image_alt: 'Ilustración conceptual generada con IA de formas minerales y puntos luminosos; no representa una estructura ni una muestra real.'
+image: '~/assets/images/2026-12-02-electride-crystal-cavities-print.png'
+image_alt: 'Ilustración generada con IA: un bloque cerámico conceptual con una red cristalina y cavidades sombreadas. No representa una estructura, muestra ni evidencia sobre el núcleo terrestre.'
 source_url: 'https://arstechnica.com/science/2026/01/meet-the-mysterious-electrides/'
 refinery_id: '206'
 headlines_variants:

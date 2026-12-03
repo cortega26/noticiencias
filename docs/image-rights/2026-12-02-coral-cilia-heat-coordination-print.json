@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-09-20-pelos-diminutos-la-clave-inesperada-para-la-supervivencia-nocturna-del-coral.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior añadía remolinos luminosos y una estética de visualización ficticia. El grabado muestra cilios sobre un tejido conceptual y hace legible una comparación cualitativa sin convertir el color en una escala de temperatura.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about a laboratory study in which acute heat disrupted cilia coordination in the coral Porites lutea. Show a close, side-on study of a generic coral tissue surface, with fine cilia clearly visible as short delicate hairs. Across one continuous tissue surface, the cilia begin in an orderly coordinated sweep through a faint water wash and become uneven and still toward a subtly warmer-colored edge. This is a qualitative comparison, not a temperature scale or measured image. Refined natural-history scientific engraving with soft watercolor, warm paper, muted coral, slate blue and pale sand, soft light, uncluttered focus. Do not identify the species visually or claim a specific measurement. No photomicrograph look, labels, text, letters, numerals, arrows, icons, glowing particles, neon, holograms, people, hands, logos, watermark, glossy 3D or science-fiction styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-coral-cilia-heat-coordination-print.png",
+  "alt_text": "Ilustración generada con IA: cilios dibujados sobre un tejido coralino pasan de una disposición coordinada a otra irregular bajo tonos más cálidos. Es un esquema conceptual, no una micrografía ni una escala de temperatura.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-coral-cilia-heat-coordination-print.png",
+    "sha256": "320d3b6da3218033f4418c9916c2f2c39381be76cefafcf48c914feeda418b2f",
+    "bytes": 3110052,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-coral-cilia-heat-coordination-print.png",
+    "sha256": "320d3b6da3218033f4418c9916c2f2c39381be76cefafcf48c914feeda418b2f",
+    "bytes": 3110052,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-09-20-coral-cilia-vortices-original.webp",
+    "sha256": "c65dfe80367b1794855c35e1d804126adffaba3f0c24aa6dc1053ba1929e2c75",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Qualitative conceptual comparison only; not a photomicrograph, exact species anatomy, temperature scale or measured image. The article reports a controlled laboratory study.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

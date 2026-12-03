@@ -13,8 +13,8 @@ tags:
   - ejercicio fisico
   - salud ósea
   - medicina regenerativa
-image: ~/assets/images/2026-01-27-piezo1-mechanosensor-original.webp
-image_alt: 'Ilustración conceptual generada con IA de un canal mecanosensible en una membrana; no representa la estructura real de Piezo1.'
+image: '~/assets/images/2026-12-02-piezo1-bone-mechanosensor-print.png'
+image_alt: 'Ilustración generada con IA: una trabécula ósea contiene una célula ramificada en una cavidad y la matriz aparece suavemente flexionada. No representa una muestra ni una estructura molecular exacta.'
 source_url: https://sciencedaily.com/releases/2026/01/260127010149.htm
 series: 'Salud que importa'
 refinery_id: '250'

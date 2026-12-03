@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-02-18-un-almacenamiento-de-datos-durable-y-coste-efectivo-para-preservar-informacion-durante-10-000-anos.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La imagen anterior era una placa luminosa de aspecto futurista. Esta alternativa se centra en el vidrio y unas marcas internas conceptuales, y evita sugerir que la duración proyectada se haya observado.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about Project Silica, Microsoft's experimental laser writing and reading of archival data in glass. Show one small clear, unbranded square glass tile as a tactile object on a pale archival surface, viewed at a shallow angle. A restrained cutaway along one edge reveals a few irregular, very fine etched marks within the glass layers, suggesting stored data without forming a grid, code or readable pattern. Natural side light reveals the material by reflection, not by glow. Refined technical pencil and soft watercolor, warm white paper, cool gray glass and a subtle amber accent, clean composition with one focal object. Conceptual illustration only; not the actual device, data, experimental result or proof of a 10,000-year lifetime. No laser beam, screen, text, letters, numbers, labels, grid, logos, watermark, neon, hologram, luminous effects, glossy CGI, 3D render or science-fiction style.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-project-silica-glass-data-print.png",
+  "alt_text": "Ilustración generada con IA: una placa de vidrio conceptual con marcas internas discretas. No muestra el dispositivo, datos ni prueba la duración estimada.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-project-silica-glass-data-print.png",
+    "sha256": "fb8ff58f21b6041c5a296b4bdbaf547cf87a9a8332195225ebfdc5c66cf7332b",
+    "bytes": 2719254,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-project-silica-glass-data-print.png",
+    "sha256": "fb8ff58f21b6041c5a296b4bdbaf547cf87a9a8332195225ebfdc5c66cf7332b",
+    "bytes": 2719254,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-02-18-glass-storage-concept-original.webp",
+    "sha256": "73a81df7ee40dbbdc2bfad76dee8739d9167fb2d379ce333157a9960393d0ba0",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual material study only; it is not the Project Silica device, real data, an experimental result or evidence for a 10,000-year lifetime. The article says the lifetime is projected from experiments.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

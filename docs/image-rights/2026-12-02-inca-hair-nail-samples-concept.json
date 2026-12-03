@@ -1,0 +1,49 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:03:29Z",
+  "article": "src/content/posts/2026-11-03-solo-uno-de-ocho-ninos-incas-sacrificados-tenia-harmina-el-ritual-no-era-uniforme.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 3,
+  "selected_candidate": 3,
+  "selection_reason": "The eight-envelope arrangement makes the one-of-eight comparison legible while remaining an invented illustration; it avoids ritual imagery and does not resemble human remains or actual study specimens.",
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational. Asset type: standalone editorial science illustration, no typography or page design. Create a quiet overhead still life of eight small unlabelled glassine sample envelopes arranged in two loose rows of four on a pale archival surface. Each envelope contains one fine dark hair fiber; only one also contains a tiny pale crescent shaped nail clipping with a muted amber stain. This is an invented conceptual metaphor for one of eight samples, not actual study material. Restrained editorial printmaking, delicate graphite lines, matte watercolor, natural soft studio light, subtle paper grain. Landscape 16:9, warm ivory, charcoal, muted ochre, faint blue-gray, generous clean space and slightly varied hand-arranged spacing. No human remains, people, archaeological or sacred objects, ritual props, text, letters, numerals, labels, symbols, logos, watermarks, glossy 3D, clutter, photoreal specimens.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-inca-hair-nail-samples-concept.png",
+  "source_url": "https://doi.org/10.15184/aqy.2026.10439",
+  "alt_text": "Ilustración generada con IA: ocho sobres de papel con una fibra oscura cada uno; uno contiene además una pequeña pieza curva de tono ocre. No representa muestras arqueológicas reales.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-inca-hair-nail-samples-concept.png",
+    "sha256": "a4ecfca62338a1032d4b27a2804ba8a688496878c94121d120cce595c646f71d",
+    "bytes": 2759357,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-inca-hair-nail-samples-concept.png",
+    "sha256": "a4ecfca62338a1032d4b27a2804ba8a688496878c94121d120cce595c646f71d",
+    "bytes": 2759357,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.png",
+    "sha256": "f62a152017db95beb5c87a727788cabb88f30dfba6a58101e20f0ba192bdd335",
+    "reason": "The previous AI-labelled cover had no repository receipt matching its exact active path and SHA-256. This replacement records its own prompt and bytes; no rights conclusion is drawn about the earlier file."
+  },
+  "evidence_boundary": "Invented sample metaphor only; it does not depict a real mummy, human remains, archaeological specimen, site, artifact, individual, residue pattern or measurement. The article reports harmine in the nails of one of eight individuals; this illustration does not show the study specimens or establish prevalence beyond that sample.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

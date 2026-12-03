@@ -1,0 +1,49 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:03:29Z",
+  "article": "src/content/posts/2026-11-06-250-000-insectos-en-madagascar-misma-estructura-que-la-de-europa.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 2,
+  "selected_candidate": 1,
+  "selection_reason": "The beetle provides one clear focal point while the small wasp remains visible in a natural-history scene; the alternate woodcut was crowded with extra, less-readable insect forms.",
+  "input_images": [],
+  "generation_prompt": "Use case: scientific-educational\nAsset type: full-bleed science editorial illustration only, with no page layout or headline.\nPrimary request: an original natural-history print of a generic robust beetle in the foreground and a small parasitoid wasp resting farther back among broad humid-forest leaves and leaf litter. The insects suggest two groups discussed in a Madagascar biodiversity preprint; they are not identified species.\nStyle/medium: fine etched field-guide linework with soft watercolor washes, believable natural history illustration, visible paper texture and restrained detail.\nComposition/framing: wide landscape 16:9; beetle is the primary focal point, wasp is clearly present but secondary, open background around both.\nColor palette: deep leaf green, warm ochre, charcoal, and pale paper.\nConstraints: conceptual scene, not a photograph, specimen, species identification, or measured survey. Use natural insect proportions.\nAvoid: human figures, labels, text, letters, numbers, map, flags, microscope interface, glowing effects, photorealistic stock style, glossy 3D, logos, watermarks, decorative clutter.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-madagascar-insect-diversity-print.png",
+  "source_url": "https://biorxiv.org/content/10.64898/2026.11.04.764147v1?rss=1",
+  "alt_text": "Ilustración generada con IA: un escarabajo y una avispa de siluetas genéricas entre hojas y hojarasca. No representa especies ni ejemplares del muestreo.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-madagascar-insect-diversity-print.png",
+    "sha256": "a48e7af0a8c66c1eae645b1595d1cc465186fc59422bcaa29b8ca78563350af9",
+    "bytes": 3610155,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-madagascar-insect-diversity-print.png",
+    "sha256": "a48e7af0a8c66c1eae645b1595d1cc465186fc59422bcaa29b8ca78563350af9",
+    "bytes": 3610155,
+    "width": 1672,
+    "height": 941,
+    "parameters": {
+      "format": "PNG",
+      "resized": false,
+      "converted": false
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.png",
+    "sha256": "81490b8cefc1077442c1f896b4a3b1c850cdcd047e3bbc353c56ce1f13982b73",
+    "reason": "The previous AI-labelled cover had no repository receipt matching its exact active path and SHA-256. This replacement records its own prompt and bytes; no rights conclusion is drawn about the earlier file."
+  },
+  "evidence_boundary": "Conceptual natural-history scene with generic insect forms in an unspecified humid forest. It is not a species identification, specimen, surveyed site or survey result; no exact species or sample data are depicted. The cited research is a preprint.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-01-28-moltbot-asistente-personal-de-inteligencia-artificial-ofrece-funcionalidades-innovadoras-pero-tambien-plantea-desafios-de-seguridad.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La imagen anterior se apoyaba en una interfaz ficticia con texto ilegible. La alternativa usa un objeto físico para explicar el alcance de permisos sin fingir que muestra OpenClaw ni su sistema de seguridad.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article explaining that an open-source computer assistant can access files and run tools only according to its configuration, so scoped permissions and isolation matter. Show a restrained, tactile desk still life: a small metal key lies beside one modest wooden drawer that is open just enough to reveal a notebook and a few simple hand tools; two neighboring drawers remain closed. A closed, blank laptop sits out of focus in the background with no visible screen. The key, one open compartment and closed compartments clearly suggest limited access. Refined editorial woodcut with soft watercolor on warm paper, natural window light, real material texture, clean composition and no people. This is a metaphor, not the OpenClaw interface, a specific computer, or proof of security. No robot, faces, hands, text, labels, letters, numbers, code, screens, icons, arrows, glowing effects, holograms, logos, watermark, plastic 3D, clutter or science-fiction styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-openclaw-scoped-permissions-print.png",
+  "alt_text": "Ilustración generada con IA: una llave junto a un cajón abierto y otros cerrados, como metáfora de permisos limitados. No muestra la interfaz de OpenClaw ni acredita su seguridad.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-openclaw-scoped-permissions-print.png",
+    "sha256": "87d672d192787f805b7570a1088c26e25c2c1b39ebf4ba30d24d8bfd7ed11155",
+    "bytes": 3584799,
+    "width": 1671,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-openclaw-scoped-permissions-print.png",
+    "sha256": "d78f2ebeb5e34977213bf2316fe03b85591e2632e7f0d0081d24a5e6f3c96c4d",
+    "bytes": 3201396,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 1,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-11-01-personal-assistant-concept-original.webp",
+    "sha256": "d8871a6cc52d23046e162a5fc55ee27d6d7d4312c75904c9348ab915c1f2b1eb",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Editorial metaphor only; it does not show the OpenClaw interface, a specific computer configuration or proof of security. The article says available actions depend on setup and isolation is not a guarantee.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

@@ -12,8 +12,8 @@ tags:
   - microesfera
   - diabetes tipo 1
 excerpt: Un preprint describe una mayor recuperación de células encapsuladas durante el cultivo y su trasplante experimental en ratones; no probó una terapia en personas.
-image: ~/assets/images/2026-09-18-pancreatic-islet-alginate-beads-original.webp
-image_alt: Ilustración conceptual generada con IA de una microesfera transparente de alginato que contiene un cúmulo de células similares a islotes pancreáticos, junto a un biorreactor
+image: '~/assets/images/2026-12-02-alginate-islet-microbead-cutaway-print.png'
+image_alt: 'Ilustración generada con IA: una microesfera de gel contiene un grupo de células esquemáticas y otras esferas la acompañan. No es una micrografía ni muestra una formulación exacta o terapia humana.'
 source_url: https://biorxiv.org/content/10.64898/2026.09.12.751148v1?rss=1
 refinery_id: '2315'
 headlines_variants:

@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:56:34Z",
+  "article": "src/content/posts/2026-02-05-estudio-revela-que-un-tercio-del-cancer-es-prevenible-con-cambios-en-el-estilo-de-vida.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior mostraba esferas genéricas que no distinguían una estimación poblacional de células o porcentajes. La alternativa muestra tres ejemplos de factores incluidos sin codificar proporciones ni diagnósticos individuales.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about a population-level study estimating that 37.8% of new cancer cases in 2022 were attributable to 30 modifiable risk factors. Show a quiet top-down research-table still life with three distinct examples arranged around a blank sheet: a dried tobacco leaf, a small closed glass vial with muted amber liquid, and a delicate hand-drawn microbe form on a separate card. They are examples of exposures discussed by the study, not a complete list or a map of individual risk. Refined editorial printmaking and colored pencil on warm paper, restrained charcoal, leaf green and amber, natural soft light, minimal composition with one clear grouping. The illustration is conceptual; no object sizes or spacing encode percentages, and it is not medical advice or a count of preventable diagnoses. No people, bodies, tumors, cells, labels, text, letters, numbers, charts, arrows, logos, watermark, glowing effects, neon, holograms, plastic 3D or stock-photo styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-cancer-risk-exposure-study-print.png",
+  "alt_text": "Ilustración generada con IA: una hoja de tabaco, un frasco con líquido ámbar y una forma microbiana dibujada junto a una hoja en blanco; son ejemplos, no una lista completa ni proporciones del estudio.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-cancer-risk-exposure-study-print.png",
+    "sha256": "deb7c6a60aadc8a9e23f9c05156c55605db9abed3c7a8521b9e45c8d88bc75c4",
+    "bytes": 3308106,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-cancer-risk-exposure-study-print.png",
+    "sha256": "deb7c6a60aadc8a9e23f9c05156c55605db9abed3c7a8521b9e45c8d88bc75c4",
+    "bytes": 3308106,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-02-05-cancer-risk-concept-original.webp",
+    "sha256": "3662ce1ecc564ec969540e8814383637f3c2470c545f6161a3ee8cef1fbf07f1",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual still life of selected examples only; it is not a complete list of the 30 factors, a chart, a map of individual risk, a count of preventable diagnoses or medical advice. The article reports a population-level estimate with acknowledged data limitations.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

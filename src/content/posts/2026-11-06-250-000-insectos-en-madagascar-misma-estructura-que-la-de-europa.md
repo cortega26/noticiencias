@@ -12,8 +12,8 @@ tags:
   - parasitoide
   - escarabajo
 excerpt: 'Un preprint estima al menos 250.000 especies de insectos en Madagascar, con una estructura ecológica parecida a la de los bosques templados, salvo por menos parasitoides y más escarabajos.'
-image: ~/assets/images/2026-11-06-global-homeostatic-forces-shape-the-composition-of-a-hyperdiverse-tropical-insect-fauna.png
-image_alt: 'Ilustración generada con IA: Ilustración científica de un escarabajo robusto y una avispa parasitoide delgada enfrentados sobre fondo neutro, los dos grupos que más se alejan del patrón de los bosques templados en Madagascar.'
+image: ~/assets/images/2026-12-02-madagascar-insect-diversity-print.png
+image_alt: 'Ilustración generada con IA: un escarabajo y una avispa de siluetas genéricas entre hojas y hojarasca. No representa especies ni ejemplares del muestreo.'
 source_url: https://biorxiv.org/content/10.64898/2026.11.04.764147v1?rss=1
 refinery_id: '5992'
 headlines_variants:

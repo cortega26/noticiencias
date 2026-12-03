@@ -1,0 +1,50 @@
+{
+  "record_type": "agent-recorded original-image generation receipt",
+  "recorded_at_utc": "2026-12-03T00:51:59Z",
+  "article": "src/content/posts/2026-01-25-investigadores-logran-la-superposicion-cuantica-mas-grande-registrada.md",
+  "base_commit": "ecf1c5d16970c4393177408207710a63ddc6659b",
+  "tool": "OpenAI imagegen (Codex built-in image_gen.imagegen)",
+  "model": "Not exposed in the built-in image_gen response",
+  "provider_request_id": null,
+  "candidate_count": 1,
+  "selected_candidate": 1,
+  "selection_reason": "La portada anterior usaba redes brillantes y parecía una escena de ciencia ficción. Esta alternativa hace legible la interferencia como un esquema sobrio y mantiene la superposición en el plano de lo compatible o inferido; no representa el aparato real.",
+  "input_images": [],
+  "generation_prompt": "Create an ORIGINAL editorial science illustration, landscape PNG exactly 1672 × 941 pixels, for a Spanish article about an interferometer recording patterns compatible with spatial superposition in sodium nanoparticles containing more than 7,000 atoms. Show one tiny matte silver-gray particle suspended between two simple, realistic optical elements on a quiet laboratory bench. Beside it, use two extremely faint, interrupted pencil paths that gently diverge and reunite, suggesting alternative quantum descriptions without depicting a definite observed trajectory. Refined scientific magazine illustration in graphite and muted blue-gray watercolor on warm white paper, natural soft study light, precise restrained detail, strong focal hierarchy and generous negative space. This is a conceptual explanation, not the experiment's actual apparatus, not a photograph, and not evidence for a quantum computer. No neon, glow, holograms, luminous particles, code, screens, labels, text, letters, numbers, arrows, logos, watermark, people, hands, dramatic lens effects, or science-fiction styling.",
+  "refinement_prompt": null,
+  "tool_output_path": "docs/image-rights/originals/2026-12-02-quantum-interferometry-print.png",
+  "alt_text": "Ilustración generada con IA: una nanopartícula entre dos elementos ópticos y dos trazos discontinuos que se separan y vuelven a unirse. Es un esquema conceptual, no el aparato ni un resultado del experimento.",
+  "original": {
+    "path": "docs/image-rights/originals/2026-12-02-quantum-interferometry-print.png",
+    "sha256": "5431632b3e6605d0536739741ce4b6e6ee655de3dc20cee10e662a1f8e5d9235",
+    "bytes": 2566396,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG"
+  },
+  "exported": {
+    "path": "src/assets/images/2026-12-02-quantum-interferometry-print.png",
+    "sha256": "5431632b3e6605d0536739741ce4b6e6ee655de3dc20cee10e662a1f8e5d9235",
+    "bytes": 2566396,
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "parameters": {
+      "resized": false,
+      "converted": false,
+      "edge_padding_right_px": 0,
+      "edge_padding_bottom_px": 0
+    }
+  },
+  "replaces": {
+    "path": "src/assets/images/2026-01-25-quantum-interferometry-original.webp",
+    "sha256": "8f866b250b75a636e503a2eb34c7f923999ff53df20a4da0bd05f15a51c55931",
+    "reason": "The previous active cover used a visual approach recorded in the visual-quality audit. This original text-only replacement has its own receipt. No rights conclusion is drawn about the previous file."
+  },
+  "evidence_boundary": "Conceptual diagram only; it does not depict the experiment apparatus, a measured particle trajectory, a photograph or evidence of a quantum computer. The article describes interference patterns compatible with spatial superposition.",
+  "review": {
+    "visual_owner_approval": "pending",
+    "independent_scientific_review": "not_performed",
+    "deployment": "not_deployed"
+  }
+}

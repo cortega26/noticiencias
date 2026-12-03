@@ -12,8 +12,8 @@ tags:
   - momias incas
   - toxicología capilar
 excerpt: 'Un análisis toxicológico de ocho momias incas halló cocaína en todas, alcohol en cuatro y harmina, un alcaloide de la ayahuasca, en una sola: la capacocha no habría sido un ritual uniforme.'
-image: ~/assets/images/2026-11-03-inca-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods.png
-image_alt: 'Ilustración generada con IA: Tres elementos rituales incas sobre textil andino: abundantes hojas de coca, un vaso ceremonial de madera (keru) y un único fragmento de liana de ayahuasca.'
+image: ~/assets/images/2026-12-02-inca-hair-nail-samples-concept.png
+image_alt: 'Ilustración generada con IA: ocho sobres de papel con una fibra oscura cada uno; uno contiene además una pequeña pieza curva de tono ocre. No representa muestras arqueológicas reales.'
 source_url: https://scientificamerican.com/article/incan-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods/
 refinery_id: '5557'
 headlines_variants:
