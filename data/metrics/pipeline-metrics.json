@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T07:07:27.230Z",
+  "generated_at": "2026-12-04T14:46:10.560Z",
   "content": {
-    "total_articles": 67,
-    "v2_articles": 55,
-    "total_words": 35103,
-    "avg_words": 524,
+    "total_articles": 68,
+    "v2_articles": 56,
+    "total_words": 35826,
+    "avg_words": 527,
     "categories": [
       {
         "name": "Ciencia",
@@ -12,7 +12,7 @@
       },
       {
         "name": "Tecnología",
-        "count": 16
+        "count": 17
       },
       {
         "name": "Salud",
@@ -46,7 +46,7 @@
     "top_tags": [
       {
         "name": "inteligencia artificial",
-        "count": 2
+        "count": 3
       },
       {
         "name": "universo",
@@ -166,6 +166,18 @@
       }
     ],
     "articles_by_date": [
+      {
+        "slug": "2026-11-25-por-que-entrenar-una-ia-con-datos-climaticos-imposibles-la-hace-mas-confiable",
+        "title": "Por qué entrenar una IA con datos climáticos imposibles la hace más confiable",
+        "date": "2026-11-25",
+        "categories": [
+          "Tecnología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — estudio revisado por pares (PNAS) descrito por el comunicado del MIT; el método aún no se probó con un modelo completo del sistema terrestre.",
+        "review_status": null
+      },
       {
         "slug": "2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dominante",
         "title": "Resistencia a la malaria del Cuerno de África no sigue cepa dominante",
@@ -975,19 +987,19 @@
       "missing_summary_points": 0,
       "missing_glossary": 0,
       "missing_fact_check": 0,
-      "missing_why_it_matters": 0,
+      "missing_why_it_matters": 1,
       "missing_confidence": 0,
       "missing_sources": 0
     },
-    "articles_with_gaps": 0
+    "articles_with_gaps": 56
   },
   "pipeline": {
     "last_validation": null,
-    "generated_at": "2026-12-03T07:07:26.509Z"
+    "generated_at": "2026-12-04T14:46:09.977Z"
   },
   "images": {
     "delivery_mode": "github",
-    "derivatives_available": 67,
+    "derivatives_available": 68,
     "missing_derivatives": 0
   },
   "health": {
@@ -996,17 +1008,17 @@
       "detail": "Paridad con el snapshot de esquema."
     },
     "editorial": {
-      "status": "pass",
-      "detail": "55 artículos v2 completos."
+      "status": "warning",
+      "detail": "Faltantes: why_it_matters"
     },
     "hero_images": {
       "status": "pass",
-      "detail": "67 artículo(s) con imagen y alt.",
+      "detail": "68 artículo(s) con imagen y alt.",
       "errors": 0
     },
     "derivatives": {
       "status": "pass",
-      "detail": "67 derivativos disponibles."
+      "detail": "68 derivativos disponibles."
     },
     "lint": {
       "status": "pass",
@@ -1015,10 +1027,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "278 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "285 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 278,
+        "processed": 285,
         "failed": 0
       }
     },
