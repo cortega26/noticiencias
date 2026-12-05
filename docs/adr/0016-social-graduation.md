@@ -63,8 +63,9 @@ publication.
    mutation_count: 0, and empty reconciliation. A dry-run sent array means
    “would publish” candidates; it is never proof of a provider send.
 3. **Bound the first article.** Before any publish run, the deployed manifest
-   must contain exactly one opted-in article. Run:
-   curl -fsS https://noticiencias.com/social-manifest.json | jq '[.articles[] | select(.social.publish == true)] | length'
+   must contain exactly one opted-in article. Set `SITE_ORIGIN` to the
+   canonical production origin, then run:
+   curl -fsS "${SITE_ORIGIN}/social-manifest.json" | jq '[.articles[] | select(.social.publish == true)] | length'
    It must print 1. Verify that article's canonical URL, title, description,
    social ID, and destination allow-list in the manifest and the successful
    deploy. The current count is 29, so this gate fails today. If the workflow
