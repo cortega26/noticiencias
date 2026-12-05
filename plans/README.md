@@ -169,13 +169,13 @@ PROGRESS) or to backend-ledger items (048 PARTIAL, 084 spec TODO,
 
 Base `e271512f744998e25a1da3175797a25fa6c89f1e`. El [informe de revisión](audit-2026-11-22.md) contiene los hallazgos con evidencia, el alcance de la validación y las opciones de producto. El orden siguiente recoge los cinco planes seleccionados.
 
-| Plan | Trabajo                                                                                  | Hallazgos     | Prioridad | Esfuerzo | Estado                                                                                      |
-| ---- | ---------------------------------------------------------------------------------------- | ------------- | --------- | -------- | ------------------------------------------------------------------------------------------- |
-| 021  | [Recibo y utilidad de reportes](021-integridad-recepcion-reportes.md)                    | H01, H06, H10 | P1        | M        | DONE                                                                                        |
-| 022  | [Carga y teclado del buscador](022-busqueda-encabezado-carga-teclado.md)                 | H02           | P1        | S        | DONE                                                                                        |
-| 023  | [Canales y cupo de distribución social](023-candidatos-distribucion-social.md)           | H03           | P1        | M        | DONE                                                                                        |
-| 024  | [Diagnósticos de publicación automatizada](024-diagnosticos-publicacion-automatizada.md) | H04           | P1        | M        | DONE                                                                                        |
-| 025  | [Evidencia del smoke postdespliegue](025-evidencia-smoke-postdespliegue.md)              | H05           | P1        | M        | DONE; merged via PR #468 (`0c2b9cd7`); receipt below; public smoke check tracked in backlog |
+| Plan | Trabajo                                                                                  | Hallazgos     | Prioridad | Esfuerzo | Estado                                                                                                |
+| ---- | ---------------------------------------------------------------------------------------- | ------------- | --------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| 021  | [Recibo y utilidad de reportes](021-integridad-recepcion-reportes.md)                    | H01, H06, H10 | P1        | M        | DONE                                                                                                  |
+| 022  | [Carga y teclado del buscador](022-busqueda-encabezado-carga-teclado.md)                 | H02           | P1        | S        | DONE                                                                                                  |
+| 023  | [Canales y cupo de distribución social](023-candidatos-distribucion-social.md)           | H03           | P1        | M        | DONE                                                                                                  |
+| 024  | [Diagnósticos de publicación automatizada](024-diagnosticos-publicacion-automatizada.md) | H04           | P1        | M        | DONE                                                                                                  |
+| 025  | [Evidencia del smoke postdespliegue](025-evidencia-smoke-postdespliegue.md)              | H05           | P1        | M        | DONE; merged via PR #468 (`0c2b9cd7`); strict-live production smoke passed 2026-12-05 (receipt below) |
 
 El plan 025 se implementó y validó en un clon aislado, y después se integró en PR #468 (`0c2b9cd7`). Su recibo local se conserva abajo. El workflow posterior al merge y el smoke público están verificados.
 
