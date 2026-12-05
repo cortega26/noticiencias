@@ -4,6 +4,15 @@ Status: Measurement contract. See below for channel availability and reporting e
 Scope: Noticiencias frontend (GA4 `G-BP9KG11S3W`) + newsletter backend (Buttondown)
 Source of truth for events: `src/utils/browser/analytics-events.ts`
 
+**Contract version:** 1.0 — effective 2026-12-05. This version records the
+current event names, parameters and KPI definitions without changing
+instrumentation. Increment the major version when an existing event or KPI
+meaning, window or formula changes; increment the minor version for a new
+event or additive parameter; use a patch for wording that does not change
+measurement. Update this document and the consuming dashboard/report in the
+same change. Record the effective date and migration rule for any changed
+definition; never compare unlike versions as one trend.
+
 This document defines the retention and editorial KPIs of the program and how
 each one is reconstructed from the site's custom events. The newsletter rows
 apply after verified reactivation. The public newsletter page offered RSS with
