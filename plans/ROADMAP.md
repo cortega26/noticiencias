@@ -1,6 +1,6 @@
 # ROADMAP — De los spikes a la operación
 
-> **Estado de ejecución:** el backlog vigente es [`docs/BACKLOG.md`](../docs/BACKLOG.md). Este archivo conserva la guía de waves y la trazabilidad; su función de backlog quedó absorbida allí.
+> **Estado de ejecución (2026-12-05):** el backlog vigente es [`docs/BACKLOG.md`](../docs/BACKLOG.md). Este archivo conserva la guía de waves y la trazabilidad; su función de backlog quedó absorbida allí. Las condiciones STOP de los planes 005/006 y sus estados están en §2, §3 y §5.
 
 > Alcance: los 6 planes de dirección en `plans/` (001–006), planificados
 > contra el commit `8af478b` (2026-09-15) sobre el repo front-end
@@ -69,19 +69,19 @@ Regla: ningún build arranca sin su ADR en `Accepted`.
 
 Orden global recomendado (cruza las Waves por leverage):
 
-| #   | Ítem                                                                         | Tipo       | Estado                                                                                                                                                          |
-| --- | ---------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 003 traffic analytics spike                                                  | spike      | DONE 2026-09-15 (ADR-0011 Proposed)                                                                                                                             |
-| 2   | 001 newsletter backend spike                                                 | spike      | DONE 2026-09-15 (ADR-0009 Proposed)                                                                                                                             |
-| 3   | 002 corrections loop spike                                                   | spike      | DONE (ADR-0010 Accepted 2026-09-17, PR #171)                                                                                                                    |
-| 4   | 006 social graduation spike                                                  | spike      | BLOCKED — premisa invertida (flag `true` desde 2026-09-14, verificado vía API 2026-09-17: 3 plataformas, 3 posts opt-in); va por reframe/auditoría, no ADR-0012 |
-| 5   | 004 series fate spike                                                        | spike      | DONE (SUPERSEDED — 3 series vivas, veredicto en README)                                                                                                         |
-| 6   | 005 recursos library spike                                                   | spike      | TODO                                                                                                                                                            |
-| 7   | ADRs 0009–0011: revisión y `Accepted`/rechazo (+ reframe 006 en vez de 0012) | decisión   | BLOQUEADO por 1–6                                                                                                                                               |
-| 8   | Builds 007 (003-build) y 008 (001-build)                                     | build      | DONE (007 vía PR #176, 008 vía PR #179; ambos 2026-09-16)                                                                                                       |
-| 9   | Primer informe periódico de crecimiento (`transparencia.md:27`)              | entregable | BLOQUEADO por 003-build + 1 período de datos                                                                                                                    |
-| 10  | Notificación a lectores de artículos corregidos (defer de 002)               | entregable | BLOQUEADO por 001-build + 002-build                                                                                                                             |
-| 11  | Feedback de performance social a curaduría (defer de 006)                    | entregable | BLOQUEADO por 003-build + 006-reframe (auditoría)                                                                                                               |
+| #   | Ítem                                                            | Tipo       | Estado                                                                                                     |
+| --- | --------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------- |
+| 1   | 003 traffic analytics spike                                     | spike      | DONE 2026-09-15 (ADR-0011 Proposed)                                                                        |
+| 2   | 001 newsletter backend spike                                    | spike      | DONE 2026-09-15 (ADR-0009 Proposed)                                                                        |
+| 3   | 002 corrections loop spike                                      | spike      | DONE (ADR-0010 Accepted 2026-09-17, PR #171)                                                               |
+| 4   | 006 social graduation spike                                     | spike      | BLOCKED (2026-12-05): STOP condition; publishing already enabled; no graduation spec or operational change |
+| 5   | 004 series fate spike                                           | spike      | DONE (SUPERSEDED — 3 series vivas, veredicto en README)                                                    |
+| 6   | 005 recursos library spike                                      | spike      | BLOCKED (2026-12-05): STOP condition; three recursos pages exist; re-scope before drafting more guides     |
+| 7   | ADRs 0009–0011: revisión y `Accepted`/rechazo                   | decisión   | DONE (0009/0010 Accepted; 0011 superseded in part by 0012); plan 006's active-flag stop remains unresolved |
+| 8   | Builds 007 (003-build) y 008 (001-build)                        | build      | DONE (007 vía PR #176, 008 vía PR #179; ambos 2026-09-16)                                                  |
+| 9   | Primer informe periódico de crecimiento (`transparencia.md:27`) | entregable | BLOQUEADO por 003-build + 1 período de datos                                                               |
+| 10  | Notificación a lectores de artículos corregidos (defer de 002)  | entregable | BLOQUEADO por 001-build + 002-build                                                                        |
+| 11  | Feedback de performance social a curaduría (defer de 006)       | entregable | BLOQUEADO por 003-build + 006-reframe (auditoría)                                                          |
 
 Ítems diferidos heredados de los planes (no perder): guías #4+ y
 traducciones (005), índice público `/correcciones/` (002), elementos
@@ -95,14 +95,14 @@ Un ejecutor marca `DONE` solo cuando la fila de Done criteria de su plan
 está completa. Mantener una fila por plan; no borrar filas, solo avanzar
 el estado.
 
-| Plan | ADR/brief objetivo                                     | Estado                                            | Rama                                   | Commit/PR                                 | Verificado por                                                                              | Fecha cierre |
-| ---- | ------------------------------------------------------ | ------------------------------------------------- | -------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------- | ------------ |
-| 001  | `docs/adr/0009-newsletter-backend.md`                  | DONE                                              | `advisor/001-newsletter-backend-spike` | `714caa9` + PR #169 (revisión/acceptance) | advisor re-run: lint+validate+doc-drift+test:audit(648) OK; alcance 1 archivo; sin secretos | 2026-09-15   |
-| 002  | `docs/adr/0010-correction-policy.md`                   | DONE (Accepted 2026-09-17)                        | `advisor/002-correction-policy-spike`  | PR #171                                   | Codex P1/P2 atendidos                                                                       | 2026-09-17   |
-| 003  | `docs/adr/0011-traffic-analytics.md`                   | DONE                                              | `advisor/003-traffic-analytics-spike`  | `00f0b50` + PR #170 (revisión/acceptance) | advisor re-run: lint+validate+doc-drift+test:audit(648) OK; alcance 1 archivo; sin secretos | 2026-09-15   |
-| 004  | veredicto en `plans/README.md`                         | DONE (SUPERSEDED 2026-09-17)                      | `advisor/004-series-fate-spike`        | PR #172                                   | serie viva verificada (21 posts)                                                            | 2026-09-17   |
-| 005  | `docs/recursos-library-brief.md`                       | TODO                                              | —                                      | —                                         | —                                                                                           | —            |
-| 006  | reframe 006 (auditoría retroactiva en vez de ADR-0012) | BLOCKED (premisa invertida verificada 2026-09-17) | —                                      | —                                         | flag `true` + 3 plataformas + 3 opt-in; falta decisión de reframe                           | —            |
+| Plan | ADR/brief objetivo                    | Estado                        | Rama                                   | Commit/PR                                 | Verificado por                                                                              | Fecha cierre |
+| ---- | ------------------------------------- | ----------------------------- | -------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------- | ------------ |
+| 001  | `docs/adr/0009-newsletter-backend.md` | DONE                          | `advisor/001-newsletter-backend-spike` | `714caa9` + PR #169 (revisión/acceptance) | advisor re-run: lint+validate+doc-drift+test:audit(648) OK; alcance 1 archivo; sin secretos | 2026-09-15   |
+| 002  | `docs/adr/0010-correction-policy.md`  | DONE (Accepted 2026-09-17)    | `advisor/002-correction-policy-spike`  | PR #171                                   | Codex P1/P2 atendidos                                                                       | 2026-09-17   |
+| 003  | `docs/adr/0011-traffic-analytics.md`  | DONE                          | `advisor/003-traffic-analytics-spike`  | `00f0b50` + PR #170 (revisión/acceptance) | advisor re-run: lint+validate+doc-drift+test:audit(648) OK; alcance 1 archivo; sin secretos | 2026-09-15   |
+| 004  | veredicto en `plans/README.md`        | DONE (SUPERSEDED 2026-09-17)  | `advisor/004-series-fate-spike`        | PR #172                                   | serie viva verificada (21 posts)                                                            | 2026-09-17   |
+| 005  | `docs/recursos-library-brief.md`      | BLOCKED (plan STOP condition) | —                                      | —                                         | three recursos pages exist; no new brief or guide drafted under this plan                   | 2026-12-05   |
+| 006  | `docs/adr/0012-social-graduation.md`  | BLOCKED (plan STOP condition) | —                                      | —                                         | live flag active; workflow execution observed; external delivery remains UNKNOWN            | 2026-12-05   |
 
 Estados: TODO | IN PROGRESS (con fecha de inicio) | DONE | BLOCKED (motivo en una línea) | REJECTED (justificación en una línea).
 Salud de la Wave: una Wave está sana si ningún plan lleva >7 días en
@@ -140,17 +140,19 @@ Formato de registro (una línea por eslabón, con enlaces cuando existan):
 
 `- [plan] → spike <rama/commit> → ADR <estado> → build <plan/PR> → deploy <fecha> → verifica <comando>`
 
-| Plan | Hallazgo origen                                                                                                                                     | Spike                | ADR/brief (estado)                 | Build | Deploy/efecto |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- | ---------------------------------- | ----- | ------------- |
-| 001  | Boletín prometido sin backend (`config.yaml:85` vacío; hype-guide promete envío viernes)                                                            | `714caa9` 2026-09-15 | 0009 Proposed (Buttondown)         | —     | —             |
-| 002  | Correcciones prometidas sin salida visible (intake R2 sí, display no)                                                                               | —                    | 0010 Accepted 2026-09-17           | —     | —             |
-| 003  | Cero señal de tráfico; pregunta diferida ADR-0008                                                                                                   | `00f0b50` 2026-09-15 | 0011 Proposed (Cloudflare WA)      | —     | —             |
-| 004  | `/series/` placeholder con 0 posts usando `series:` (SUPERSEDED 2026-09-17: 21 posts en 3 series vivas)                                             | —                    | veredicto SUPERSEDED               | —     | —             |
-| 005  | `/recursos/` con 1 sola página; sección con relleno                                                                                                 | —                    | brief (pendiente)                  | —     | —             |
-| 006  | Publisher piloto con freno (`SOCIAL_PUBLISH_ENABLED` off) y sin observabilidad (premisa invertida 2026-09-17: flag `true`, 3 plataformas, 3 opt-in) | —                    | reframe/auditoría (en vez de 0012) | —     | —             |
+| Plan | Hallazgo origen                                                                                                | Spike                | ADR/brief (estado)                           | Build | Deploy/efecto                                   |
+| ---- | -------------------------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------- | ----- | ----------------------------------------------- |
+| 001  | Boletín prometido sin backend (`config.yaml:85` vacío; hype-guide promete envío viernes)                       | `714caa9` 2026-09-15 | 0009 Proposed (Buttondown)                   | —     | —                                               |
+| 002  | Correcciones prometidas sin salida visible (intake R2 sí, display no)                                          | —                    | 0010 Accepted 2026-09-17                     | —     | —                                               |
+| 003  | Cero señal de tráfico; pregunta diferida ADR-0008                                                              | `00f0b50` 2026-09-15 | 0011 Proposed (Cloudflare WA)                | —     | —                                               |
+| 004  | `/series/` placeholder con 0 posts usando `series:` (SUPERSEDED 2026-09-17: 21 posts en 3 series vivas)        | —                    | veredicto SUPERSEDED                         | —     | —                                               |
+| 005  | As of 2026-09-15, `/recursos/` had one page; three pages now exist.                                            | —                    | STOP condition recorded (BLOCKED 2026-12-05) | —     | no guide or component change                    |
+| 006  | As of 2026-09-17, publishing was already enabled; the live flag remains enabled and delivery proof is unknown. | —                    | STOP condition recorded (BLOCKED 2026-12-05) | —     | no flag, workflow, credential or channel change |
 
-Archivo: al cerrar cada eslabón se completa su celda y nunca se reescribe
-hacia atrás (si un ADR se supersede, se añade fila, no se borra historia).
+La fila inicial conserva el hallazgo original. Los estados BLOCKED aplican
+las condiciones STOP originales; hace falta revisar el alcance antes de
+continuar cualquiera de estos dos planes. No se cambió la bandera; entrega y
+resultados sociales siguen UNKNOWN.
 
 ## §6. Decision log — decisiones y supuestos
 
