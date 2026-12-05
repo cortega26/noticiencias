@@ -47,13 +47,18 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
 
 - **005:** owner direction is to retain only `/recursos/detector-de-hype/`
   and retire the carbon and exoplanet companion guides. The routes and active
-  links are removed by PR #471; library expansion is rejected. A public
-  deployment remains pending because the Pages workflow triggers the active
-  social publisher.
+  links were removed by PR #471; library expansion is rejected. Pages run
+  #683 deployed `ed0ab4a` on 2026-12-05. Public checks confirmed that the home
+  page links only to the retained detector, that route renders, both retired
+  routes render the site's 404 page, and the sitemap lists only the detector
+  under `/recursos/`. Social run #274 completed its read-only dry run with
+  Publish and Reconcile skipped; `SOCIAL_PUBLISH_ENABLED` was restored to
+  `true` afterward.
 - **006:** publishing is already enabled, so the plan's explicit STOP
-  condition applies. No graduation specification or operational change was
-  made. The latest workflow execution step was observed, but provider
-  delivery remains UNKNOWN.
+  condition applies. No graduation specification or lasting publisher change
+  was made. `SOCIAL_PUBLISH_ENABLED` was temporarily disabled only for the
+  Plan 005 Pages deploy, then restored to `true`; provider delivery remains
+  UNKNOWN.
 - **009:** live consent behavior and collection transport were verified, but
   the GA4 Realtime report remained empty after the test. Analytics ingestion
   is therefore BLOCKED/UNKNOWN; account-level diagnosis remains an operator
