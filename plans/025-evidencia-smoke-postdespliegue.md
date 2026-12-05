@@ -1,6 +1,6 @@
 # Plan 025 · Exigir evidencia útil en el smoke postdespliegue
 
-**Estado** TODO · **Prioridad** P1 · **Esfuerzo** M · **Riesgo** medio · **Dependencias** ninguna
+**Estado** DONE (implementado en PR #468; strict-live smoke de producción verificado 2026-12-05) · **Prioridad** P1 · **Esfuerzo** M · **Riesgo** medio · **Dependencias** ninguna
 
 **Base** `e271512f744998e25a1da3175797a25fa6c89f1e` · 2026-11-22 · **Hallazgo** H05
 
