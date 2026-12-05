@@ -1,8 +1,7 @@
 /**
  * Runtime tests for handleReport() — exercises the actual Worker handler
- * with mocked Env bindings (no @cloudflare/vitest-pool-workers needed;
- * Request/Response/crypto are Node 18+ globals and the handler only uses
- * standard Web APIs).
+ * with mocked Env bindings. Request/Response/crypto are standard Web APIs,
+ * and this suite does not depend on Cloudflare-specific bindings.
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -156,6 +155,34 @@ describe('handleReport', () => {
     const res = await handleReport(makeRequest(VALID_PAYLOAD), env);
     expect(res.status).toBe(201);
     expect(fetchSpy).toHaveBeenCalled();
+  });
+
+  it('bounds email delivery with an abort signal and keeps the R2 receipt on timeout', async () => {
+    const r2 = makeFakeR2();
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const env = {
+      ENVIRONMENT: 'test',
+      REPORT_BUCKET: r2 as never,
+      EMAIL_API_KEY: 'key',
+      EMAIL_FROM: 'from@noticiencias.com',
+      EMAIL_TO: 'to@noticiencias.com',
+    } as Env;
+    fetchSpy.mockRejectedValueOnce(new DOMException('The operation timed out', 'TimeoutError'));
+
+    try {
+      const res = await handleReport(makeRequest(VALID_PAYLOAD), env);
+      const json = (await res.json()) as { id: string };
+
+      expect(res.status).toBe(201);
+      expect(json.id).toBeTruthy();
+      expect(r2.objects.size).toBe(1);
+      expect(fetchSpy.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal);
+      expect(errorLog).toHaveBeenCalledWith(
+        expect.stringMatching(/^\[report\] phase=email_delivery failed id=/)
+      );
+    } finally {
+      errorLog.mockRestore();
+    }
   });
 
   it('returns 503 when R2 fails and email is not configured', async () => {

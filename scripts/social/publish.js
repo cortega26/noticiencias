@@ -990,6 +990,7 @@ async function sendReservedCandidate({
   stateStore,
   session,
   bufferClient,
+  blueskyClient,
   fetchManifest,
   originalDigest,
   now,
@@ -999,6 +1000,22 @@ async function sendReservedCandidate({
     collection_id: candidate.collection_id,
     canonical_url: candidate.canonical_url,
   };
+
+  if (platform === 'bluesky') {
+    const entry = candidate._existingEntry;
+    if (
+      resume?.safeBlueskyRetry !== true ||
+      !isPlainObject(entry) ||
+      typeof entry.rkey !== 'string' ||
+      entry.rkey.trim() === '' ||
+      !isPlainObject(entry.frozen_payload)
+    ) {
+      throw new PublishError('INTERNAL', 'Bluesky retry is missing its frozen safe-retry entry');
+    }
+    if (!blueskyClient || typeof blueskyClient.putRecord !== 'function') {
+      throw new PublishError('INTERNAL', 'Bluesky safe retry is missing its putRecord adapter');
+    }
+  }
 
   const reserved = await recordIntent({
     store: stateStore,
@@ -1026,6 +1043,22 @@ async function sendReservedCandidate({
   }
 
   const intentId = reserved.intentId;
+  if (platform === 'bluesky') {
+    const entry = candidate._existingEntry;
+    return finishBlueskySend({
+      candidate,
+      rkey: entry.rkey,
+      record: entry.frozen_payload,
+      intentId,
+      stateStore,
+      session,
+      blueskyClient,
+      fetchManifest,
+      originalDigest,
+      now,
+    });
+  }
+
   const unchanged = await manifestUnchanged({ fetchManifest, originalDigest });
   if (!unchanged) {
     await releaseUnsentReservation({
@@ -1040,6 +1073,16 @@ async function sendReservedCandidate({
       manifestChanged: true,
       row: { social_id: candidate.social_id, platform, result: 'MANIFEST_CHANGED' },
     };
+  }
+
+  if (platform === 'bluesky') {
+    throw new PublishError('INTERNAL', 'Bluesky must never fall through to Buffer create');
+  }
+  if (!BUFFER_PLATFORM_SET.has(platform)) {
+    throw new PublishError(
+      'INTERNAL',
+      `sendReservedCandidate cannot route ${platform} through Buffer`
+    );
   }
 
   const framedPost = post ?? payloadInput.frozenPayload;

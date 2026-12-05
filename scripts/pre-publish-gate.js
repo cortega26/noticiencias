@@ -40,111 +40,126 @@ const CHECKS = [
   { name: 'editorial-fields', script: 'check-editorial-fields.js', label: 'Editorial fields' },
 ];
 
-// ---------------------------------------------------------------------------
-// Run all checks, collect diagnostics
-// ---------------------------------------------------------------------------
-
-const diagnostics = [];
-let hasFailures = false;
-
-for (const check of CHECKS) {
+function runSubprocessCheck(check) {
   const scriptPath = resolve(__dirname, check.script);
+  return spawnSync('node', [scriptPath, '--json'], {
+    cwd: REPO_ROOT,
+    timeout: 30000,
+    encoding: 'utf-8',
+  });
+}
 
-  try {
-    const result = spawnSync('node', [scriptPath, '--json'], {
-      cwd: REPO_ROOT,
-      timeout: 30000,
-      encoding: 'utf-8',
-    });
+export function runPrePublishChecks(checks, { runCheck }) {
+  const diagnostics = [];
+  let hasFailures = false;
 
-    if (result.error) {
-      diagnostics.push({
-        check: check.name,
-        status: 'error',
-        filesCount: 0,
-        errors: [{ file: '', message: `Script error: ${result.error.message}` }],
-      });
-      hasFailures = true;
-      continue;
-    }
-
-    let parsed;
+  for (const check of checks) {
     try {
-      parsed = JSON.parse(result.stdout.trim());
-    } catch {
+      const result = runCheck(check);
+
+      if (result.error) {
+        diagnostics.push({
+          check: check.name,
+          status: 'error',
+          filesCount: 0,
+          errors: [{ file: '', message: `Script error: ${result.error.message}` }],
+        });
+        hasFailures = true;
+        continue;
+      }
+
+      let parsed;
+      const stdout = String(result.stdout ?? '').trim();
+      try {
+        parsed = JSON.parse(stdout);
+      } catch {
+        diagnostics.push({
+          check: check.name,
+          status: 'error',
+          filesCount: 0,
+          errors: [{ file: '', message: `Failed to parse output: ${stdout.slice(0, 200)}` }],
+        });
+        hasFailures = true;
+        continue;
+      }
+
+      diagnostics.push(parsed);
+
+      if (parsed.status === 'fail') {
+        hasFailures = true;
+      }
+    } catch (err) {
       diagnostics.push({
         check: check.name,
         status: 'error',
         filesCount: 0,
-        errors: [{ file: '', message: `Failed to parse output: ${result.stdout.slice(0, 200)}` }],
+        errors: [{ file: '', message: `Unexpected error: ${err.message}` }],
       });
       hasFailures = true;
-      continue;
     }
+  }
 
-    diagnostics.push(parsed);
+  return { diagnostics, hasFailures };
+}
 
-    if (parsed.status === 'fail') {
-      hasFailures = true;
-    }
-  } catch (err) {
-    diagnostics.push({
-      check: check.name,
-      status: 'error',
-      filesCount: 0,
-      errors: [{ file: '', message: `Unexpected error: ${err.message}` }],
-    });
-    hasFailures = true;
+function writeDiagnostics(diagnostics) {
+  // Write aggregated diagnostics for backend notification.
+  const dataDir = resolve(REPO_ROOT, 'data');
+  try {
+    mkdirSync(dataDir, { recursive: true });
+  } catch {
+    // Directory already exists
+  }
+
+  const payloadPath = resolve(dataDir, 'pre-publish-diagnostics.json');
+  writeFileSync(payloadPath, JSON.stringify(diagnostics, null, 2));
+  return payloadPath;
+}
+
+function logCheckResults(diagnostics) {
+  console.log(`\n[pre-publish-gate] Ran ${CHECKS.length} checks:`);
+  for (const d of diagnostics) {
+    const icon = d.status === 'pass' ? '✅' : d.status === 'warning' ? '⚠️' : '❌';
+    const errorCount = d.errors ? d.errors.length : 0;
+    const detail = d.status === 'pass' ? '' : ` (${errorCount} issue(s))`;
+    console.log(`  ${icon} ${d.check}${detail}`);
   }
 }
 
-// ---------------------------------------------------------------------------
-// Write aggregated diagnostics for backend notification
-// ---------------------------------------------------------------------------
-
-const dataDir = resolve(REPO_ROOT, 'data');
-try {
-  mkdirSync(dataDir, { recursive: true });
-} catch {
-  // Directory already exists
-}
-
-const payloadPath = resolve(dataDir, 'pre-publish-diagnostics.json');
-writeFileSync(payloadPath, JSON.stringify(diagnostics, null, 2));
-
-// ---------------------------------------------------------------------------
-// Report
-// ---------------------------------------------------------------------------
-
-console.log(`\n[pre-publish-gate] Ran ${CHECKS.length} checks:`);
-for (const d of diagnostics) {
-  const icon = d.status === 'pass' ? '✅' : d.status === 'warning' ? '⚠️' : '❌';
-  const errorCount = d.errors ? d.errors.length : 0;
-  const detail = d.status === 'pass' ? '' : ` (${errorCount} issue(s))`;
-  console.log(`  ${icon} ${d.check}${detail}`);
-}
-
-if (hasFailures) {
-  console.error(`\n[pre-publish-gate] GATE FAILED — blocking deployment.`);
-  console.error(`[pre-publish-gate] Diagnostics written to: ${payloadPath}`);
-
-  // Notify backend if webhook URL is configured
+function notifyBackend(payloadPath) {
   const webhookUrl = process.env.BACKEND_WEBHOOK_URL;
-  if (webhookUrl) {
-    console.log(`[pre-publish-gate] Notifying backend at ${webhookUrl}...`);
-    spawnSync(
-      'node',
-      [resolve(__dirname, 'backend-notify.js'), '--status=fail', `--payload-file=${payloadPath}`],
-      {
-        cwd: REPO_ROOT,
-        timeout: 15000,
-        encoding: 'utf-8',
-        stdio: 'inherit',
-      }
-    );
-  }
+  if (!webhookUrl) return;
 
-  process.exit(1);
+  console.log(`[pre-publish-gate] Notifying backend at ${webhookUrl}...`);
+  spawnSync(
+    'node',
+    [resolve(__dirname, 'backend-notify.js'), '--status=fail', `--payload-file=${payloadPath}`],
+    {
+      cwd: REPO_ROOT,
+      timeout: 15000,
+      encoding: 'utf-8',
+      stdio: 'inherit',
+    }
+  );
 }
 
-console.log(`\n[pre-publish-gate] ALL CHECKS PASSED — proceeding to build.`);
+function main() {
+  const { diagnostics, hasFailures } = runPrePublishChecks(CHECKS, {
+    runCheck: runSubprocessCheck,
+  });
+  const payloadPath = writeDiagnostics(diagnostics);
+  logCheckResults(diagnostics);
+
+  if (hasFailures) {
+    console.error(`\n[pre-publish-gate] GATE FAILED — blocking deployment.`);
+    console.error(`[pre-publish-gate] Diagnostics written to: ${payloadPath}`);
+    notifyBackend(payloadPath);
+    process.exit(1);
+  }
+
+  console.log(`\n[pre-publish-gate] ALL CHECKS PASSED — proceeding to build.`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main();
+}

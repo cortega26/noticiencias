@@ -43,9 +43,11 @@ Plan 112 closed the reconcile-dispatch gap and wrote this page.
 
 Provider code (`scripts/social/providers/bluesky.js`) is implemented and
 tested, but no account exists: `BLUESKY_DID` / `BLUESKY_PDS_URL` /
-`BLUESKY_APP_PASSWORD` are unset. Activating = set the three vars,
-run `doctor`, dispatch `dry-run`, then enable per-platform via
-`SOCIAL_PLATFORMS`. No code change needed.
+`BLUESKY_APP_PASSWORD` are unset. Activation requires those account values,
+a successful `doctor`, and a reviewed read-only `dry-run`. To allow sends,
+`SOCIAL_PLATFORMS` must include `bluesky` and the `SOCIAL_PUBLISH_ENABLED`
+repository variable must be `'true'`; credentials alone do not enable the
+publish job. No code change needed.
 
 ## Names only (values live in CI secrets/vars, never in repo)
 

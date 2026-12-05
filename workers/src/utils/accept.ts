@@ -80,7 +80,7 @@ export function prefersMarkdown(acceptHeader: string | null): boolean {
   if (entries.length === 0) return false;
 
   const markdown = matchQuality(entries, 'text', 'markdown');
-  if (markdown.specificity < 1) return false;
+  if (markdown.specificity < 1 || markdown.q <= 0) return false;
 
   const html = matchQuality(entries, 'text', 'html');
   return markdown.q >= html.q;

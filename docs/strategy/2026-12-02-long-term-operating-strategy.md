@@ -54,7 +54,7 @@ Connect discovery to a second useful action: a related article, an evidence page
 
 ## 4. Audience, revenue, and efficiency scorecard
 
-Keep **Returning Engaged Readers over 28 days (RER28)** as the north star. Use the definitions and consent limits in [Editorial Metrics](../EDITORIAL_METRICS.md); do not create a parallel definition in an agent prompt or dashboard.
+Keep **Returning Engaged Readers over 28 days (RER28)** as the north star. Use the [versioned RER28 calculation and consent limits](../EDITORIAL_METRICS.md#3a-returning-engaged-readers-over-28-days-rer28-v1) for scorecards, agent instructions, and dashboards.
 
 | Outcome                 | Measures                                                                                                                                                        | Decision use                                                                                       |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |

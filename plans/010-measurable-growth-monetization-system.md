@@ -38,7 +38,7 @@ Supporting scorecard:
 - revenue
 - efficiency
 
-AdSense is an immediate **controlled monetization experiment**, never a presumed Google News/Search ranking advantage.
+AdSense is a **controlled monetization experiment** after the readiness and account gates are met. Baseline measurement can proceed while editorial readiness work continues.
 
 ## Step 0 — Recon + baseline
 
@@ -57,7 +57,7 @@ Unknown values remain unknown.
 
 Design the smallest additive analytics contract required to measure:
 
-- RER28
+- [RER28 v1](../docs/EDITORIAL_METRICS.md#3a-returning-engaged-readers-over-28-days-rer28-v1), including export feasibility and event coverage
 - second-article rate
 - article 50/90 completion
 - primary-source clicks

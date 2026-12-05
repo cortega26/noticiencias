@@ -55,5 +55,8 @@ data/*.db-shm
 .astro/
 dist-consent/
 
+# ub-mode local metrics (crapper / dryer)
+.metrics/
+
 # per-article analytics dataset (#233, #234); regenerate with npm run analytics:dataset
 data/analytics/

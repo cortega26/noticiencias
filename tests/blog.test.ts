@@ -339,7 +339,7 @@ describe('getStaticPathsBlogTag', () => {
   it('paginates every tag with its posts and related topics', async () => {
     const { getStaticPathsBlogTag, getCollectionMock } = await loadBlog();
     getCollectionMock.mockResolvedValue([
-      entry({ id: 'tag-uno.md', tags: ['Salud', 'Inteligencia Artificial'] }),
+      entry({ id: 'tag-uno.md', tags: ['Salud', 'Salud', 'Inteligencia Artificial'] }),
       entry({
         id: 'tag-dos.md',
         date: new Date('2026-02-01T00:00:00Z'),

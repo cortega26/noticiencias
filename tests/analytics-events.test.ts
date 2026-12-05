@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ARTICLE_READ_EVENTS,
   externalHost,
+  isImpressionVisible,
   readProgress,
   trackEvent,
 } from '../src/utils/browser/analytics-events';
@@ -82,5 +83,33 @@ describe('readProgress', () => {
   it('crosses the 90% threshold exactly at nine tenths read', () => {
     expect(readProgress({ top: 99, height: 1000 }, 1000)).toBeGreaterThanOrEqual(0.9);
     expect(readProgress({ top: 101, height: 1000 }, 1000)).toBeLessThan(0.9);
+  });
+});
+
+describe('isImpressionVisible', () => {
+  it('rejects an empty element', () => {
+    expect(isImpressionVisible({ top: 0, bottom: 0, height: 0 }, 800)).toBe(false);
+  });
+
+  it('rejects a zero-height viewport', () => {
+    expect(isImpressionVisible({ top: 0, bottom: 100, height: 100 }, 0)).toBe(false);
+  });
+
+  it.each([
+    { name: 'above', rect: { top: -200, bottom: -100, height: 100 } },
+    { name: 'below', rect: { top: 900, bottom: 1000, height: 100 } },
+  ])('rejects an element completely $name the viewport', ({ rect }) => {
+    expect(isImpressionVisible(rect, 800)).toBe(false);
+  });
+
+  it('uses half of a normal element as the impression threshold', () => {
+    expect(isImpressionVisible({ top: 760, bottom: 860, height: 100 }, 800)).toBe(false);
+    expect(isImpressionVisible({ top: 750, bottom: 850, height: 100 }, 800)).toBe(true);
+    expect(isImpressionVisible({ top: 740, bottom: 840, height: 100 }, 800)).toBe(true);
+  });
+
+  it('uses half of the viewport for an element taller than a mobile viewport', () => {
+    expect(isImpressionVisible({ top: 0, bottom: 1800, height: 1800 }, 800)).toBe(true);
+    expect(isImpressionVisible({ top: 500, bottom: 2300, height: 1800 }, 800)).toBe(false);
   });
 });

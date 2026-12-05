@@ -47,6 +47,18 @@ describe('prefersMarkdown (RFC 9110 Accept negotiation)', () => {
     expect(prefersMarkdown('text/markdown;q=0, text/html')).toBe(false);
   });
 
+  it('returns false when markdown is explicitly unacceptable without an html fallback', () => {
+    expect(prefersMarkdown('text/markdown;q=0')).toBe(false);
+  });
+
+  it('returns false when an exact zero-weighted markdown entry is paired with a zero wildcard', () => {
+    expect(prefersMarkdown('text/markdown;q=0, */*;q=0')).toBe(false);
+  });
+
+  it('returns false when text/* is explicitly unacceptable', () => {
+    expect(prefersMarkdown('text/*;q=0')).toBe(false);
+  });
+
   it('treats a malformed q-value as the default weight of 1', () => {
     expect(prefersMarkdown('text/markdown;q=not-a-number')).toBe(true);
   });
