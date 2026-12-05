@@ -298,7 +298,7 @@ Manual verification required for visual or interaction changes:
 - No broken images
 - No broken canonical metadata
 
-Note: root lint/typecheck exclude `workers/` (see `eslint.config.mjs`); from `workers/`, run `npm run typecheck` and `npm run test:coverage` for worker checks.
+Note: root lint/typecheck exclude `workers/` (see `eslint.config.mjs`); from `workers/`, run `npm run typecheck` and `npm run test:coverage` for worker checks. Advisory `ub-mode` diagnostics (`npm run crapper`, `npm run dryer`) may be run locally against `src/`; Sections 4, 6, and 9 override `ub-mode` on preferring local test helpers / small local duplication over premature abstractions and requiring passing gates + explicit approval before committing or pushing.
 
 ## 8) Review Checklist
 

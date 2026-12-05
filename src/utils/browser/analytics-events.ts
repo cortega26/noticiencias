@@ -72,3 +72,20 @@ export function readProgress(
   if (rect.height <= 0) return 0;
   return (viewportHeight - rect.top) / rect.height;
 }
+
+/**
+ * True when an element meets the 50% visibility threshold for impression
+ * tracking. For blocks taller than the viewport, compare visible pixels with
+ * half of the viewport so the threshold remains reachable on mobile.
+ */
+export function isImpressionVisible(
+  rect: { top: number; bottom: number; height: number },
+  viewportHeight: number,
+  threshold = 0.5
+): boolean {
+  if (rect.height <= 0 || viewportHeight <= 0) return false;
+  const visiblePx = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+  if (visiblePx <= 0) return false;
+  const denominator = Math.min(rect.height, viewportHeight);
+  return visiblePx / denominator >= threshold;
+}

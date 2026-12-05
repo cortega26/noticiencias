@@ -29,15 +29,15 @@ Los pasos 1 a 4 son independientes y se pueden hacer en cualquier orden.
 ## 2. Retención y eventos (en GA4)
 
 - **Retención**: Administrar → Configuración de datos → Retención de datos → **14 meses**. El valor por defecto son 2 meses y **el cambio no es retroactivo**, así que hazlo antes de que se acumule tráfico. El texto de privacidad ya declara 14 meses.
-- **Evento clave**: cuando llegue el primer `newsletter_submit` (puede tardar horas en aparecer), márcalo en Administrar → Eventos como evento clave. Recuerda que cuenta envíos del formulario, no suscripciones confirmadas: Buttondown usa doble confirmación.
+- **Evento clave**: marca `newsletter_submit` solo si el formulario del boletín vuelve a habilitarse y la métrica sigue siendo útil. Hoy `/newsletter/` ofrece enlaces RSS y no tiene formulario; cuando se reactive, el evento representará el envío del formulario, no una suscripción confirmada (Buttondown usa doble confirmación).
 - **Dimensiones personalizadas** (ámbito _Evento_), para verlas en informes: `link_domain`, `results_count`, `form_id`, `article_path`, `target_path`, `related_kind`, `series_slug`, `topic_slug`, `category_slug`, `network`, `position`, `error_type`. Las búsquedas no envían texto libre a GA4; cualquier dimensión personalizada `search_term` antigua debe dejar de utilizarse. La definición de KPIs y el embudo están en `docs/EDITORIAL_METRICS.md`.
 
 ## 3. Search Console
 
-1. Agrega una propiedad de **prefijo de URL** `https://noticiencias.com/` y elige verificar con la **etiqueta HTML**.
-2. Copia solo el valor de `content="…"` de la etiqueta `<meta name="google-site-verification">`.
-3. Ese valor va en `googleSiteVerificationId` de `src/config.yaml`. El componente `SiteVerification.astro` ya emite la etiqueta.
-4. Tras el deploy, pulsa **Verificar**. Después enlaza la propiedad con GA4 (GA4 → Administrar → Enlaces de productos → Search Console).
+1. Puedes usar una propiedad de **Dominio** verificada por DNS o una de **prefijo de URL** `https://noticiencias.com/` verificada con la **etiqueta HTML**. La propiedad de dominio documentada arriba no necesita la etiqueta.
+2. Para la propiedad de prefijo de URL, copia solo el valor de `content="…"` de la etiqueta `<meta name="google-site-verification">`.
+3. Ese valor va en `googleSiteVerificationId` de `src/config.yaml`; `SiteVerification.astro` emite la etiqueta. La propiedad de Dominio verificada por DNS no usa este campo.
+4. Tras verificar, enlaza la propiedad con GA4 (GA4 → Administrar → Enlaces de productos → Search Console).
 
 Es la fuente de impresiones y clics de Google Search y de Discover; conviene hacerla primero porque tarda días en acumular datos.
 
@@ -90,5 +90,5 @@ Antes de mergear, comprueba que el texto de `src/pages/privacidad.md` y `src/pag
 2. En una ventana privada, abre el sitio: debe aparecer el aviso y **no debe existir** ninguna cookie `_ga` (DevTools → Application → Cookies).
 3. Pulsa **Aceptar**: aparecen `_ga` y `_ga_<ID>`. Pulsa "Preferencias de privacidad" en el pie y **Rechazar**: no se envían más actualizaciones de consentimiento a `granted`.
 4. GA4 → **Informes → Tiempo real**: tu visita aparece. Los tests automáticos usan un `gtag.js` simulado y no pueden comprobar esto.
-5. En **Explorar** o **DebugView**, dispara un envío del boletín, un clic a una fuente, un scroll y una búsqueda, y confirma `newsletter_submit`, `primary_source_click` (o `outbound_source_click`), `article_50`/`article_90` y `search`.
+5. En **Explorar** o **DebugView**, comprueba un envío de boletín solo cuando el formulario esté reactivado; en ese caso `newsletter_submit` indica intención, no confirmación. Comprueba también un clic a una fuente, un scroll y una búsqueda: `primary_source_click` (o `outbound_source_click`), `article_50`/`article_90` y `search`.
 6. Cloudflare → Web Analytics: aparece tráfico en las siguientes horas.

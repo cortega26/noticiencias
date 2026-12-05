@@ -47,6 +47,7 @@ const __dirname = path.dirname(__filename);
  *   logger?: DeployCheckLogger;
  *   timeoutMs?: number;
  *   userAgent?: string;
+ *   requireImageResponse?: boolean;
  *   deletedRoutes?: Array<{ path: string; reason?: string; file_name?: string }>;
  * }} DeployCheckOptions
  */
@@ -215,6 +216,21 @@ function buildFailureSummary(result) {
   }
 
   return `${result.transport} ${formatStatus(result.status)}${suffix}`;
+}
+
+function verifyImageResponse(result, url) {
+  const contentType = headerValuesToString(result.headers['content-type'])
+    .split(';', 1)[0]
+    .trim()
+    .toLowerCase();
+  if (!contentType.startsWith('image/')) {
+    throw new Error(
+      `Article hero verification failed: ${url} returned non-image Content-Type ${contentType || 'missing'}.`
+    );
+  }
+  if (result.body.length === 0) {
+    throw new Error(`Article hero verification failed: ${url} returned an empty body.`);
+  }
 }
 
 /**
@@ -397,6 +413,7 @@ export async function probeUrl(
     logger = createLogger(),
     timeoutMs = 15000,
     userAgent = DEFAULT_USER_AGENT,
+    requireImageResponse = false,
   } = {}
 ) {
   const normalizedMode = normalizeMode(mode);
@@ -416,6 +433,7 @@ export async function probeUrl(
     const fetchClassification = classifyHttpResult(fetchResult);
 
     if (fetchClassification === 'ok') {
+      if (requireImageResponse) verifyImageResponse(fetchResult, url);
       logger.info(
         `${GREEN}[PASS] ${url} reachable via fetch (${formatStatus(fetchResult.status)})${RESET}`
       );
@@ -431,6 +449,7 @@ export async function probeUrl(
       const curlClassification = classifyHttpResult(curlResult);
 
       if (curlClassification === 'ok') {
+        if (requireImageResponse) verifyImageResponse(curlResult, url);
         logger.info(
           `${GREEN}[PASS] ${url} reachable via curl fallback (${formatStatus(curlResult.status)})${RESET}`
         );
@@ -701,33 +720,6 @@ export function verifyPageWeight(html, url, { maxBytes = 500 * 1024 } = {}) {
 }
 
 /**
- * Verifies search index has coverage across categories.
- * Accepts search artifact store entries (or the legacy per-post array).
- * @param {Array<{ categories?: string[] }>} json
- */
-export function verifySearchCategoryCoverage(json) {
-  if (!Array.isArray(json) || json.length === 0) return { ok: true };
-
-  const categories = new Set();
-  for (const item of json) {
-    if (item && Array.isArray(item.categories)) {
-      for (const c of item.categories) {
-        categories.add(c);
-      }
-    }
-  }
-
-  if (categories.size === 0) {
-    return {
-      categoryCount: 0,
-      warning: 'Search index has no categories — category coverage missing.',
-    };
-  }
-
-  return { categoryCount: categories.size };
-}
-
-/**
  * @param {Record<string, string | string[]>} headers
  * @param {{ targetUrl: string }} options
  */
@@ -830,6 +822,14 @@ async function verifyDeletedRouteUnavailable(
   const normalizedMode = normalizeMode(mode);
   const routeUrl = new URL(routePath, targetUrl).toString();
   let lastBlockedWarning = null;
+  let lastFailure = null;
+
+  const isUnavailableStatus = (status) => status === 404 || status === 410;
+  const logUnavailable = (result) => {
+    logger.info(
+      `${GREEN}[PASS] Deleted route unavailable: ${routePath} (${formatStatus(result.status)})${RESET}`
+    );
+  };
 
   for (let attemptIndex = 0; attemptIndex < retryDelaysMs.length; attemptIndex += 1) {
     const delayMs = retryDelaysMs[attemptIndex];
@@ -839,6 +839,11 @@ async function verifyDeletedRouteUnavailable(
 
     const fetchResult = await fetchText(routeUrl, { fetchImpl, timeoutMs, userAgent });
     const fetchClassification = classifyHttpResult(fetchResult);
+
+    if (isUnavailableStatus(fetchResult.status)) {
+      logUnavailable(fetchResult);
+      return;
+    }
 
     if (fetchClassification === 'ok') {
       throw new Error(
@@ -850,6 +855,11 @@ async function verifyDeletedRouteUnavailable(
       const curlResult = await runCurlFallback(routeUrl, { curlRunner, timeoutMs, userAgent });
       const curlClassification = classifyHttpResult(curlResult);
 
+      if (isUnavailableStatus(curlResult.status)) {
+        logUnavailable(curlResult);
+        return;
+      }
+
       if (curlClassification === 'ok') {
         throw new Error(
           `Deleted route still resolves successfully via curl fallback: ${routePath} (${formatStatus(curlResult.status)})`
@@ -858,28 +868,35 @@ async function verifyDeletedRouteUnavailable(
 
       if (curlClassification === 'edge-blocked') {
         lastBlockedWarning = `Edge access to deleted route ${routePath} remained blocked (${buildFailureSummary(curlResult)}).`;
+        lastFailure = null;
         continue;
       }
 
-      logger.info(
-        `${GREEN}[PASS] Deleted route unavailable: ${routePath} (${formatStatus(curlResult.status)})${RESET}`
+      lastBlockedWarning = null;
+      lastFailure = curlResult;
+      if (curlClassification === 'transient') continue;
+      throw new Error(
+        `Failed to verify deleted route: ${routePath} (${buildFailureSummary(curlResult)})`
       );
-      return;
     }
 
-    if (fetchClassification === 'transient') {
-      continue;
-    }
-
-    logger.info(
-      `${GREEN}[PASS] Deleted route unavailable: ${routePath} (${formatStatus(fetchResult.status)})${RESET}`
+    lastBlockedWarning = null;
+    lastFailure = fetchResult;
+    if (fetchClassification === 'transient') continue;
+    throw new Error(
+      `Failed to verify deleted route: ${routePath} (${buildFailureSummary(fetchResult)})`
     );
-    return;
   }
 
   if (lastBlockedWarning && normalizedMode === 'hybrid') {
     logger.warn(`${YELLOW}[WARN] ${lastBlockedWarning}${RESET}`);
     return lastBlockedWarning;
+  }
+
+  if (lastFailure) {
+    throw new Error(
+      `Failed to verify deleted route: ${routePath} (${buildFailureSummary(lastFailure)})`
+    );
   }
 
   throw new Error(`Failed to verify deleted route: ${routePath}`);
@@ -981,6 +998,7 @@ export async function runPostDeployCheck(
           logger,
           timeoutMs,
           userAgent,
+          requireImageResponse: true,
         });
 
         if (heroImageProbe.outcome === 'warning') {
@@ -1044,16 +1062,6 @@ export async function runPostDeployCheck(
 
     const searchResult = verifySearchJson(json);
     logger.info(`${GREEN}[PASS] Search Index OK (${searchResult.itemCount} items)${RESET}`);
-
-    try {
-      const coverage = verifySearchCategoryCoverage(Object.values(json.store));
-      logger.info(
-        `${GREEN}[PASS] Category Coverage OK (${coverage.categoryCount} categories)${RESET}`
-      );
-    } catch (err) {
-      warnings.push({ url: searchUrl, message: err.message });
-      logger.warn(`${YELLOW}[WARN] ${err.message}${RESET}`);
-    }
   }
 
   const rssUrl = new URL('/rss.xml', targetUrl).toString();

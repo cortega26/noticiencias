@@ -146,5 +146,9 @@ compatibility with the full build and tests when updating it. Keep overrides
 under review: a historical override can prevent a patched transitive update.
 See [the security record](docs/audits/2026-10-25-security-quality.md).
 
+Worker tests use `@cloudflare/vitest-plugin` with Vitest 4.1.12. The Worker
+package declares TypeScript 5.9 and uses Istanbul coverage; keep its compiler
+aligned with the root TypeScript minor version.
+
 Content Guard runs `npm audit --include=dev --audit-level=low` for both the root and workers,
 including development dependencies. Audit failures block the workflow.

@@ -21,7 +21,7 @@ let indexPromise: Promise<SearchIndex> | null = null;
 /** Loads the static index once, shared by the header and /buscar/ page. */
 async function fetchIndex(): Promise<SearchIndex> {
   const response = await fetch(`/search.json?v=${SEARCH_ARTIFACT_VERSION}`, {
-    cache: 'force-cache',
+    cache: 'no-cache',
   });
 
   if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);

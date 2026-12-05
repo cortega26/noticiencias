@@ -14,6 +14,8 @@ import { checkRateLimit, resolveClientIp } from '../utils/rateLimit';
 // stream read (a spoofed/missing Content-Length can't bypass this).
 const MAX_BODY_BYTES = 20_000;
 
+const EMAIL_FETCH_TIMEOUT_MS = 5_000;
+
 // Idempotency window: a client retry (double submit, network retry) within
 // this many seconds gets back the original report's id instead of creating
 // a second record.
@@ -231,6 +233,7 @@ async function sendEmail(env: Env, body: string): Promise<void> {
   // Replace with SendGrid, Mailgun, Resend, or your preferred provider.
   const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
     method: 'POST',
+    signal: AbortSignal.timeout(EMAIL_FETCH_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${env.EMAIL_API_KEY}`,
       'Content-Type': 'application/json',

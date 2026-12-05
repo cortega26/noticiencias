@@ -2,7 +2,18 @@
 
 **Posicionamiento:** ciencia con evidencia en español claro. Primeros portafolios: clima/ecología y espacio. Una unidad editorial sustantiva por semana: reparación o avance de guía; una pieza breve adicional solo si cabe sin reducir revisión. Sin presupuesto nuevo, campañas pagadas, envíos ni publicaciones sociales automáticas.
 
-## Mapa inicial de oportunidades
+## Estado de la medición al 2026-12-03
+
+| Fuente               | Evidencia y alcance                                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Noticiencias público | GET de [Boletín](https://noticiencias.com/newsletter/) y [ads.txt](https://noticiencias.com/ads.txt) devuelven HTTP 200. El boletín ofrece RSS y carece de formulario de suscripción. El archivo incluye la entrada de Google esperada.       |
+| Search Console y GA4 | **UNKNOWN** para las cifras actuales. El conector no devolvió propiedades accesibles durante esta revisión. Las cifras de octubre y noviembre conservan sus respectivos periodos históricos.                                                  |
+| AdSense y cobros     | **UNKNOWN** para estado actual de la cuenta, último rastreo del archivo e ingresos. El GET solo acredita disponibilidad pública del archivo.                                                                                                  |
+| Portadas             | El [registro visual](../../VISUAL_QUALITY_LOG.md) documenta la comprobación pública de los dos lotes de renovación. La aprobación visual, la revisión científica independiente y los términos de uso comercial requieren su propia evidencia. |
+
+Con cada actualización registrar fuente, ventana, fecha de extracción y cobertura. Usar **UNKNOWN** para cifras sin evidencia vigente. En el seguimiento semanal, anotar la fuente que falta y la decisión que depende de ella. Para RER28 usar el [contrato de métricas](../../EDITORIAL_METRICS.md#3a-returning-engaged-readers-over-28-days-rer28-v1).
+
+## Mapa inicial de oportunidades (histórico)
 
 El snapshot aportado por la investigación del plan cubre 22-sep→19-oct: 22 clics, 169 impresiones, 18 clics de marca visibles. Esta rama no volvió a consultar GSC ni cuenta con una exportación de consultas; los 4 clics restantes **no se clasifican automáticamente como no-marca**. Consultas omitidas/anónimas deben quedar separadas. No se inventan volúmenes de demanda.
 
@@ -47,7 +58,7 @@ Ventana GSC: 28 d asentados, mismo desfase de cierre cada semana; GA 4: 7/28 d c
 | Clics de marca visibles / no clasificados      | Dos conteos separados                                                    | UNKNOWN   | No restar marca del total y llamar al resto no-marca                            |
 | Segunda lectura                                | Sesiones consentidas con ≥2 artículos distintos                          | UNKNOWN   | Eventos disponibles y denominador; si no existe medición, UNKNOWN               |
 | Clics a fuentes                                | Eventos consentidos de enlaces externos de evidencia                     | UNKNOWN   | No equiparar a lectura de fuente ni contabilizar sin instrumentación verificada |
-| Lectores recurrentes comprometidos             | Definición GA 4 usada, sesiones consentidas                              | UNKNOWN   | No representa visitantes que rechazaron analítica                               |
+| Lectores recurrentes comprometidos             | RER28 v1 del contrato de métricas, sesiones consentidas                  | UNKNOWN   | No representa visitantes que rechazaron analítica                               |
 | Referidos y enlaces ganados                    | Sesiones referidas y nuevos enlaces verificados, separados               | UNKNOWN   | No sumar tráfico directo como referido                                          |
 | Estado técnico/indexación                      | URLs revisadas y fallos concretos                                        | UNKNOWN   | No es umbral de aprobación AdSense                                              |
 | Suscripciones confirmadas                      | Solo tras reactivación verificada del boletín                            | NO APLICA | Formularios ocultos mientras destino/confirmación no se prueben                 |

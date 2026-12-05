@@ -2,6 +2,7 @@
   import {
     ARTICLE_READ_EVENTS,
     externalHost,
+    isImpressionVisible,
     readProgress,
     trackEvent,
   } from '~/utils/browser/analytics-events';
@@ -87,10 +88,7 @@
       .querySelectorAll<HTMLFormElement>('[data-newsletter-form]:not([data-newsletter-seen])')
       .forEach((form) => {
         const rect = form.getBoundingClientRect();
-        if (rect.height <= 0) return;
-        const visible =
-          (Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)) / rect.height;
-        if (visible < 0.5) return;
+        if (!isImpressionVisible(rect, window.innerHeight)) return;
         form.dataset.newsletterSeen = 'true';
         trackEvent('newsletter_impression', {
           form_id: form.getAttribute('data-newsletter-form-id') ?? '',
@@ -104,10 +102,7 @@
     );
     if (!block) return;
     const rect = block.getBoundingClientRect();
-    if (rect.height <= 0) return;
-    const visible =
-      (Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)) / rect.height;
-    if (visible < 0.5) return;
+    if (!isImpressionVisible(rect, window.innerHeight)) return;
     block.dataset.relatedSeen = 'true';
     trackEvent('related_impression', {
       related_kind: block.getAttribute('data-analytics-related') ?? '',
@@ -129,6 +124,17 @@
       email?.addEventListener('input', onStart, { once: true });
     });
 
+    const hasPendingImpressions = () =>
+      Boolean(
+        document.querySelector(
+          '[data-newsletter-form]:not([data-newsletter-seen]), [data-analytics-related]:not([data-related-seen])'
+        )
+      );
+
+    checkNewsletterImpressions();
+    checkRelatedImpression();
+    if (!hasPendingImpressions()) return;
+
     // Visibility is checked on scroll (no IntersectionObserver): the lifecycle
     // suite guards observer count per page swap, and a handful of forms does
     // not need one. A form already visible on load still counts.
@@ -140,13 +146,14 @@
         queued = false;
         checkNewsletterImpressions();
         checkRelatedImpression();
+        if (!hasPendingImpressions()) {
+          stopImpressions?.();
+          stopImpressions = null;
+        }
       });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     stopImpressions = () => window.removeEventListener('scroll', onScroll);
-
-    checkNewsletterImpressions();
-    checkRelatedImpression();
   };
 
   const onPageLoad = () => {
@@ -238,5 +245,4 @@
   });
 
   document.addEventListener('astro:page-load', onPageLoad);
-  onPageLoad();
 </script>
