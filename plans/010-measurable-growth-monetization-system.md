@@ -12,7 +12,7 @@
 - **Added:** 2026-10-03 from owner-approved strategy discussion
 - **Origin:** moved 2026-10-04 from the portfolio control plane (`advisor-plans/008`) per its DEC-013 (product decisions live in the owning repository); the control plane keeps only a pointer.
 
-**Strategy alignment (2026-12-02):** the new long-term strategy consolidates the owner's content, revenue, and autonomy goals. This plan remains **TODO**: the external plan-006 evidence and current metric baseline still need reconciliation. The strategy update does not mark any plan-010 deliverable complete.
+**Status (2026-12-05): DONE as an operating design.** The current strategy and plan-006 evidence were reconciled in [`docs/strategy/2026-12-05-measurable-growth-operating-system.md`](../docs/strategy/2026-12-05-measurable-growth-operating-system.md). The dated baseline preserves unavailable analytics, revenue and delivery values as UNKNOWN; the versioned metric contract and the quality, experiment, capacity and review deliverables are documented. No experiment, account change, spend or publication was authorized. Future implementation plans require separate selection.
 
 ## Objective
 

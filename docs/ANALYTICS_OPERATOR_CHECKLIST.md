@@ -1,94 +1,90 @@
-# Medición: checklist del operador (plan 009, fase 2)
+# Analytics operator checklist
 
-> **Estado (2026-09-18):** los pasos 1 a 4 y 6 están hechos. La propiedad GA4 es `G-BP9KG11S3W` (retención de 14 meses, Google Signals apagado), el token del beacon de Cloudflare está registrado (modo _JS snippet_ manual), Search Console ya tenía una propiedad de **dominio** verificada (por eso `googleSiteVerificationId` sigue vacío: no hace falta la etiqueta HTML) y el texto legal fue confirmado. Queda el paso 5 (opcional) y la **verificación posterior al deploy** de la sección 7. Lo que sigue abajo se conserva como referencia.
+Status snapshot: 2026-12-05. The front-end measurement code is configured
+and deployed. This checklist separates code delivery, consent behavior,
+provider transport and report ingestion; one does not prove the next.
 
-Todo el código de medición ya está en `main` y **apagado**. Encenderlo requiere tres valores que solo salen de tus cuentas, más cuatro decisiones o ajustes. Este documento es el orden exacto. Contexto y decisiones: `docs/adr/0012-ga4-consent-mode.md` y `plans/009-analytics-ga4-consent.md`.
+## Current evidence
 
-## Orden recomendado
+| Area              | Verified                                                                                                                                                                                                                                                    | Still unknown or pending                                                                                                                                                                                                                        |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GA4 configuration | The configured Measurement ID matches the `Noticiencias` web stream for `https://noticiencias.com`. `googleSiteVerificationId` is blank by design because the verified Search Console property is domain-scoped.                                            | Search Console is not linked to this GA4 property; the GA4 home page recommended linking it on 2026-12-05. No Search/Discover report was read in this check.                                                                                    |
+| Consent behavior  | On the live site, a fresh browser context had no `_ga` cookies before a choice. Accept stored `granted`, created GA cookies, and a collection request returned HTTP 204. Reject stored `denied`; after reload the bootstrap queued only the denied default. | A cookie created after acceptance remained in that browser context after the later rejection. The test verified denied state and subsequent denied-mode collection, not cookie deletion. Do not describe rejection as erasing existing cookies. |
+| GA4 reports       | The live GA4 Realtime report showed 0 active users and no events after the browser automation test.                                                                                                                                                         | Report ingestion is **not verified**. The test browser is automated; the HTTP 204 only proves endpoint transport, not that GA4 records or reports the event. Cause remains unknown.                                                             |
+| GA4 settings      | The stream ID matched the front-end ID. The data-filters screen showed no filter rows during this check.                                                                                                                                                    | Effective event retention, Google Signals setting, and the Realtime report after a normal consented visit remain unverified.                                                                                                                    |
+| Cloudflare        | The Cloudflare beacon is configured and the public page requests it.                                                                                                                                                                                        | Cloudflare zone Analytics is not the Cloudflare Web Analytics product report and is not an audience substitute. Web Analytics ingestion remains unverified.                                                                                     |
+| Newsletter        | The public route offers RSS and the archive; the newsletter endpoint is empty and signup forms are disabled.                                                                                                                                                | Subscriber count and email delivery are unknown, not zero.                                                                                                                                                                                      |
 
-| #   | Tarea                       | Dónde                            | Resultado                          |
-| --- | --------------------------- | -------------------------------- | ---------------------------------- |
-| 1   | Crear la propiedad GA4      | analytics.google.com             | Measurement ID `G-XXXXXXXXXX`      |
-| 2   | Ajustar retención y eventos | GA4 → Administrar                | Retención 14 meses, evento clave   |
-| 3   | Verificar Search Console    | search.google.com/search-console | Valor de verificación              |
-| 4   | Obtener el token del beacon | Workflow o panel de Cloudflare   | Token de Web Analytics             |
-| 5   | Regla de headers en el edge | Cloudflare → Rules               | CSP como header real (opcional)    |
-| 6   | Confirmar la postura legal  | Tú                               | Visto bueno para publicar el texto |
-| 7   | Encender                    | PR de la fase 2                  | Medición activa                    |
+Consent test scope: one page view on the public site, no search query or form
+submission. The live result does not authorize account changes or establish
+reporting reliability for real readers.
 
-Los pasos 1 a 4 son independientes y se pueden hacer en cualquier orden.
+## Post-deploy verification
 
-## 1. Propiedad GA4
+Use a clean private browser context at `https://noticiencias.com/` and record
+the date, browser type and exact result. Do not use a search term or submit a
+form as a tracking test.
 
-1. En Google Analytics: **Administrar → Crear → Propiedad**. Zona horaria y moneda de Chile.
-2. Crea un **flujo de datos web** para `https://noticiencias.com`.
-3. **Desactiva "Medición mejorada" → "Clics de salida" y "Búsqueda en el sitio"** si quieres evitar duplicados con nuestros eventos `outbound_source_click` y `search`. Deja el resto.
-4. Copia el **ID de medición** (`G-…`).
-5. **Deja Google Signals desactivado** (Administrar → Configuración de datos → Recopilación de datos). El CSP y el texto de privacidad asumen que está apagado.
+1. Before choosing, inspect cookies: `_ga` and `_ga_<ID>` must be absent. The
+   advanced Consent Mode bootstrap may load and send a denied-mode request;
+   the privacy policy explains this behavior.
+2. Choose **Aceptar**. Confirm `analytics_storage=granted`, then check that a
+   GA cookie appears and the collection request completes. Record the HTTP
+   result as transport evidence only.
+3. Open **Preferencias de privacidad** and choose **Rechazar**. Confirm the
+   stored choice is `denied`. Reload and check the initial consent default and
+   the request state. Existing cookies may remain until they expire; this
+   checklist does not claim that rejection deletes them.
+4. In GA4 → **Reports → Realtime**, look for the consented `page_view` within
+   the 30-minute window. Record the visible result. A 204 response without a
+   corresponding report is not a pass for ingestion.
+5. If Realtime is still empty, compare the web-stream ID, confirm the tag is
+   present on the deployed page, inspect the account's data filters and wait
+   for normal processing. Do not change filters, retention or account links
+   as part of this checklist; record the remaining cause as **UNKNOWN** and
+   scope a separate operator decision.
+6. After the consented event is visible, inspect DebugView and the expected
+   event names in [`EDITORIAL_METRICS.md`](EDITORIAL_METRICS.md). Do not use
+   `search_term`; search events intentionally send `results_count` only.
 
-## 2. Retención y eventos (en GA4)
+## Search Console and retention
 
-- **Retención**: Administrar → Configuración de datos → Retención de datos → **14 meses**. El valor por defecto son 2 meses y **el cambio no es retroactivo**, así que hazlo antes de que se acumule tráfico. El texto de privacidad ya declara 14 meses.
-- **Evento clave**: marca `newsletter_submit` solo si el formulario del boletín vuelve a habilitarse y la métrica sigue siendo útil. Hoy `/newsletter/` ofrece enlaces RSS y no tiene formulario; cuando se reactive, el evento representará el envío del formulario, no una suscripción confirmada (Buttondown usa doble confirmación).
-- **Dimensiones personalizadas** (ámbito _Evento_), para verlas en informes: `link_domain`, `results_count`, `form_id`, `article_path`, `target_path`, `related_kind`, `series_slug`, `topic_slug`, `category_slug`, `network`, `position`, `error_type`. Las búsquedas no envían texto libre a GA4; cualquier dimensión personalizada `search_term` antigua debe dejar de utilizarse. La definición de KPIs y el embudo están en `docs/EDITORIAL_METRICS.md`.
+- Keep `googleSiteVerificationId` empty for the existing verified domain
+  property. Only a URL-prefix property that uses the HTML-tag method needs
+  the value in `src/config.yaml`.
+- The GA4 home page recommended linking the verified domain property to this
+  GA4 property on 2026-12-05. Linking is an account-level action and is not
+  included in a code change. Until an operator completes and verifies it,
+  Search Console query metrics remain unavailable through GA4 reports.
+- The privacy policy declares a 14-month retention period. Confirm the actual
+  GA4 property setting in **Admin → Data collection and modification → Data
+  retention**; the declaration is not proof of the account value.
+- Google Signals is expected to remain off. Confirm it in the property before
+  relying on the corresponding privacy statement.
 
-## 3. Search Console
+## Cloudflare Web Analytics
 
-1. Puedes usar una propiedad de **Dominio** verificada por DNS o una de **prefijo de URL** `https://noticiencias.com/` verificada con la **etiqueta HTML**. La propiedad de dominio documentada arriba no necesita la etiqueta.
-2. Para la propiedad de prefijo de URL, copia solo el valor de `content="…"` de la etiqueta `<meta name="google-site-verification">`.
-3. Ese valor va en `googleSiteVerificationId` de `src/config.yaml`; `SiteVerification.astro` emite la etiqueta. La propiedad de Dominio verificada por DNS no usa este campo.
-4. Tras verificar, enlaza la propiedad con GA4 (GA4 → Administrar → Enlaces de productos → Search Console).
+The site config includes a Web Analytics token and loads the beacon
+independently of GA consent. Verify the site's domain and data in the
+**Cloudflare Web Analytics** dashboard. The zone-level Analytics totals
+(requests, visits, cache and status codes) describe edge traffic; they do not
+prove beacon ingestion or identify human readers.
 
-Es la fuente de impresiones y clics de Google Search y de Discover; conviene hacerla primero porque tarda días en acumular datos.
+## Newsletter and monetization guardrails
 
-## 4. Token de Cloudflare Web Analytics
+- Do not restore signup forms until the endpoint, destination, double-opt-in
+  flow and confirmation handling are tested end to end.
+- A successful form submit would mean intent or provider acceptance, not a
+  confirmed subscriber. Buttondown remains the authority for confirmation.
+- `ads.txt` availability is not evidence of AdSense approval, ad delivery or
+  revenue. Keep those account and revenue fields **UNKNOWN** until the
+  provider reports them.
 
-**Opción A — automática.** El workflow "Cloudflare Web Analytics — provision (manual)" prueba si `CLOUDFLARE_API_TOKEN` tiene permiso de Web Analytics. Ejecútalo primero **sin** `create` (solo lista) y, si funciona, con `create` activado. El token del beacon aparece en el resumen del job. No es un secreto: va en el HTML de cada página.
+## Evidence to attach to the next review
 
-```bash
-gh workflow run cloudflare-web-analytics-provision.yml -f create=false
-gh run watch
-gh workflow run cloudflare-web-analytics-provision.yml -f create=true
-```
-
-Si falla con "Authentication error", el token no tiene el permiso. Crea uno con **Account → Web Analytics → Edit**, actualiza el secreto `CLOUDFLARE_API_TOKEN` (o crea otro) y repite.
-
-**Opción B — manual.** Panel de Cloudflare → **Analytics & Logs → Web Analytics → Add a site** → host `noticiencias.com` → método **manual** (no "automatic setup") → copia el `token` del snippet.
-
-Va en `analytics.vendors.cloudflare.token` de `src/config.yaml`.
-
-## 5. Header CSP en el edge (opcional)
-
-El CSP ya se aplica desde la etiqueta `<meta>` de `CommonMeta.astro`, que es lo que realmente bloquea en GitHub Pages. El header en el edge solo lo refuerza y mejora la nota de securityheaders.com. **Afecta a todo el tráfico**: un CSP equivocado rompe el sitio, así que pruébalo primero en una regla acotada a una ruta.
-
-La política a usar está en `docs/DEPLOYMENT_SECURITY_HEADERS.md` (línea `Content-Security-Policy`); un test la mantiene idéntica a la del `<meta>`. Cloudflare → Rules → Transform Rules → **Modify Response Header**, para los hosts `noticiencias.com` y `www.noticiencias.com`. Verificación posterior: `npm run test:deploy -- https://noticiencias.com/`.
-
-## 6. Postura legal
-
-La política de privacidad ya describe GA4 con Consent Mode avanzado, incluido que **el código de Google carga antes de que elijas**. Confirma tú (o con quien corresponda) que esa postura es aceptable bajo la Ley 19.628 antes de publicar. El texto redactado no es asesoría legal.
-
-## 7. Encender
-
-En el PR de la fase 2, un único cambio de configuración:
-
-```yaml
-# src/config.yaml
-googleSiteVerificationId: '<valor del paso 3>'
-analytics:
-  vendors:
-    googleAnalytics:
-      id: 'G-XXXXXXXXXX' # paso 1
-    cloudflare:
-      token: '<token del paso 4>'
-```
-
-Antes de mergear, comprueba que el texto de `src/pages/privacidad.md` y `src/pages/transparencia.md` sigue siendo cierto (retención de 14 meses, Google Signals apagado) y actualiza la fecha de "Última actualización".
-
-### Verificación posterior al deploy
-
-1. `curl -s https://noticiencias.com/ | grep -c google-site-verification` → `1`.
-2. En una ventana privada, abre el sitio: debe aparecer el aviso y **no debe existir** ninguna cookie `_ga` (DevTools → Application → Cookies).
-3. Pulsa **Aceptar**: aparecen `_ga` y `_ga_<ID>`. Pulsa "Preferencias de privacidad" en el pie y **Rechazar**: no se envían más actualizaciones de consentimiento a `granted`.
-4. GA4 → **Informes → Tiempo real**: tu visita aparece. Los tests automáticos usan un `gtag.js` simulado y no pueden comprobar esto.
-5. En **Explorar** o **DebugView**, comprueba un envío de boletín solo cuando el formulario esté reactivado; en ese caso `newsletter_submit` indica intención, no confirmación. Comprueba también un clic a una fuente, un scroll y una búsqueda: `primary_source_click` (o `outbound_source_click`), `article_50`/`article_90` y `search`.
-6. Cloudflare → Web Analytics: aparece tráfico en las siguientes horas.
+- Exact report window, extraction time and visible Realtime result.
+- Measurement ID match, without copying browser client IDs or cookie values.
+- Consent behavior before choice, after acceptance and after rejection.
+- Separate screenshots or exports for GA4 and Cloudflare Web Analytics.
+- Any operator-owned changes made to property links, filters, retention or
+  Signals, recorded with the responsible role and date.

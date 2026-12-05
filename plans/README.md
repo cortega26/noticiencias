@@ -15,18 +15,18 @@ ships its feature — each names the later build it unblocks.
 
 ## Execution order & status
 
-| Plan | Title                                                                                              | Priority | Effort | Depends on                                                                                                                                                                                            | Status                                                                                                                                             |
-| ---- | -------------------------------------------------------------------------------------------------- | -------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 001  | Newsletter backend spike (`archive/001-newsletter-backend-spike.md`)                               | P1       | M      | —                                                                                                                                                                                                     | DONE (ADR-0009 Accepted 2026-09-16, Buttondown; reviewed 2026-09-15)                                                                               |
-| 002  | Corrections loop spike (`archive/002-corrections-loop-spike.md`)                                   | P1       | M      | —                                                                                                                                                                                                     | DONE (ADR-0010 Accepted 2026-09-17; build unscheduled, waits for schema-change capacity)                                                           |
-| 003  | Traffic analytics spike (`archive/003-traffic-analytics-spike.md`)                                 | P2       | S–M    | —                                                                                                                                                                                                     | DONE (ADR-0011 Accepted 2026-09-16, Cloudflare WA; reviewed 2026-09-15)                                                                            |
-| 004  | Series fate spike (`archive/004-series-fate-spike.md`)                                             | P2       | S      | —                                                                                                                                                                                                     | DONE (verdict SUPERSEDED 2026-09-17 — 21 posts in 3 live series via 114/#178; REMOVE path closed; see below)                                       |
-| 005  | Recursos library spike (`005-recursos-library-spike.md`)                                           | P3       | S–M    | —                                                                                                                                                                                                     | TODO                                                                                                                                               |
-| 006  | Social graduation spike (`006-social-graduation-spike.md`)                                         | P2       | M      | —                                                                                                                                                                                                     | BLOCKED — premisa invertida (flag `true` desde 2026-09-14, verificado 2026-09-17); va por reframe/auditoría, no por ADR-0012 (ver `ROADMAP.md` §2) |
-| 007  | Analytics build (`archive/007-analytics-build.md`)                                                 | P1       | S      | ADR-0011 Accepted                                                                                                                                                                                     | DONE (beacon behind token gate, ships disabled; manual snippet, edge-CSP task recorded; 2026-09-16)                                                |
-| 008  | Newsletter build (`archive/008-newsletter-build.md`)                                               | P1       | S      | ADR-0009 Accepted + Q3 (endpoint/dueños)                                                                                                                                                              | DONE (Buttondown wired via PR #179; edge-CSP rule + live double-opt-in check are operator follow-up)                                               |
-| 009  | Analytics GA4 + Consent Mode (`009-analytics-ga4-consent.md`)                                      | P1       | M      | ADR-0012 Accepted                                                                                                                                                                                     | IN PROGRESS (built and enabled 2026-09-18; post-deploy verification pending — see docs/ANALYTICS_OPERATOR_CHECKLIST.md)                            |
-| 010  | Measurable growth + monetization operating system (`010-measurable-growth-monetization-system.md`) | P1       | M      | `docs/strategy/2026-12-02-long-term-operating-strategy.md` + control-plane spike report 006 (`portfolio-control-plane: advisor-plans/spike-reports/006-distribution-findings.md`; not local plan 006) | TODO (strategy aligned 2026-12-02; baseline work remains)                                                                                          |
+| Plan | Title                                                                                              | Priority | Effort | Depends on                                                                                                                                                                                            | Status                                                                                                                                          |
+| ---- | -------------------------------------------------------------------------------------------------- | -------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 001  | Newsletter backend spike (`archive/001-newsletter-backend-spike.md`)                               | P1       | M      | —                                                                                                                                                                                                     | DONE (ADR-0009 Accepted 2026-09-16, Buttondown; reviewed 2026-09-15)                                                                            |
+| 002  | Corrections loop spike (`archive/002-corrections-loop-spike.md`)                                   | P1       | M      | —                                                                                                                                                                                                     | DONE (ADR-0010 Accepted 2026-09-17; build unscheduled, waits for schema-change capacity)                                                        |
+| 003  | Traffic analytics spike (`archive/003-traffic-analytics-spike.md`)                                 | P2       | S–M    | —                                                                                                                                                                                                     | DONE (ADR-0011 Accepted 2026-09-16, Cloudflare WA; reviewed 2026-09-15)                                                                         |
+| 004  | Series fate spike (`archive/004-series-fate-spike.md`)                                             | P2       | S      | —                                                                                                                                                                                                     | DONE (verdict SUPERSEDED 2026-09-17 — 21 posts in 3 live series via 114/#178; REMOVE path closed; see below)                                    |
+| 005  | Recursos library spike (`005-recursos-library-spike.md`)                                           | P3       | S–M    | —                                                                                                                                                                                                     | BLOCKED (owner: repo operator; 2026-12-05 STOP: three resource pages exist, so the one-page premise is answered; no new brief or guide drafted) |
+| 006  | Social graduation spike (`006-social-graduation-spike.md`)                                         | P2       | M      | —                                                                                                                                                                                                     | BLOCKED (owner: social operator; 2026-12-05 STOP: publishing is enabled; no graduation spec or operational change made)                         |
+| 007  | Analytics build (`archive/007-analytics-build.md`)                                                 | P1       | S      | ADR-0011 Accepted                                                                                                                                                                                     | DONE (beacon behind token gate, ships disabled; manual snippet, edge-CSP task recorded; 2026-09-16)                                             |
+| 008  | Newsletter build (`archive/008-newsletter-build.md`)                                               | P1       | S      | ADR-0009 Accepted + Q3 (endpoint/dueños)                                                                                                                                                              | DONE (Buttondown wired via PR #179; edge-CSP rule + live double-opt-in check are operator follow-up)                                            |
+| 009  | Analytics GA4 + Consent Mode (`009-analytics-ga4-consent.md`)                                      | P1       | M      | ADR-0012 Accepted                                                                                                                                                                                     | BLOCKED (owner: GA4 property operator; consent and HTTP 204 verified; Realtime empty; ingestion cause UNKNOWN)                                  |
+| 010  | Measurable growth + monetization operating system (`010-measurable-growth-monetization-system.md`) | P1       | M      | `docs/strategy/2026-12-02-long-term-operating-strategy.md` + control-plane spike report 006 (`portfolio-control-plane: advisor-plans/spike-reports/006-distribution-findings.md`; not local plan 006) | DONE (2026-12-05: strategy, dated baseline/unknowns, versioned contract, gates, experiments and review templates documented)                    |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale — finding fixed independently or approach abandoned)
 
@@ -44,6 +44,28 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
     send) at build time, not spike time.
   - 002's deferred reader-notification item needs 001's backend live.
   - 006's deferred social-performance feedback needs 003 + graduation both live.
+
+## Current reconciliation — 2026-12-05
+
+- **005:** three resource pages exist, so the plan's one-page premise is
+  answered and its explicit STOP condition applies. No new guide, component
+  or candidate brief was drafted; a new scoped plan is needed to evaluate
+  the current library.
+- **006:** publishing is already enabled, so the plan's explicit STOP
+  condition applies. No graduation specification or operational change was
+  made. The latest workflow execution step was observed, but provider
+  delivery remains UNKNOWN.
+- **009:** live consent behavior and collection transport were verified, but
+  the GA4 Realtime report remained empty after the test. Analytics ingestion
+  is therefore BLOCKED/UNKNOWN; account-level diagnosis remains an operator
+  task in [`ANALYTICS_OPERATOR_CHECKLIST.md`](../docs/ANALYTICS_OPERATOR_CHECKLIST.md).
+- **Growth 010:** the dated operating proposal records available evidence and
+  unknowns without inventing audience or revenue values, and supplies the
+  plan's measurement, quality, experiment, capacity and review deliverables.
+- **Historical integration:** lockfile Plan 010 (`36a9f39b`) and permalink
+  Plan 011 (`c5c91736`) are ancestors of current `main`. Plan 025 and Plans
+  028–034 were merged in PR #468 at `0c2b9cd7`; their earlier local-only
+  receipts below are retained as execution history.
 
 ## Spike verdicts
 
@@ -85,7 +107,10 @@ an unscheduled future build decision, not part of this verdict.
   Bluesky/Buffer adapters pkgs 3–7, Markdown-for-agents ADR-0008) are done;
   do not re-propose them.
 
-## Triage 2026-09-23
+## Historical triage snapshot — 2026-09-23 (superseded)
+
+The statuses below describe the repository on that date only; use the current
+reconciliation above for today's state.
 
 Plans 005 (recursos library) remains **TODO** and 006 (social graduation)
 is **BLOCKED** pending its reframe/audit: both are product-direction work,
@@ -106,8 +131,8 @@ PROGRESS) or to backend-ledger items (048 PARTIAL, 084 spec TODO,
 
 | Plan | Title                                                                                                           | Priority | Effort | Depends on | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ---- | --------------------------------------------------------------------------------------------------------------- | -------- | ------ | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 010  | Lockfile hygiene (sharp RCE bump, audit fix, astro-embed removal, astro range) (`010-lockfile-hygiene.md`)      | P1       | S      | —          | DONE (3 commits on `advisor/010-lockfile-hygiene` in `/tmp/opencode/exec-010`: sharp 0.35.5, zero HIGH, 790 tests + 248 dist files green; reviewed 2026-10-11, unmerged)                                                                                                                                                                                                                                                                                                                                                                                                           |
-| 011  | Permalink UTC dates + duplicate normalization (`011-permalink-utc.md`)                                          | P1       | S      | —          | DONE (3 commits on `advisor/011-permalink-utc` in `/tmp/opencode/exec-011`: UTC getters, trimSlash normalization, 5 new tests; 795 tests + 248 dist files green; reviewed 2026-10-11, unmerged. Merit-approved deviation: trimSlash-only, no cleanSlug — cleanSlug launders hostile absolute-URL permalinks past social-manifest fail-closed guards. Case-variant collisions remain theoretically possible.)                                                                                                                                                                       |
+| 010  | Lockfile hygiene (sharp RCE bump, audit fix, astro-embed removal, astro range) (`010-lockfile-hygiene.md`)      | P1       | S      | —          | DONE (commit `36a9f39b` is an ancestor of current `main`; validated and integrated)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 011  | Permalink UTC dates + duplicate normalization (`011-permalink-utc.md`)                                          | P1       | S      | —          | DONE (commit `c5c91736` is an ancestor of current `main`; UTC getters and trimSlash-only normalization retained; validated and integrated)                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | 012  | Frontend output hardening (link schemes, JSON-LD, consent) (`012-frontend-output-hardening.md`)                 | P1       | S      | —          | DONE (4 commits on `advisor/012-output-hardening` in `/tmp/opencode/exec-012`: scheme allowlist, serializeJsonLd, consent guard, 10 new tests; 805 tests + 248 dist files green, contract-sync full parity; reviewed 2026-10-11, merged. Executor STOPped correctly on pre-existing plans/\*.md prettier reds — advisor fixed own files + fenced excerpts as text; post-merge lint/eslint green except untracked .playwright-mcp/ debris.)                                                                                                                                         |
 | 013  | Build performance bundle (related, tag pages, llms-full, blog lookups, image pool) (`013-build-performance.md`) | P2       | S      | —          | DONE (7 commits on `advisor/013-build-perf` in `/tmp/opencode/exec-013`: tag-set map + single-pass rank, props-derived tag pages, single-pass llms-full, pooled publisher, chunked MDX + Map lookups; 805 tests + 248 dist files green, byte-identity per step; reviewed 2026-10-11, merged. Wall-clock comparison confounded by warm image cache — gains proven by construction, not clock; R2-pool benefit unobservable without creds.)                                                                                                                                          |
 | 014  | Search-budget triage spike, no migration (`014-search-budget-spike.md`)                                         | P2       | S      | —          | DONE (1 commit on `advisor/014-search-budget` in `/tmp/opencode/exec-014`: re-measured 147,274 gzip bytes @ 43 posts, slope unchanged by Stream-C slim, headroom ~1.8 posts; verdict (b) trigger-near in `docs/search-budget-verdict.md`; reviewed 2026-10-11, merged. The gate later failed on PR #376 at 58 posts; full-text MiniSearch v3 was proposed in ADR-0015 after Pagefind failed the same-corpus comparison. Ceiling untouched.)                                                                                                                                        |
@@ -140,21 +165,30 @@ PROGRESS) or to backend-ledger items (048 PARTIAL, 084 spec TODO,
 
 Base `e271512f744998e25a1da3175797a25fa6c89f1e`. El [informe de revisión](audit-2026-11-22.md) contiene los hallazgos con evidencia, el alcance de la validación y las opciones de producto. El orden siguiente recoge los cinco planes seleccionados.
 
-| Plan | Trabajo                                                                                  | Hallazgos     | Prioridad | Esfuerzo | Estado                               |
-| ---- | ---------------------------------------------------------------------------------------- | ------------- | --------- | -------- | ------------------------------------ |
-| 021  | [Recibo y utilidad de reportes](021-integridad-recepcion-reportes.md)                    | H01, H06, H10 | P1        | M        | DONE                                 |
-| 022  | [Carga y teclado del buscador](022-busqueda-encabezado-carga-teclado.md)                 | H02           | P1        | S        | DONE                                 |
-| 023  | [Canales y cupo de distribución social](023-candidatos-distribucion-social.md)           | H03           | P1        | M        | DONE                                 |
-| 024  | [Diagnósticos de publicación automatizada](024-diagnosticos-publicacion-automatizada.md) | H04           | P1        | M        | DONE                                 |
-| 025  | [Evidencia del smoke postdespliegue](025-evidencia-smoke-postdespliegue.md)              | H05           | P1        | M        | DONE local; `6abbeca1`; recibo abajo |
+| Plan | Trabajo                                                                                  | Hallazgos     | Prioridad | Esfuerzo | Estado                                                                                      |
+| ---- | ---------------------------------------------------------------------------------------- | ------------- | --------- | -------- | ------------------------------------------------------------------------------------------- |
+| 021  | [Recibo y utilidad de reportes](021-integridad-recepcion-reportes.md)                    | H01, H06, H10 | P1        | M        | DONE                                                                                        |
+| 022  | [Carga y teclado del buscador](022-busqueda-encabezado-carga-teclado.md)                 | H02           | P1        | S        | DONE                                                                                        |
+| 023  | [Canales y cupo de distribución social](023-candidatos-distribucion-social.md)           | H03           | P1        | M        | DONE                                                                                        |
+| 024  | [Diagnósticos de publicación automatizada](024-diagnosticos-publicacion-automatizada.md) | H04           | P1        | M        | DONE                                                                                        |
+| 025  | [Evidencia del smoke postdespliegue](025-evidencia-smoke-postdespliegue.md)              | H05           | P1        | M        | DONE; merged via PR #468 (`0c2b9cd7`); receipt below; public smoke check tracked in backlog |
 
-El plan 025 se implementó y validó en un clon aislado; el parche se aplicó al checkout local sin commit. No se hizo merge ni despliegue. Los hallazgos restantes y las opciones de producto están en el informe.
+El plan 025 se implementó y validó en un clon aislado, y después se integró en PR #468 (`0c2b9cd7`). Su recibo local se conserva abajo. El workflow posterior al merge y el smoke público están verificados.
 
 ### Recibo de ejecución del plan 025 (2026-12-04)
 
 - Commit aislado: `6abbeca1` (`fix(smoke): require useful image and deletion evidence`); parche aplicado al checkout con WIP preservado.
 - Pasaron `npm run lint`, `ASTRO_TELEMETRY_DISABLED=1 npm run typecheck`, `npm run validate:content`, `npm run build` (402 páginas), `npm run test:dist` (424 archivos) y `npm run test:audit` (1063 pruebas). La suite focalizada pasó 29/29.
 - `npm run preview -- --host 127.0.0.1 --port 4321` terminó antes de estar listo (`Preview server process exited before becoming ready`); por eso no se ejecutó `test:deploy` ni se afirma evidencia pública. No hubo despliegue.
+
+### Verificación pública posterior al merge (2026-12-05)
+
+- `npm run test:deploy -- https://noticiencias.com` → `All Post-Deploy Checks PASSED!`.
+- La homepage y sus cabeceras de seguridad pasaron; tres artículos y sus
+  imágenes hero devolvieron HTTP 200; `/buscar/`, `/search.json` (68 elementos)
+  y `/rss.xml` pasaron; las tres rutas retiradas configuradas devolvieron 404.
+- Esto confirma el estado observado del sitio público el 2026-12-05; no demuestra
+  ingestión de GA4 ni entrega de publicaciones sociales.
 
 ### Segunda selección del 23 de noviembre de 2026
 
@@ -169,15 +203,19 @@ Ambos planes comparten la comprobación a 375 y 1280 px. El plan 027 fija sus vi
 
 Full nine-category deep audit across `src/`, `workers/`, `scripts/`, `.github/workflows/`, `tests/`, `package.json`, and active docs. Operator selected all net-positive technical findings → plans `028`–`034` below (direction options remain unplanned).
 
-| Plan | Title                                                                                              | Priority | Effort | Depends on | Status                               |
-| ---- | -------------------------------------------------------------------------------------------------- | -------- | ------ | ---------- | ------------------------------------ |
-| 028  | [Analytics scroll leak & tall-block impressions](028-analytics-scroll-and-impressions.md)          | P1       | S      | —          | DONE local; `9924171c`; recibo abajo |
-| 029  | [Worker Accept q=0 & email fetch timeout](029-worker-http-and-email-hardening.md)                  | P1       | S      | —          | DONE local; `aa15eae0`; recibo abajo |
-| 030  | [Worker @cloudflare/vitest-plugin & TypeScript migration](030-worker-vitest-plugin-migration.md)   | P2       | M      | 029 (soft) | DONE local; `776941ce`; recibo abajo |
-| 031  | [Bluesky safe-retry routing to Bluesky adapter](031-bluesky-retry-routing.md)                      | P2       | M      | —          | DONE local; `5533daca`; recibo abajo |
-| 032  | [Search index cache revalidation & absolute card dates](032-search-cache-and-static-dates.md)      | P2       | S      | —          | DONE local; `3b10d2d1`; recibo abajo |
-| 033  | [Tag build/RSS pre-indexing & bot PR script hardening](033-tag-build-indexing-and-ci-bot-pr.md)    | P2       | S      | —          | DONE local; `2570e444`; recibo abajo |
-| 034  | [Root deps, operational docs sync, gate tests & debris cleanup](034-deps-docs-and-gate-hygiene.md) | P2       | M      | —          | DONE local; `eac6564c`; recibo abajo |
+| Plan | Title                                                                                              | Priority | Effort | Depends on | Status                                               |
+| ---- | -------------------------------------------------------------------------------------------------- | -------- | ------ | ---------- | ---------------------------------------------------- |
+| 028  | [Analytics scroll leak & tall-block impressions](028-analytics-scroll-and-impressions.md)          | P1       | S      | —          | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+| 029  | [Worker Accept q=0 & email fetch timeout](029-worker-http-and-email-hardening.md)                  | P1       | S      | —          | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+| 030  | [Worker @cloudflare/vitest-plugin & TypeScript migration](030-worker-vitest-plugin-migration.md)   | P2       | M      | 029 (soft) | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+| 031  | [Bluesky safe-retry routing to Bluesky adapter](031-bluesky-retry-routing.md)                      | P2       | M      | —          | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+| 032  | [Search index cache revalidation & absolute card dates](032-search-cache-and-static-dates.md)      | P2       | S      | —          | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+| 033  | [Tag build/RSS pre-indexing & bot PR script hardening](033-tag-build-indexing-and-ci-bot-pr.md)    | P2       | S      | —          | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+| 034  | [Root deps, operational docs sync, gate tests & debris cleanup](034-deps-docs-and-gate-hygiene.md) | P2       | M      | —          | DONE; merged via PR #468 (`0c2b9cd7`); receipt below |
+
+The receipts below record the local validation state on 2026-12-04, before
+integration. The batch was subsequently merged in PR #468 (`0c2b9cd7`); the
+table above records its current status.
 
 ### Recibo de ejecución del plan 028 (2026-12-04)
 
@@ -234,7 +272,8 @@ Full nine-category deep audit across `src/`, `workers/`, `scripts/`, `.github/wo
 
 - Plans `028`–`033` touched mostly disjoint paths in isolated branches; plan `034` was run sequentially on the resulting base `2570e444`.
 - Sequence `030` after `029` (or avoid concurrent execution) so only one executor edits `workers/` at a time.
-- Plan 025 se completó localmente según el recibo de ejecución anterior; no se duplicó en esta auditoría.
+- Plan 025 was later merged with this batch in PR #468; its separate public
+  `test:deploy` evidence is still tracked until run.
 
 ### 2026-12-04 findings considered and rejected
 
