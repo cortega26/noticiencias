@@ -22,7 +22,7 @@ ships its feature — each names the later build it unblocks.
 | 003  | Traffic analytics spike (`archive/003-traffic-analytics-spike.md`)                                 | P2       | S–M    | —                                                                                                                                                                                                     | DONE (ADR-0011 Accepted 2026-09-16, Cloudflare WA; reviewed 2026-09-15)                                                      |
 | 004  | Series fate spike (`archive/004-series-fate-spike.md`)                                             | P2       | S      | —                                                                                                                                                                                                     | DONE (verdict SUPERSEDED 2026-09-17 — 21 posts in 3 live series via 114/#178; REMOVE path closed; see below)                 |
 | 005  | Recursos library spike (`005-recursos-library-spike.md`)                                           | P3       | S–M    | —                                                                                                                                                                                                     | REJECTED (owner 2026-12-05: keep Detector de hype only; no library expansion)                                                |
-| 006  | Social graduation spike (`006-social-graduation-spike.md`)                                         | P2       | M      | —                                                                                                                                                                                                     | DONE (ADR-0016 Proposed; flag false; safe one-article pilot remains gated)                                                   |
+| 006  | Social graduation spike (`006-social-graduation-spike.md`)                                         | P2       | M      | —                                                                                                                                                                                                     | DONE (ADR-0016 Proposed; flag disabled; read-only dry run verified; provider delivery unknown)                               |
 | 007  | Analytics build (`archive/007-analytics-build.md`)                                                 | P1       | S      | ADR-0011 Accepted                                                                                                                                                                                     | DONE (beacon behind token gate, ships disabled; manual snippet, edge-CSP task recorded; 2026-09-16)                          |
 | 008  | Newsletter build (`archive/008-newsletter-build.md`)                                               | P1       | S      | ADR-0009 Accepted + Q3 (endpoint/dueños)                                                                                                                                                              | DONE (Buttondown wired via PR #179; edge-CSP rule + live double-opt-in check are operator follow-up)                         |
 | 009  | Analytics GA4 + Consent Mode (`009-analytics-ga4-consent.md`)                                      | P1       | M      | ADR-0012 Accepted                                                                                                                                                                                     | BLOCKED (owner: GA4 property operator; consent and HTTP 204 verified; Realtime empty; ingestion cause UNKNOWN)               |
@@ -51,18 +51,22 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
   #683 deployed `ed0ab4a` on 2026-12-05. Public checks confirmed that the home
   page links only to the retained detector, that route renders, both retired
   routes render the site's 404 page, and the sitemap lists only the detector
-  under `/recursos/`. Social run #274 completed its read-only dry run with
-  Publish and Reconcile skipped; `SOCIAL_PUBLISH_ENABLED` was restored to
-  `true` afterward.
-- **006:** publishing is already enabled, so the plan's explicit STOP
-  condition applies. No graduation specification or lasting publisher change
-  was made. `SOCIAL_PUBLISH_ENABLED` was temporarily disabled only for the
-  Plan 005 Pages deploy, then restored to `true`; provider delivery remains
-  UNKNOWN.
+  under `/recursos/`.
+- **006:** the owner set `SOCIAL_PUBLISH_ENABLED=false` after completing the
+  passkey check on 2026-12-05. The plan's read-only dry run completed with
+  Publish and Reconcile skipped and no provider or ledger mutations. PR #473
+  records the gated pilot and operating contract; no provider delivery is
+  claimed and delivery remains UNKNOWN.
 - **009:** live consent behavior and collection transport were verified, but
   the GA4 Realtime report remained empty after the test. Analytics ingestion
   is therefore BLOCKED/UNKNOWN; account-level diagnosis remains an operator
   task in [`ANALYTICS_OPERATOR_CHECKLIST.md`](../docs/ANALYTICS_OPERATOR_CHECKLIST.md).
+- **020:** independent production and responsive review completed on
+  2026-12-05. Local gates, 16 visual route/viewport checks and strict-live
+  smoke passed; evidence and limits are recorded in
+  [`plans/020-adsense-reader-experience.md`](020-adsense-reader-experience.md)
+  and [`docs/VISUAL_QUALITY_LOG.md`](../docs/VISUAL_QUALITY_LOG.md). This does
+  not establish AdSense approval or replace G1's owner-led factual review.
 - **Growth 010:** the dated operating proposal records available evidence and
   unknowns without inventing audience or revenue values, and supplies the
   plan's measurement, quality, experiment, capacity and review deliverables.
