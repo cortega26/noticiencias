@@ -22,9 +22,10 @@ métricas propuestos ya no constituyen trabajo autorizado.
 - `src/pages/recursos/carbono-bosques-suelos.md`.
 - `src/pages/recursos/exoplanetas-atmosferas-biosignaturas.md`.
 
-Se retiran también los enlaces activos a esas rutas. Los informes fechados
-que las mencionan conservan su valor como evidencia histórica y no representan
-la oferta vigente.
+PR #471 retira también los enlaces activos a esas rutas en el código. Los
+informes fechados que las mencionan conservan su valor como evidencia
+histórica. El despliegue público está pendiente de una vía segura que no
+active el publisher social.
 
 Una ampliación futura requiere una nueva decisión explícita del operador y
 un alcance propio antes de redactar o publicar páginas adicionales.

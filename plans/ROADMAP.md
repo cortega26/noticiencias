@@ -102,7 +102,7 @@ el estado.
 | 002  | `docs/adr/0010-correction-policy.md`  | DONE (Accepted 2026-09-17)                  | `advisor/002-correction-policy-spike`  | PR #171                                   | Codex P1/P2 atendidos                                                                       | 2026-09-17   |
 | 003  | `docs/adr/0011-traffic-analytics.md`  | DONE                                        | `advisor/003-traffic-analytics-spike`  | `00f0b50` + PR #170 (revisión/acceptance) | advisor re-run: lint+validate+doc-drift+test:audit(648) OK; alcance 1 archivo; sin secretos | 2026-09-15   |
 | 004  | veredicto en `plans/README.md`        | DONE (SUPERSEDED 2026-09-17)                | `advisor/004-series-fate-spike`        | PR #172                                   | serie viva verificada (21 posts)                                                            | 2026-09-17   |
-| 005  | `docs/recursos-library-brief.md`      | REJECTED (owner decision: one page only)    | `codex/one-resource`                   | pending PR                                | Detector de hype retained; carbon and exoplanet pages and active links removed              | 2026-12-05   |
+| 005  | `docs/recursos-library-brief.md`      | REJECTED (owner decision: one page only)    | `codex/one-resource`                   | PR #471                                   | Detector de hype retained; two companion routes removed                                     | 2026-12-05   |
 | 006  | `docs/adr/0012-social-graduation.md`  | BLOCKED (plan STOP; owner: social operator) | —                                      | —                                         | live flag active; workflow execution observed; external delivery remains UNKNOWN            | 2026-12-05   |
 
 Estados: TODO | IN PROGRESS (con fecha de inicio) | DONE | BLOCKED (motivo en una línea) | REJECTED (justificación en una línea).
@@ -141,14 +141,14 @@ Formato de registro (una línea por eslabón, con enlaces cuando existan):
 
 `- [plan] → spike <rama/commit> → ADR <estado> → build <plan/PR> → deploy <fecha> → verifica <comando>`
 
-| Plan | Hallazgo origen                                                                                                | Spike                | ADR/brief (estado)                            | Build      | Deploy/efecto                                   |
-| ---- | -------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------- | ---------- | ----------------------------------------------- |
-| 001  | Boletín prometido sin backend (`config.yaml:85` vacío; hype-guide promete envío viernes)                       | `714caa9` 2026-09-15 | 0009 Proposed (Buttondown)                    | —          | —                                               |
-| 002  | Correcciones prometidas sin salida visible (intake R2 sí, display no)                                          | —                    | 0010 Accepted 2026-09-17                      | —          | —                                               |
-| 003  | Cero señal de tráfico; pregunta diferida ADR-0008                                                              | `00f0b50` 2026-09-15 | 0011 Proposed (Cloudflare WA)                 | —          | —                                               |
-| 004  | `/series/` placeholder con 0 posts usando `series:` (SUPERSEDED 2026-09-17: 21 posts en 3 series vivas)        | —                    | veredicto SUPERSEDED                          | —          | —                                               |
-| 005  | Owner directed that only `/recursos/detector-de-hype/` remain.                                                 | —                    | Scope decision recorded (REJECTED 2026-12-05) | pending PR | two routes and active links removed             |
-| 006  | As of 2026-09-17, publishing was already enabled; the live flag remains enabled and delivery proof is unknown. | —                    | STOP condition recorded (BLOCKED 2026-12-05)  | —          | no flag, workflow, credential or channel change |
+| Plan | Hallazgo origen                                                                                                | Spike                | ADR/brief (estado)                            | Build   | Deploy/efecto                                   |
+| ---- | -------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------- | ------- | ----------------------------------------------- |
+| 001  | Boletín prometido sin backend (`config.yaml:85` vacío; hype-guide promete envío viernes)                       | `714caa9` 2026-09-15 | 0009 Proposed (Buttondown)                    | —       | —                                               |
+| 002  | Correcciones prometidas sin salida visible (intake R2 sí, display no)                                          | —                    | 0010 Accepted 2026-09-17                      | —       | —                                               |
+| 003  | Cero señal de tráfico; pregunta diferida ADR-0008                                                              | `00f0b50` 2026-09-15 | 0011 Proposed (Cloudflare WA)                 | —       | —                                               |
+| 004  | `/series/` placeholder con 0 posts usando `series:` (SUPERSEDED 2026-09-17: 21 posts en 3 series vivas)        | —                    | veredicto SUPERSEDED                          | —       | —                                               |
+| 005  | Owner directed that only `/recursos/detector-de-hype/` remain.                                                 | —                    | Scope decision recorded (REJECTED 2026-12-05) | PR #471 | source routes removed; public deploy pending    |
+| 006  | As of 2026-09-17, publishing was already enabled; the live flag remains enabled and delivery proof is unknown. | —                    | STOP condition recorded (BLOCKED 2026-12-05)  | —       | no flag, workflow, credential or channel change |
 
 La fila inicial conserva el hallazgo original. Los estados BLOCKED aplican
 las condiciones STOP originales; hace falta revisar el alcance antes de

@@ -47,7 +47,9 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
 
 - **005:** owner direction is to retain only `/recursos/detector-de-hype/`
   and retire the carbon and exoplanet companion guides. The routes and active
-  links are removed in this change; library expansion is rejected.
+  links are removed by PR #471; library expansion is rejected. A public
+  deployment remains pending because the Pages workflow triggers the active
+  social publisher.
 - **006:** publishing is already enabled, so the plan's explicit STOP
   condition applies. No graduation specification or operational change was
   made. The latest workflow execution step was observed, but provider

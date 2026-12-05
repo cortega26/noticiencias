@@ -23,7 +23,7 @@ Consulta de solo lectura en la interfaz de la propiedad `sc-domain:noticiencias.
 
 En los primeros diez ejemplos de «rastreada, actualmente sin indexar» aparecieron las guías `/recursos/carbono-bosques-suelos/` y `/recursos/exoplanetas-atmosferas-biosignaturas/`, junto con ocho feeds `/temas/*/rss.xml`. La tabla mostraba rastreos individuales hasta el 24-oct, aunque el encabezado del informe indicaba actualización del 22-oct; conservar ambas fechas sin deducir el estado actual de cada URL. No se inspeccionaron los 40 ejemplos ni se solicitó validación o indexación.
 
-**Cambio de alcance — 2026-12-05:** el operador decidió conservar únicamente `/recursos/detector-de-hype/`. Las dos guías citadas en este mapa son evidencia histórica del análisis de octubre, no rutas ni tareas activas.
+**Cambio de alcance — 2026-12-05:** el operador decidió conservar únicamente `/recursos/detector-de-hype/`. PR #471 retira del código las dos rutas citadas aquí; el sitio público aún no recibió ese despliegue porque la publicación de Pages también activa el publisher social. Las referencias siguientes documentan propuestas históricas, no tareas para publicar.
 
 En Sitemaps, `https://noticiencias.com/sitemap-index.xml` figuraba enviado el 10-oct, leído por última vez el 24-oct, con estado «Correcto» y 102 páginas descubiertas; páginas descubiertas no equivale a páginas indexadas. La vista general mostraba «Sin datos» de Core Web Vitals para móvil y ordenador. Estos datos preceden a las modificaciones locales aún no publicadas y no cierran el gate operativo. El conector GSC Wizard devolvió `subscription_required`; la consulta anterior se hizo directamente en Search Console sin modificar su configuración.
 
