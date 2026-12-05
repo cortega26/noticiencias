@@ -14,6 +14,12 @@
 
 ## Status
 
+- **Execution status**: REJECTED by owner direction on 2026-12-05. Keep only
+  `detector-de-hype.md`; retire the carbon and exoplanet companion pages and
+  do not expand the resource library. This supersedes the proposed three-guide
+  shortlist below. The original STOP condition is resolved by this scope
+  decision; the sections below document the historical proposal.
+
 - **Priority**: P3 (compounding value, no urgency; pairs with plan 001's newsletter as fuel for editions)
 - **Effort**: S–M (spike: 3-guide shortlist with outlines + ownership/cadence brief)
 - **Risk**: LOW (spike writes one brief doc only; no content or layout changes)

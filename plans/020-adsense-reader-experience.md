@@ -6,10 +6,10 @@ Risk: Critical configuration change plus High shared presentation changes.
 ## Contract and decisions
 
 - Preserve the current brand, serif headings, static Astro rendering, consent and article URLs. No post schema or dependency changes.
-- Promote the existing featured selection and two source-backed guides: `/recursos/carbono-bosques-suelos/` and `/recursos/exoplanetas-atmosferas-biosignaturas/`. These pages are a dependency supplied by the companion editorial branch; integrate that branch first.
+- Promote the existing featured selection and the single approved reader guide: `/recursos/detector-de-hype/`. Owner direction on 2026-12-05 keeps this as the only page under `/recursos/`; the carbon and exoplanet companion pages are retired.
 - Internal `confirmed`/`verified` statuses mean source support, never independent scientific confirmation. Unknown statuses remain unverified. Human reviewer identity requires a recorded review.
 - Newsletter public page returned HTTP 404 on read-only GET 2026-10-22. Remove forms and subscription promises, park the endpoint empty, retain RSS/archive. Reactivation requires a recorded successful destination and double-opt-in check before restoring code and promises. Do not send a test signup without operator authorization.
-- All configured category sections currently have posts; retain established navigation and add the two guide destinations.
+- All configured category sections currently have posts; retain established navigation and link to the single approved guide.
 
 ## Acceptance and verification
 

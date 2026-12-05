@@ -237,11 +237,25 @@ describe('quick wins regression coverage', () => {
     expect(page('main a[href="/blog/"]').length).toBe(1);
   });
 
-  it('promotes both evidence portfolios on the homepage', () => {
+  it('omits the retired resource routes from build output and sitemap', () => {
+    const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    const resourcePages = path.join(srcDir, 'pages', 'recursos');
+
+    expect(fs.readdirSync(resourcePages)).toEqual(['detector-de-hype.md']);
+
+    for (const slug of ['carbono-bosques-suelos', 'exoplanetas-atmosferas-biosignaturas']) {
+      expect(fs.existsSync(path.join(distDir, 'recursos', slug, 'index.html'))).toBe(false);
+      expect(sitemap).not.toContain(`https://noticiencias.com/recursos/${slug}/`);
+    }
+  });
+
+  it('promotes the single surviving reader guide on the homepage', () => {
     const page = load(readDistHtml('/'));
     const guides = page('section[aria-labelledby="home-guides"]');
-    expect(guides.find('a[href="/recursos/carbono-bosques-suelos/"]').length).toBe(1);
-    expect(guides.find('a[href="/recursos/exoplanetas-atmosferas-biosignaturas/"]').length).toBe(1);
+    expect(guides.find('a[href="/recursos/detector-de-hype/"]').length).toBe(1);
+    expect(guides.text()).toContain('Cinco preguntas');
+    expect(guides.html()).not.toContain('/recursos/carbono-bosques-suelos/');
+    expect(guides.html()).not.toContain('/recursos/exoplanetas-atmosferas-biosignaturas/');
     expect(page('h1').length).toBe(1);
     expect(page('h1').text()).toContain('Ciencia en español, con la evidencia a la vista');
     const lead = page('section[aria-label="Historia principal"] figure').first();
