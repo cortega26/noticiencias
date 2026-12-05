@@ -17,7 +17,7 @@ Puedes escribir directamente al responsable a través de nuestra [página de con
 
 ## Para quién escribimos
 
-Para lectores que quieren entender qué sostiene un hallazgo y qué conclusiones todavía no se pueden sacar. Empezamos por dos hilos de lectura: [carbono en bosques y suelos](/recursos/carbono-bosques-suelos/) y [exoplanetas, atmósferas y posibles biosignaturas](/recursos/exoplanetas-atmosferas-biosignaturas/).
+Para lectores que quieren entender qué sostiene un hallazgo y qué conclusiones todavía no se pueden sacar. Empezamos con una guía para leer afirmaciones científicas con criterio: el [detector de hype](/recursos/detector-de-hype/).
 
 ## Qué publicamos
 

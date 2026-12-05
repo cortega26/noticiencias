@@ -105,4 +105,4 @@ La importancia ecológica de las micorrizas no necesita describirse como intelig
 
 ## La pregunta útil para la próxima noticia
 
-Cuando aparezca una gran cifra de carbono, pregunta primero si describe **un flujo, un depósito o un aumento neto de ese depósito**. Después, busca durante cuánto tiempo se midió y qué pérdidas se incluyeron. Nuestra [guía sobre carbono en bosques y suelos](/recursos/carbono-bosques-suelos/) desarrolla esa comparación con un esquema original y ejemplos de lectura.
+Cuando aparezca una gran cifra de carbono, pregunta primero si describe **un flujo, un depósito o un aumento neto de ese depósito**. Después, busca durante cuánto tiempo se midió y qué pérdidas se incluyeron.

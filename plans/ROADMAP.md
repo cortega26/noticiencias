@@ -49,19 +49,20 @@ hilos en §6 al cerrar.
 
 ### Wave 3 — Contenido y superficie
 
-| Plan | Título                 | Por qué va al final                                                                                                                      |
-| ---- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| 004  | Series fate spike      | Decisión binaria barata (S) que rinde más con datos de 003 (¿se lee por secciones?).                                                     |
-| 005  | Recursos library spike | El brief de 3 guías se escribe mejor sabiendo qué proveedor de email (001) y qué métricas (003) existirán para distribuirlas y medirlas. |
+| Plan | Título                 | Por qué va al final                                                                                    |
+| ---- | ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| 004  | Series fate spike      | Decisión binaria barata (S) que rinde más con datos de 003 (¿se lee por secciones?).                   |
+| 005  | Recursos library spike | Cerrado por decisión del operador (2026-12-05): conservar Detector de hype y no ampliar la biblioteca. |
 
 Paralelizables entre sí. Criterio de salida: veredicto registrado (004) y
-brief aprobado (005).
+decisión de alcance registrada (005; expansión rechazada por el operador).
 
 ### Wave 4 — Builds (planes 007–008 redactados; resto al cerrar sus spikes)
 
 Orden de builds decidido (revisión Wave 1, §6): 007 (003-build, observabilidad
 aditiva, sin prerrequisitos) → 008 (001-build, puerta: pregunta abierta 3
-resuelta) → 002-build → 006-reframe → 005-guías. 007 y 008
+resuelta) → 002-build → 006-reframe. La expansión de guías de 005 fue
+rechazada por el operador. 007 y 008
 nunca en paralelo (ambos tocan `src/config.yaml` + `CommonMeta.astro:11`).
 Regla: ningún build arranca sin su ADR en `Accepted`.
 
@@ -76,18 +77,18 @@ Orden global recomendado (cruza las Waves por leverage):
 | 3   | 002 corrections loop spike                                      | spike      | DONE (ADR-0010 Accepted 2026-09-17, PR #171)                                                               |
 | 4   | 006 social graduation spike                                     | spike      | BLOCKED (owner: social operator): STOP condition; publishing enabled; no spec or operational change        |
 | 5   | 004 series fate spike                                           | spike      | DONE (SUPERSEDED — 3 series vivas, veredicto en README)                                                    |
-| 6   | 005 recursos library spike                                      | spike      | BLOCKED (owner: repo operator): STOP condition; three recursos pages exist; re-scope before drafting       |
+| 6   | 005 recursos library spike                                      | spike      | REJECTED (owner 2026-12-05): keep Detector de hype only                                                    |
 | 7   | ADRs 0009–0011: revisión y `Accepted`/rechazo                   | decisión   | DONE (0009/0010 Accepted; 0011 superseded in part by 0012); plan 006's active-flag stop remains unresolved |
 | 8   | Builds 007 (003-build) y 008 (001-build)                        | build      | DONE (007 vía PR #176, 008 vía PR #179; ambos 2026-09-16)                                                  |
 | 9   | Primer informe periódico de crecimiento (`transparencia.md:27`) | entregable | BLOQUEADO por 003-build + 1 período de datos                                                               |
 | 10  | Notificación a lectores de artículos corregidos (defer de 002)  | entregable | BLOQUEADO por 001-build + 002-build                                                                        |
 | 11  | Feedback de performance social a curaduría (defer de 006)       | entregable | BLOQUEADO por 003-build + 006-reframe (auditoría)                                                          |
 
-Ítems diferidos heredados de los planes (no perder): guías #4+ y
-traducciones (005), índice público `/correcciones/` (002), elementos
-interactivos en guías (005, solo con evidencia), exclusión de ruta del
-Worker revisitada con datos reales (003/ADR-0008), adaptadores de nuevas
-redes tras un mes estable (006), copy A/B del formulario (001, necesita 003).
+Ítems diferidos heredados de los planes (no perder): índice público
+`/correcciones/` (002), exclusión de ruta del Worker revisitada con datos
+reales (003/ADR-0008), adaptadores de nuevas redes tras un mes estable
+(006), copy A/B del formulario (001, necesita 003). La expansión de recursos
+(005) fue rechazada por el operador el 2026-12-05.
 
 ## §3. Scoreboard — actualizar al cerrar cada plan
 
@@ -101,7 +102,7 @@ el estado.
 | 002  | `docs/adr/0010-correction-policy.md`  | DONE (Accepted 2026-09-17)                  | `advisor/002-correction-policy-spike`  | PR #171                                   | Codex P1/P2 atendidos                                                                       | 2026-09-17   |
 | 003  | `docs/adr/0011-traffic-analytics.md`  | DONE                                        | `advisor/003-traffic-analytics-spike`  | `00f0b50` + PR #170 (revisión/acceptance) | advisor re-run: lint+validate+doc-drift+test:audit(648) OK; alcance 1 archivo; sin secretos | 2026-09-15   |
 | 004  | veredicto en `plans/README.md`        | DONE (SUPERSEDED 2026-09-17)                | `advisor/004-series-fate-spike`        | PR #172                                   | serie viva verificada (21 posts)                                                            | 2026-09-17   |
-| 005  | `docs/recursos-library-brief.md`      | BLOCKED (plan STOP; owner: repo operator)   | —                                      | —                                         | three recursos pages exist; no new brief or guide drafted under this plan                   | 2026-12-05   |
+| 005  | `docs/recursos-library-brief.md`      | REJECTED (owner decision: one page only)    | `codex/one-resource`                   | pending PR                                | Detector de hype retained; carbon and exoplanet pages and active links removed              | 2026-12-05   |
 | 006  | `docs/adr/0012-social-graduation.md`  | BLOCKED (plan STOP; owner: social operator) | —                                      | —                                         | live flag active; workflow execution observed; external delivery remains UNKNOWN            | 2026-12-05   |
 
 Estados: TODO | IN PROGRESS (con fecha de inicio) | DONE | BLOCKED (motivo en una línea) | REJECTED (justificación en una línea).
@@ -140,14 +141,14 @@ Formato de registro (una línea por eslabón, con enlaces cuando existan):
 
 `- [plan] → spike <rama/commit> → ADR <estado> → build <plan/PR> → deploy <fecha> → verifica <comando>`
 
-| Plan | Hallazgo origen                                                                                                | Spike                | ADR/brief (estado)                           | Build | Deploy/efecto                                   |
-| ---- | -------------------------------------------------------------------------------------------------------------- | -------------------- | -------------------------------------------- | ----- | ----------------------------------------------- |
-| 001  | Boletín prometido sin backend (`config.yaml:85` vacío; hype-guide promete envío viernes)                       | `714caa9` 2026-09-15 | 0009 Proposed (Buttondown)                   | —     | —                                               |
-| 002  | Correcciones prometidas sin salida visible (intake R2 sí, display no)                                          | —                    | 0010 Accepted 2026-09-17                     | —     | —                                               |
-| 003  | Cero señal de tráfico; pregunta diferida ADR-0008                                                              | `00f0b50` 2026-09-15 | 0011 Proposed (Cloudflare WA)                | —     | —                                               |
-| 004  | `/series/` placeholder con 0 posts usando `series:` (SUPERSEDED 2026-09-17: 21 posts en 3 series vivas)        | —                    | veredicto SUPERSEDED                         | —     | —                                               |
-| 005  | As of 2026-09-15, `/recursos/` had one page; three pages now exist.                                            | —                    | STOP condition recorded (BLOCKED 2026-12-05) | —     | no guide or component change                    |
-| 006  | As of 2026-09-17, publishing was already enabled; the live flag remains enabled and delivery proof is unknown. | —                    | STOP condition recorded (BLOCKED 2026-12-05) | —     | no flag, workflow, credential or channel change |
+| Plan | Hallazgo origen                                                                                                | Spike                | ADR/brief (estado)                            | Build      | Deploy/efecto                                   |
+| ---- | -------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------- | ---------- | ----------------------------------------------- |
+| 001  | Boletín prometido sin backend (`config.yaml:85` vacío; hype-guide promete envío viernes)                       | `714caa9` 2026-09-15 | 0009 Proposed (Buttondown)                    | —          | —                                               |
+| 002  | Correcciones prometidas sin salida visible (intake R2 sí, display no)                                          | —                    | 0010 Accepted 2026-09-17                      | —          | —                                               |
+| 003  | Cero señal de tráfico; pregunta diferida ADR-0008                                                              | `00f0b50` 2026-09-15 | 0011 Proposed (Cloudflare WA)                 | —          | —                                               |
+| 004  | `/series/` placeholder con 0 posts usando `series:` (SUPERSEDED 2026-09-17: 21 posts en 3 series vivas)        | —                    | veredicto SUPERSEDED                          | —          | —                                               |
+| 005  | Owner directed that only `/recursos/detector-de-hype/` remain.                                                 | —                    | Scope decision recorded (REJECTED 2026-12-05) | pending PR | two routes and active links removed             |
+| 006  | As of 2026-09-17, publishing was already enabled; the live flag remains enabled and delivery proof is unknown. | —                    | STOP condition recorded (BLOCKED 2026-12-05)  | —          | no flag, workflow, credential or channel change |
 
 La fila inicial conserva el hallazgo original. Los estados BLOCKED aplican
 las condiciones STOP originales; hace falta revisar el alcance antes de
