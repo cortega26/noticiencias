@@ -102,11 +102,7 @@ export function runPrePublishChecks(checks, { runCheck }) {
   return { diagnostics, hasFailures };
 }
 
-function main() {
-  const { diagnostics, hasFailures } = runPrePublishChecks(CHECKS, {
-    runCheck: runSubprocessCheck,
-  });
-
+function writeDiagnostics(diagnostics) {
   // Write aggregated diagnostics for backend notification.
   const dataDir = resolve(REPO_ROOT, 'data');
   try {
@@ -117,7 +113,10 @@ function main() {
 
   const payloadPath = resolve(dataDir, 'pre-publish-diagnostics.json');
   writeFileSync(payloadPath, JSON.stringify(diagnostics, null, 2));
+  return payloadPath;
+}
 
+function logCheckResults(diagnostics) {
   console.log(`\n[pre-publish-gate] Ran ${CHECKS.length} checks:`);
   for (const d of diagnostics) {
     const icon = d.status === 'pass' ? '✅' : d.status === 'warning' ? '⚠️' : '❌';
@@ -125,27 +124,36 @@ function main() {
     const detail = d.status === 'pass' ? '' : ` (${errorCount} issue(s))`;
     console.log(`  ${icon} ${d.check}${detail}`);
   }
+}
+
+function notifyBackend(payloadPath) {
+  const webhookUrl = process.env.BACKEND_WEBHOOK_URL;
+  if (!webhookUrl) return;
+
+  console.log(`[pre-publish-gate] Notifying backend at ${webhookUrl}...`);
+  spawnSync(
+    'node',
+    [resolve(__dirname, 'backend-notify.js'), '--status=fail', `--payload-file=${payloadPath}`],
+    {
+      cwd: REPO_ROOT,
+      timeout: 15000,
+      encoding: 'utf-8',
+      stdio: 'inherit',
+    }
+  );
+}
+
+function main() {
+  const { diagnostics, hasFailures } = runPrePublishChecks(CHECKS, {
+    runCheck: runSubprocessCheck,
+  });
+  const payloadPath = writeDiagnostics(diagnostics);
+  logCheckResults(diagnostics);
 
   if (hasFailures) {
     console.error(`\n[pre-publish-gate] GATE FAILED — blocking deployment.`);
     console.error(`[pre-publish-gate] Diagnostics written to: ${payloadPath}`);
-
-    // Notify backend if webhook URL is configured.
-    const webhookUrl = process.env.BACKEND_WEBHOOK_URL;
-    if (webhookUrl) {
-      console.log(`[pre-publish-gate] Notifying backend at ${webhookUrl}...`);
-      spawnSync(
-        'node',
-        [resolve(__dirname, 'backend-notify.js'), '--status=fail', `--payload-file=${payloadPath}`],
-        {
-          cwd: REPO_ROOT,
-          timeout: 15000,
-          encoding: 'utf-8',
-          stdio: 'inherit',
-        }
-      );
-    }
-
+    notifyBackend(payloadPath);
     process.exit(1);
   }
 

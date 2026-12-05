@@ -153,7 +153,7 @@ And check mobile (375px) & desktop (1280px) card rendering via `npm run test:vis
 ## Test plan
 
 - Unit test in `tests/search-integration.test.ts` (or `tests/search-index.test.ts`): stub `globalThis.fetch`, invoke `loadIndex()`, assert `cache: 'no-cache'` (not `'force-cache'`).
-- Dist verification: `npm run build && npm run test:dist && npm run test:audit` confirms built cards render cleanly without relative-time strings like `hace ` baked into static card `<time>` tags.
+- Dist verification: `npm run build && npm run test:dist && npm run test:audit` confirms built cards render cleanly without relative-time strings like `hace` baked into static card `<time>` tags.
 
 ## Done criteria
 

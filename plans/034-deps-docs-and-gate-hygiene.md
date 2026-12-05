@@ -41,7 +41,7 @@ Several small hygiene, documentation, and test-coverage gaps have accumulated at
   - `- **No PII**: events carry paths, slugs, domains and form ids. The only free-text param is the search term, disclosed in \`privacidad.md\`.`
   - Current `src/components/common/SearchInterface.astro` sends only `results_count` for `search`; raw query text and a length bucket are not sent. The original Step 2 proposal to document `search_length` was corrected after source inspection.
 - `docs/ANALYTICS_OPERATOR_CHECKLIST.md:89-93`:
-  - Line 89: `1. \`curl -s https://noticiencias.com/ | grep -c google-site-verification\` → \`1\`.`
+  - Line 89: Run `curl -s "$SITE_URL" | grep -c google-site-verification` with `SITE_URL` set to the [production home page](https://noticiencias.com/); the expected result is `1`.
   - Line 93: `5. En **Explorar** o **DebugView**, dispara un envío del boletín, un clic a una fuente, un scroll y una búsqueda, y confirma \`newsletter_submit\`, ...`
 - `.env.example:5-6`:
   - `# Set to "r2" to enable CDN delivery; defaults to "local"`

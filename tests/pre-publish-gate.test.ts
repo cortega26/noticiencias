@@ -28,7 +28,9 @@ describe('runPrePublishChecks', () => {
       filesCount: 1,
       errors: [{ file: 'post.md', message: 'invalid tag' }],
     };
-    const runCheck = () => ({ stdout: JSON.stringify(diagnostic) });
+    function runCheck() {
+      return { stdout: JSON.stringify(diagnostic) };
+    }
 
     const result = runPrePublishChecks([{ name: 'tags' }], { runCheck });
 

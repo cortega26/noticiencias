@@ -824,12 +824,15 @@ async function verifyDeletedRouteUnavailable(
   let lastBlockedWarning = null;
   let lastFailure = null;
 
-  const isUnavailableStatus = (status) => status === 404 || status === 410;
-  const logUnavailable = (result) => {
+  function isUnavailableStatus(status) {
+    return status === 404 || status === 410;
+  }
+
+  function logUnavailable(result) {
     logger.info(
       `${GREEN}[PASS] Deleted route unavailable: ${routePath} (${formatStatus(result.status)})${RESET}`
     );
-  };
+  }
 
   for (let attemptIndex = 0; attemptIndex < retryDelaysMs.length; attemptIndex += 1) {
     const delayMs = retryDelaysMs[attemptIndex];

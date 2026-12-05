@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEPLOY_WORKFLOW_PATH, REQUIRED_DEPLOY_JOBS } from '../../scripts/social/github.js';
 import { BUFFER_OUTCOME } from '../../scripts/social/providers/buffer.js';
-import { createBlueskyClient, encodeTid } from '../../scripts/social/providers/bluesky.js';
+import { encodeTid, type createBlueskyClient } from '../../scripts/social/providers/bluesky.js';
 import { GENERATOR_VERSION } from '../../scripts/social/content.js';
 import { runDistribution } from '../../scripts/social/publish.js';
 import { loadState, recordIntent, recordReconciliation } from '../../scripts/social/state.js';
