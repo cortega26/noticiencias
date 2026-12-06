@@ -195,7 +195,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Install Worker dependencies
-        # The Worker has its own package.json/lockfile; the pool-based suite
+        # The Worker has its own package.json/lockfile; the runtime suite
         # needs its node_modules installed before it can run.
         working-directory: workers
         run: npm ci
@@ -206,7 +206,7 @@ jobs:
 
       - name: ⚙️ Worker suite (fetch-boundary + coverage, workerd runtime)
         # Plan 031 Step 3/4: the Worker tests run inside the real workerd
-        # runtime via @cloudflare/vitest-pool-workers (fetch routing, CORS,
+        # runtime via @cloudflare/vitest-plugin (fetch routing, CORS,
         # R2/KV bindings) with coverage thresholds — the deploy-worker gate
         # also runs them on workers/** changes.
         working-directory: workers

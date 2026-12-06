@@ -17,7 +17,7 @@ npm run test:audit   # Run tests
 
 - Static Astro 7 site, server-first rendering, no React islands
 - Content schema is sealed: `src/content.config.ts` is a cross-repo contract
-- Pages compose layouts/components; `template` may import `ds`, while `ds` must not import `template`. Shared image behavior lives in `common`.
+- Pages compose layouts and components. `ds/` owns presentational primitives, `common/` owns site-specific fragments, and layouts own page chrome. `components/template/` and `layouts/template/` were retired by ADR-0014 and must not be recreated.
 - Utilities stay mostly pure; reused browser helpers belong in explicit `src/utils/browser/` modules.
 - Content normalization belongs before rendering; components don't fix broken data
 

@@ -442,26 +442,30 @@ export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFu
   if (!isBlogEnabled || !isBlogTagRouteEnabled) return [];
 
   const posts = await fetchPosts();
-  const tags: Record<string, Taxonomy> = {};
-  posts.map((post) => {
-    if (Array.isArray(post.tags)) {
-      post.tags.map((tag) => {
-        tags[tag?.slug] = tag;
-      });
-    }
-  });
+  const tagsBySlug = new Map<string, Taxonomy>();
+  const postsByTag = new Map<string, Post[]>();
+  for (const post of posts) {
+    const seenTagSlugs = new Set<string>();
+    for (const tag of post.tags ?? []) {
+      tagsBySlug.set(tag.slug, tag);
+      if (seenTagSlugs.has(tag.slug)) continue;
+      seenTagSlugs.add(tag.slug);
 
-  return Array.from(Object.keys(tags)).flatMap((tagSlug) => {
-    const tagPosts = posts.filter(
-      (post) => Array.isArray(post.tags) && post.tags.find((elem) => elem.slug === tagSlug)
-    );
+      const tagPosts = postsByTag.get(tag.slug) ?? [];
+      tagPosts.push(post);
+      postsByTag.set(tag.slug, tagPosts);
+    }
+  }
+
+  return Array.from(tagsBySlug.entries()).flatMap(([tagSlug, tag]) => {
+    const tagPosts = postsByTag.get(tagSlug) ?? [];
     // Computed once per tag here so tag pages derive from props instead of
     // re-fetching the collection and re-scanning it per page (plan 013).
     const relatedTopics = getRelatedTopics(posts, tagSlug, 8);
     return paginate(tagPosts, {
       params: { tag: tagSlug, blog: TAG_BASE || undefined },
       pageSize: blogPostsPerPage,
-      props: { tag: tags[tagSlug], tagPosts, relatedTopics },
+      props: { tag, tagPosts, relatedTopics },
     });
   });
 };

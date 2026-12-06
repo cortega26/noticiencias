@@ -153,6 +153,48 @@ function mockFetchSequence(sequence: Array<Response | Error>) {
   });
 }
 
+function healthyDeploymentResponses() {
+  return [
+    htmlResponse(createHomeHtml(), 200, securityHeaders()),
+    htmlResponse(
+      createArticleHtml({
+        heroSrc: '/images/uno.jpg',
+        ogImage: 'https://noticiencias.com/images/uno.jpg',
+      })
+    ),
+    new Response('image uno', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
+    htmlResponse(
+      createArticleHtml({
+        heroSrc: '/images/dos.jpg',
+        ogImage: 'https://noticiencias.com/images/dos.jpg',
+      })
+    ),
+    new Response('image dos', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
+    htmlResponse(
+      createArticleHtml({
+        heroSrc: '/images/tres.jpg',
+        ogImage: 'https://noticiencias.com/images/tres.jpg',
+      })
+    ),
+    new Response('image tres', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
+    htmlResponse(`
+      <!doctype html>
+      <html>
+        <head><title>Noticiencias | Buscar</title></head>
+        <body>
+          <main><h1>Buscador</h1></main>
+          <script type="module" src="/_astro/ClientRouter.js"></script>
+        </body>
+      </html>
+    `),
+    jsonResponse(validSearchArtifact({ '0': { title: 'Uno', url: '/ciencia/uno/' } })),
+    new Response('<rss><channel><title>Noticiencias</title></channel></rss>', {
+      status: 200,
+      headers: { 'content-type': 'application/xml; charset=utf-8' },
+    }),
+  ];
+}
+
 describe('Post-deploy deploy checker', () => {
   it('accepts the required live security headers on the custom domain', () => {
     expect(() =>
@@ -183,45 +225,8 @@ describe('Post-deploy deploy checker', () => {
   });
 
   it('passes on an immediate healthy deployment', async () => {
-    const fetchImpl = mockFetchSequence([
-      htmlResponse(createHomeHtml(), 200, securityHeaders()),
-      htmlResponse(
-        createArticleHtml({
-          heroSrc: '/images/uno.jpg',
-          ogImage: 'https://noticiencias.com/images/uno.jpg',
-        })
-      ),
-      new Response('ok', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
-      htmlResponse(
-        createArticleHtml({
-          heroSrc: '/images/dos.jpg',
-          ogImage: 'https://noticiencias.com/images/dos.jpg',
-        })
-      ),
-      new Response('ok', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
-      htmlResponse(
-        createArticleHtml({
-          heroSrc: '/images/tres.jpg',
-          ogImage: 'https://noticiencias.com/images/tres.jpg',
-        })
-      ),
-      new Response('ok', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
-      htmlResponse(`
-        <!doctype html>
-        <html>
-          <head><title>Noticiencias | Buscar</title></head>
-          <body>
-            <main><h1>Buscador</h1></main>
-            <script type="module" src="/_astro/ClientRouter.js"></script>
-          </body>
-        </html>
-      `),
-      jsonResponse(validSearchArtifact({ '0': { title: 'Uno', url: '/ciencia/uno/' } })),
-      new Response('<rss><channel><title>Noticiencias</title></channel></rss>', {
-        status: 200,
-        headers: { 'content-type': 'application/xml; charset=utf-8' },
-      }),
-    ]);
+    silentLogger.info.mockClear();
+    const fetchImpl = mockFetchSequence(healthyDeploymentResponses());
 
     const result = await runPostDeployCheck('https://noticiencias.com/', {
       deletedRoutes: [],
@@ -235,6 +240,7 @@ describe('Post-deploy deploy checker', () => {
     expect(result.success).toBe(true);
     expect(result.warnings).toEqual([]);
     expect(fetchImpl).toHaveBeenCalledTimes(10);
+    expect(silentLogger.info.mock.calls.flat().join('\n')).not.toContain('Category Coverage');
   });
 
   it('retries a transient 503 and succeeds within the retry window', async () => {
@@ -529,43 +535,7 @@ describe('Post-deploy deploy checker', () => {
 
   it('fails when a deleted route still returns 200 after deploy', async () => {
     const fetchImpl = mockFetchSequence([
-      htmlResponse(createHomeHtml(), 200, securityHeaders()),
-      htmlResponse(
-        createArticleHtml({
-          heroSrc: '/images/uno.jpg',
-          ogImage: 'https://noticiencias.com/images/uno.jpg',
-        })
-      ),
-      new Response('ok', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
-      htmlResponse(
-        createArticleHtml({
-          heroSrc: '/images/dos.jpg',
-          ogImage: 'https://noticiencias.com/images/dos.jpg',
-        })
-      ),
-      new Response('ok', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
-      htmlResponse(
-        createArticleHtml({
-          heroSrc: '/images/tres.jpg',
-          ogImage: 'https://noticiencias.com/images/tres.jpg',
-        })
-      ),
-      new Response('ok', { status: 200, headers: { 'content-type': 'image/jpeg' } }),
-      htmlResponse(`
-        <!doctype html>
-        <html>
-          <head><title>Noticiencias | Buscar</title></head>
-          <body>
-            <main><h1>Buscador</h1></main>
-            <script type="module" src="/_astro/ClientRouter.js"></script>
-          </body>
-        </html>
-      `),
-      jsonResponse(validSearchArtifact({ '0': { title: 'Uno', url: '/ciencia/uno/' } })),
-      new Response('<rss><channel><title>Noticiencias</title></channel></rss>', {
-        status: 200,
-        headers: { 'content-type': 'application/xml; charset=utf-8' },
-      }),
+      ...healthyDeploymentResponses(),
       htmlResponse('<html><head><title>Old deleted page</title></head><body>stale</body></html>'),
     ]);
 
@@ -579,6 +549,118 @@ describe('Post-deploy deploy checker', () => {
         logger: silentLogger,
       })
     ).rejects.toThrow(/Deleted route still resolves successfully/);
+  });
+
+  it.each([404, 410])(
+    'accepts HTTP %s as evidence that a deleted route is unavailable',
+    async (status) => {
+      const fetchImpl = mockFetchSequence([
+        ...healthyDeploymentResponses(),
+        new Response('', { status }),
+      ]);
+
+      const result = await runPostDeployCheck('https://noticiencias.com/', {
+        deletedRoutes: [{ path: '/ciencia/eliminado/' }],
+        mode: 'hybrid',
+        fetchImpl,
+        retryDelaysMs: [0],
+        sleep: async () => {},
+        logger: silentLogger,
+      });
+
+      expect(result).toEqual({ success: true, warnings: [] });
+    }
+  );
+
+  it.each([401, 403])(
+    'does not treat an unrelated HTTP %s as proof of deletion',
+    async (status) => {
+      const fetchImpl = mockFetchSequence([
+        ...healthyDeploymentResponses(),
+        new Response('denied', { status }),
+      ]);
+
+      await expect(
+        runPostDeployCheck('https://noticiencias.com/', {
+          deletedRoutes: [{ path: '/ciencia/eliminado/' }],
+          mode: 'hybrid',
+          fetchImpl,
+          retryDelaysMs: [0],
+          sleep: async () => {},
+          logger: silentLogger,
+        })
+      ).rejects.toThrow(new RegExp(`Failed to verify deleted route: .*HTTP ${status}`));
+    }
+  );
+
+  it('retries a transient curl result after an edge block and accepts a later 404', async () => {
+    const fetchImpl = mockFetchSequence([
+      ...healthyDeploymentResponses(),
+      edgeBlockedResponse(),
+      new Response('', { status: 404 }),
+    ]);
+    const curlRunner = vi.fn(async () => curlResult('temporary failure', 503));
+
+    const result = await runPostDeployCheck('https://noticiencias.com/', {
+      deletedRoutes: [{ path: '/ciencia/eliminado/' }],
+      mode: 'hybrid',
+      fetchImpl,
+      curlRunner,
+      retryDelaysMs: [0, 1],
+      sleep: async () => {},
+      logger: silentLogger,
+    });
+
+    expect(result).toEqual({ success: true, warnings: [] });
+    expect(curlRunner).toHaveBeenCalledTimes(1);
+    expect(fetchImpl).toHaveBeenCalledTimes(12);
+  });
+
+  it('fails when curl stays transient after edge blocks exhaust deleted-route retries', async () => {
+    const fetchImpl = mockFetchSequence([
+      ...healthyDeploymentResponses(),
+      edgeBlockedResponse(),
+      edgeBlockedResponse(),
+    ]);
+    const curlRunner = vi.fn(async () => curlResult('temporary failure', 503));
+
+    await expect(
+      runPostDeployCheck('https://noticiencias.com/', {
+        deletedRoutes: [{ path: '/ciencia/eliminado/' }],
+        mode: 'hybrid',
+        fetchImpl,
+        curlRunner,
+        retryDelaysMs: [0, 1],
+        sleep: async () => {},
+        logger: silentLogger,
+      })
+    ).rejects.toThrow(/Failed to verify deleted route: .*HTTP 503/);
+    expect(curlRunner).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the hybrid warning when fetch and curl remain edge-blocked', async () => {
+    const fetchImpl = mockFetchSequence([
+      ...healthyDeploymentResponses(),
+      edgeBlockedResponse(),
+      edgeBlockedResponse(),
+    ]);
+    const curlRunner = vi.fn(async () =>
+      curlResult('<html>Attention Required</html>', 403, { server: 'cloudflare', 'cf-ray': 'abc' })
+    );
+
+    const result = await runPostDeployCheck('https://noticiencias.com/', {
+      deletedRoutes: [{ path: '/ciencia/eliminado/' }],
+      mode: 'hybrid',
+      fetchImpl,
+      curlRunner,
+      retryDelaysMs: [0, 1],
+      sleep: async () => {},
+      logger: silentLogger,
+    });
+
+    expect(result.success).toBe(true);
+    expect(result.warnings).toHaveLength(1);
+    expect(String(result.warnings[0])).toContain('remained blocked');
   });
 
   it('fails when an article hero is AVIF-only inside the article page', async () => {
@@ -629,6 +711,70 @@ describe('Post-deploy deploy checker', () => {
     ).rejects.toThrow(
       /Failed to fetch https:\/\/noticiencias.com\/images\/uno.jpg: fetch HTTP 404/
     );
+  });
+
+  it.each([
+    {
+      description: 'HTML with a 200 response',
+      response: () =>
+        new Response('<html>not an image</html>', { headers: { 'content-type': 'text/html' } }),
+      expected: /non-image Content-Type.*text\/html/,
+    },
+    {
+      description: 'an absent Content-Type',
+      response: () => {
+        const response = new Response('not an image');
+        response.headers.delete('content-type');
+        return response;
+      },
+      expected: /non-image Content-Type.*missing/,
+    },
+    {
+      description: 'an empty image body',
+      response: () => new Response('', { headers: { 'content-type': 'image/jpeg' } }),
+      expected: /empty body/,
+    },
+  ])('rejects an article hero response containing $description', async ({ response, expected }) => {
+    const fetchImpl = mockFetchSequence([
+      htmlResponse(createHomeHtml(), 200, securityHeaders()),
+      htmlResponse(createArticleHtml({ heroSrc: '/images/uno.jpg' })),
+      response(),
+    ]);
+
+    await expect(
+      runPostDeployCheck('https://noticiencias.com/', {
+        deletedRoutes: [],
+        mode: 'hybrid',
+        fetchImpl,
+        retryDelaysMs: [0],
+        sleep: async () => {},
+        logger: silentLogger,
+      })
+    ).rejects.toThrow(expected);
+  });
+
+  it('validates the image returned by curl when curl resolves an edge-blocked hero probe', async () => {
+    const fetchImpl = mockFetchSequence([
+      htmlResponse(createHomeHtml(), 200, securityHeaders()),
+      htmlResponse(createArticleHtml({ heroSrc: '/images/uno.jpg' })),
+      edgeBlockedResponse(),
+    ]);
+    const curlRunner = vi.fn(async () =>
+      curlResult('<html>not an image</html>', 200, { 'content-type': 'text/html' })
+    );
+
+    await expect(
+      runPostDeployCheck('https://noticiencias.com/', {
+        deletedRoutes: [],
+        mode: 'hybrid',
+        fetchImpl,
+        curlRunner,
+        retryDelaysMs: [0],
+        sleep: async () => {},
+        logger: silentLogger,
+      })
+    ).rejects.toThrow(/non-image Content-Type.*text\/html/);
+    expect(curlRunner).toHaveBeenCalledTimes(1);
   });
 
   it('fails when article og:image falls back to the default placeholder', async () => {

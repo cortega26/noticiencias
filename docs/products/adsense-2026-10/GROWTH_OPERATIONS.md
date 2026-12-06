@@ -2,7 +2,18 @@
 
 **Posicionamiento:** ciencia con evidencia en español claro. Primeros portafolios: clima/ecología y espacio. Una unidad editorial sustantiva por semana: reparación o avance de guía; una pieza breve adicional solo si cabe sin reducir revisión. Sin presupuesto nuevo, campañas pagadas, envíos ni publicaciones sociales automáticas.
 
-## Mapa inicial de oportunidades
+## Estado de la medición al 2026-12-03
+
+| Fuente               | Evidencia y alcance                                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Noticiencias público | GET de [Boletín](https://noticiencias.com/newsletter/) y [ads.txt](https://noticiencias.com/ads.txt) devuelven HTTP 200. El boletín ofrece RSS y carece de formulario de suscripción. El archivo incluye la entrada de Google esperada.       |
+| Search Console y GA4 | **UNKNOWN** para las cifras actuales. El conector no devolvió propiedades accesibles durante esta revisión. Las cifras de octubre y noviembre conservan sus respectivos periodos históricos.                                                  |
+| AdSense y cobros     | **UNKNOWN** para estado actual de la cuenta, último rastreo del archivo e ingresos. El GET solo acredita disponibilidad pública del archivo.                                                                                                  |
+| Portadas             | El [registro visual](../../VISUAL_QUALITY_LOG.md) documenta la comprobación pública de los dos lotes de renovación. La aprobación visual, la revisión científica independiente y los términos de uso comercial requieren su propia evidencia. |
+
+Con cada actualización registrar fuente, ventana, fecha de extracción y cobertura. Usar **UNKNOWN** para cifras sin evidencia vigente. En el seguimiento semanal, anotar la fuente que falta y la decisión que depende de ella. Para RER28 usar el [contrato de métricas](../../EDITORIAL_METRICS.md#3a-returning-engaged-readers-over-28-days-rer28-v1).
+
+## Mapa inicial de oportunidades (histórico)
 
 El snapshot aportado por la investigación del plan cubre 22-sep→19-oct: 22 clics, 169 impresiones, 18 clics de marca visibles. Esta rama no volvió a consultar GSC ni cuenta con una exportación de consultas; los 4 clics restantes **no se clasifican automáticamente como no-marca**. Consultas omitidas/anónimas deben quedar separadas. No se inventan volúmenes de demanda.
 
@@ -12,7 +23,9 @@ Consulta de solo lectura en la interfaz de la propiedad `sc-domain:noticiencias.
 
 En los primeros diez ejemplos de «rastreada, actualmente sin indexar» aparecieron las guías `/recursos/carbono-bosques-suelos/` y `/recursos/exoplanetas-atmosferas-biosignaturas/`, junto con ocho feeds `/temas/*/rss.xml`. La tabla mostraba rastreos individuales hasta el 24-oct, aunque el encabezado del informe indicaba actualización del 22-oct; conservar ambas fechas sin deducir el estado actual de cada URL. No se inspeccionaron los 40 ejemplos ni se solicitó validación o indexación.
 
-En Sitemaps, `https://noticiencias.com/sitemap-index.xml` figuraba enviado el 10-oct, leído por última vez el 24-oct, con estado «Correcto» y 102 páginas descubiertas; páginas descubiertas no equivale a páginas indexadas. La vista general mostraba «Sin datos» de Core Web Vitals para móvil y ordenador. Estos datos preceden a las modificaciones locales aún no publicadas y no cierran el gate operativo. El conector GSC Wizard devolvió `subscription_required`; la consulta anterior se hizo directamente en Search Console sin modificar su configuración.
+**Cambio de alcance y despliegue — 2026-12-05:** el operador decidió conservar únicamente `/recursos/detector-de-hype/`. PR #471 retiró del código las dos rutas citadas aquí y Pages #683 desplegó el cambio. La portada pública enlaza solo al Detector, esa ruta carga, las dos rutas retiradas muestran la página 404 y el sitemap solo enumera el Detector entre los recursos. El run social #274 completó su dry-run de solo lectura con Publish y Reconcile omitidos; `SOCIAL_PUBLISH_ENABLED` se restauró a `true`. Las referencias siguientes documentan propuestas históricas, no tareas para publicar.
+
+En Sitemaps, `https://noticiencias.com/sitemap-index.xml` figuraba enviado el 10-oct, leído por última vez el 24-oct, con estado «Correcto» y 102 páginas descubiertas; páginas descubiertas no equivale a páginas indexadas. La vista general mostraba «Sin datos» de Core Web Vitals para móvil y ordenador. Esos datos son un corte histórico anterior al despliegue y no describen la indexación actual ni cierran el gate operativo. El conector GSC Wizard devolvió `subscription_required`; la consulta anterior se hizo directamente en Search Console sin modificar su configuración.
 
 | Familia                     | Evidencia de demanda actual                                           | Página/acción                                                      | Pregunta concreta a resolver                            |
 | --------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
@@ -47,21 +60,24 @@ Ventana GSC: 28 d asentados, mismo desfase de cierre cada semana; GA 4: 7/28 d c
 | Clics de marca visibles / no clasificados      | Dos conteos separados                                                    | UNKNOWN   | No restar marca del total y llamar al resto no-marca                            |
 | Segunda lectura                                | Sesiones consentidas con ≥2 artículos distintos                          | UNKNOWN   | Eventos disponibles y denominador; si no existe medición, UNKNOWN               |
 | Clics a fuentes                                | Eventos consentidos de enlaces externos de evidencia                     | UNKNOWN   | No equiparar a lectura de fuente ni contabilizar sin instrumentación verificada |
-| Lectores recurrentes comprometidos             | Definición GA 4 usada, sesiones consentidas                              | UNKNOWN   | No representa visitantes que rechazaron analítica                               |
+| Lectores recurrentes comprometidos             | RER28 v1 del contrato de métricas, sesiones consentidas                  | UNKNOWN   | No representa visitantes que rechazaron analítica                               |
 | Referidos y enlaces ganados                    | Sesiones referidas y nuevos enlaces verificados, separados               | UNKNOWN   | No sumar tráfico directo como referido                                          |
 | Estado técnico/indexación                      | URLs revisadas y fallos concretos                                        | UNKNOWN   | No es umbral de aprobación AdSense                                              |
 | Suscripciones confirmadas                      | Solo tras reactivación verificada del boletín                            | NO APLICA | Formularios ocultos mientras destino/confirmación no se prueben                 |
 
 Consentimiento: no ampliar rastreo ni estimar usuarios no observados. Sin señal o exportación, consignar UNKNOWN, no cero. Cada lunes decidir una reparación prioritaria a partir de gravedad y utilidad, no solo clics.
 
-## Paquetes listos para revisión, no publicados
+## Paquetes para revisión, no publicados (estado por pieza)
 
-| Pieza       | Mensaje propuesto                                                                                                   | Límite que debe viajar con el enlace                                                                          | Visual/canonical                                                                                                                             |
-| ----------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Carbono     | «¿Cuánto carbono recibe un bosque y cuánto permanece? Una comparación para no confundir flujos con almacenamiento.» | Los datos de regeneración no son una tasa universal ni una garantía de compensación.                          | Diagrama original `carbono-flujo-deposito.svg`; `https://noticiencias.com/recursos/carbono-bosques-suelos/` después de despliegue autorizado |
-| Exoplanetas | «Encontrar una molécula no resuelve si hay vida. Estas cuatro preguntas separan señal, atmósfera y explicación.»    | Modelos y mecanismos no biológicos siguen siendo necesarios; ejemplos fechados, no anuncio de descubrimiento. | Diagrama `exoplanetas-evidencia.svg`; `https://noticiencias.com/recursos/exoplanetas-atmosferas-biosignaturas/` después de despliegue        |
-| Hongos      | «Corregimos una confusión: transferir carbono a hongos no equivale a guardarlo permanentemente.»                    | La estimación global es incierta y temporal.                                                                  | Imagen generada identificada como ilustración; URL original conservada, solo promover versión corregida aprobada                             |
-| Shanidar    | «Un agujero en un hueso permite una hipótesis de lanza; no identifica por sí solo arma, intención o agresor.»       | Cuidado social y deposición funeraria son interpretaciones.                                                   | Ilustración etiquetada; URL original conservada, revisión humana pendiente                                                                   |
+El operador retiró las propuestas de Carbono y Exoplanetas el 2026-12-05;
+se conservan abajo como registro histórico y no deben publicarse ni enlazarse.
+
+| Pieza                  | Mensaje propuesto                                                                                                   | Límite que debe viajar con el enlace                                                                          | Visual/canonical                                                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Carbono (retirado)     | «¿Cuánto carbono recibe un bosque y cuánto permanece? Una comparación para no confundir flujos con almacenamiento.» | Los datos de regeneración no son una tasa universal ni una garantía de compensación.                          | Diagrama original `carbono-flujo-deposito.svg`; ruta retirada por decisión del operador el 2026-12-05            |
+| Exoplanetas (retirado) | «Encontrar una molécula no resuelve si hay vida. Estas cuatro preguntas separan señal, atmósfera y explicación.»    | Modelos y mecanismos no biológicos siguen siendo necesarios; ejemplos fechados, no anuncio de descubrimiento. | Diagrama `exoplanetas-evidencia.svg`; ruta retirada por decisión del operador el 2026-12-05                      |
+| Hongos                 | «Corregimos una confusión: transferir carbono a hongos no equivale a guardarlo permanentemente.»                    | La estimación global es incierta y temporal.                                                                  | Imagen generada identificada como ilustración; URL original conservada, solo promover versión corregida aprobada |
+| Shanidar               | «Un agujero en un hueso permite una hipótesis de lanza; no identifica por sí solo arma, intención o agresor.»       | Cuidado social y deposición funeraria son interpretaciones.                                                   | Ilustración etiquetada; URL original conservada, revisión humana pendiente                                       |
 
 Alt de cada diagrama en la guía. Al adaptar para cada red mantener la limitación incluso si obliga a acortar el gancho. RSS y enlaces desde artículos relacionados son canales propios disponibles; no se promete newsletter.
 

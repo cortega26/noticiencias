@@ -1,6 +1,6 @@
 # Plan 010: Noticiencias measurable growth + monetization operating system
 
-> **Executor instructions:** Read docs/strategy/2026-10-03-strategic-operating-system-v1.md and, in the portfolio-control-plane repository, advisor-plans/spike-reports/006-distribution-findings.md first. This is a bounded direction/measurement plan, not authorization to deploy ads, spend money, change billing or redesign unrelated systems. Preserve current in-flight UX work.
+> **Executor instructions:** Read [the current long-term strategy proposal](../docs/strategy/2026-12-02-long-term-operating-strategy.md) and, in the portfolio-control-plane repository, advisor-plans/spike-reports/006-distribution-findings.md first. Keep the 2026-10-03 strategy as historical context. This is a bounded direction/measurement plan, not authorization to deploy ads, spend money, change billing or redesign unrelated systems. Preserve current in-flight UX work.
 
 ## Status
 
@@ -11,6 +11,8 @@
 - **Category:** direction + measurement
 - **Added:** 2026-10-03 from owner-approved strategy discussion
 - **Origin:** moved 2026-10-04 from the portfolio control plane (`advisor-plans/008`) per its DEC-013 (product decisions live in the owning repository); the control plane keeps only a pointer.
+
+**Status (2026-12-05): DONE as an operating design.** The current strategy and plan-006 evidence were reconciled in [`docs/strategy/2026-12-05-measurable-growth-operating-system.md`](../docs/strategy/2026-12-05-measurable-growth-operating-system.md). The dated baseline preserves unavailable analytics, revenue and delivery values as UNKNOWN; the versioned metric contract and the quality, experiment, capacity and review deliverables are documented. No experiment, account change, spend or publication was authorized. Future implementation plans require separate selection.
 
 ## Objective
 
@@ -36,7 +38,7 @@ Supporting scorecard:
 - revenue
 - efficiency
 
-AdSense is an immediate **controlled monetization experiment**, never a presumed Google News/Search ranking advantage.
+AdSense is a **controlled monetization experiment** after the readiness and account gates are met. Baseline measurement can proceed while editorial readiness work continues.
 
 ## Step 0 — Recon + baseline
 
@@ -55,7 +57,7 @@ Unknown values remain unknown.
 
 Design the smallest additive analytics contract required to measure:
 
-- RER28
+- [RER28 v1](../docs/EDITORIAL_METRICS.md#3a-returning-engaged-readers-over-28-days-rer28-v1), including export feasibility and event coverage
 - second-article rate
 - article 50/90 completion
 - primary-source clicks

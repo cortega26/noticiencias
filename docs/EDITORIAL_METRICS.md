@@ -1,11 +1,23 @@
 # Editorial metrics (GA4)
 
-Status: Active
+Status: Measurement contract. See below for channel availability and reporting evidence.
 Scope: Noticiencias frontend (GA4 `G-BP9KG11S3W`) + newsletter backend (Buttondown)
 Source of truth for events: `src/utils/browser/analytics-events.ts`
 
+**Contract version:** 1.0 — effective 2026-12-05. This version records the
+current event names, parameters and KPI definitions without changing
+instrumentation. Increment the major version when an existing event or KPI
+meaning, window or formula changes; increment the minor version for a new
+event or additive parameter; use a patch for wording that does not change
+measurement. Update this document and the consuming dashboard/report in the
+same change. Record the effective date and migration rule for any changed
+definition; never compare unlike versions as one trend.
+
 This document defines the retention and editorial KPIs of the program and how
-each one is reconstructed from the site's custom events. Event names and params
+each one is reconstructed from the site's custom events. The newsletter rows
+apply after verified reactivation. The public newsletter page offered RSS with
+no signup form on 2026-12-03. See [operating status](SOURCE_OF_TRUTH.md#reader-experience-and-newsletter-status).
+Event names and params
 are the contract: if an event is renamed, this document moves with it in the
 same change.
 
@@ -74,7 +86,16 @@ amplification: `share_click`; topic retention: `topic_follow_click`.
 - **Limitations**: same as KPI 2; a 28-day window needs ~2 months of data
   before it is readable.
 
+### 3a. Returning Engaged Readers over 28 days (RER28), v1
+
+- **Unit and window:** count distinct observed, consented GA4 browser identities across the latest 28 complete calendar days in the property's reporting time zone. Record the exact dates and use the same window length for comparisons.
+- **Qualifying return:** within that window the identity must have an earlier session with an `article_view` and a separate, later session with an `article_view` plus at least one of `article_90`, `primary_source_click`, or views of two distinct article paths in that later session. Count the identity once even if several sessions qualify.
+- **Examples:** two visits with 90% scroll on the second count once. Two articles in the only visit, engagement confined to the first visit, or a first visit outside the window each count zero toward the observed total.
+- **Coverage:** use session-level evidence with enough identity and event coverage to reproduce the calculation. GA4's aggregate returning-user and engaged-session totals cannot establish that the same readers performed both. Report **UNKNOWN** when access, data completeness, or event coverage cannot be verified. The newsletter remains a separate metric in this version. Consent, device identity and scroll behavior limit interpretation.
+
 ### 4. Newsletter conversion
+
+Status: inactive while the signup form remains unavailable.
 
 - **Definition**: share of sessions that saw the capture and completed it.
 - **Formula**: sessions with `newsletter_success` ÷ sessions with
@@ -145,8 +166,9 @@ amplification: `share_click`; topic retention: `topic_follow_click`.
   floor, not a census.
 - **Retention**: 14 months (operator checklist). Comparisons older than that
   are impossible in-product.
-- **No PII**: events carry paths, slugs, domains and form ids. The only
-  free-text param is the search term, disclosed in `privacidad.md`.
+- **No PII**: events carry paths, slugs, domains, form ids and aggregate counts.
+  Search events send only `results_count`; raw query text stays in the browser
+  and is not sent to GA4.
 - **Thresholds and sampling**: GA4 hides low-volume segments; use Explorations
   with enough date range before drawing conclusions from small numbers.
 - **Provider authority**: Buttondown is the authority for confirmed

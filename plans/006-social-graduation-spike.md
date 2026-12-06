@@ -79,11 +79,16 @@ The facts the executor needs, inlined:
 **Provenance**: `declared` = read from `package.json`/`AGENTS.md`, not run by
 the advisor. Broken on unmodified checkout → STOP, report, don't fix.
 
+## Scope correction (2026-12-05)
+
+The original ADR-0012 target conflicts with the existing GA4 ADR-0012. This deliverable is renumbered to ADR-0016, the next unique identifier; the plan file itself is updated only to keep its target and acceptance criteria accurate. The recommendation remains flag-off and documentation-only.
+
 ## Scope
 
 **In scope** (the only files you should modify):
 
-- `docs/adr/0012-social-graduation.md` (create — the spike deliverable)
+- `docs/adr/0016-social-graduation.md` (create — the spike deliverable; ADR-0012 is already assigned)
+- `plans/006-social-graduation-spike.md` (this ADR-path correction only)
 - `plans/README.md` (status row only)
 
 **Out of scope** (do NOT touch):
@@ -158,7 +163,7 @@ in that file.
 
 **Verify**: sketch names exact components and data sources; no code written.
 
-### Step 5: Write `docs/adr/0012-social-graduation.md`
+### Step 5: Write `docs/adr/0016-social-graduation.md`
 
 Follow `docs/adr/0000-adr-template.md` (Status: Proposed): Context (pilot
 state + this plan's evidence), Decision (graduate with checklist / stay
@@ -168,7 +173,8 @@ plus checklist (Step 2), gap verdicts (Step 3), observability sketch
 (Step 4), secret-hygiene note (names only + rotation), max 3 open questions.
 
 **Verify**: `npm run check:doc-drift` exits 0, `npm run test:audit`
-passes, `git status --short` shows only the new ADR + `plans/README.md`.
+passes, and `git status --short` shows only the new ADR, this plan's path
+correction, and `plans/README.md`.
 
 ## Test plan
 
@@ -183,11 +189,11 @@ No production code changes, no new unit tests.
 
 Machine-checkable. ALL must hold:
 
-- [ ] `npm run lint`, `npm run validate:content`, `npm run check:doc-drift`, `npm run test:audit` all exit 0 / pass
-- [ ] `docs/adr/0012-social-graduation.md` exists, follows the 0000 template, contains checkable enablement checklist + gap verdicts + observability sketch
-- [ ] `git diff --name-only <start-SHA>...HEAD -- docs/adr/0012-social-graduation.md plans/README.md` (three dots; `<start-SHA>` is the commit you recorded in Step 0, NOT `8af478b`, which predates unrelated landings and would fail this gate) lists only those two files
-- [ ] `plans/README.md` status row for 006 updated
-- [ ] No secret values, tokens, passwords, or channel IDs anywhere in the new file (names only)
+- [x] `npm run lint`, `npm run typecheck`, `npm run validate:content`, `npm run check:doc-drift`, and `npm run test:audit` all exit 0 / pass
+- [x] `docs/adr/0016-social-graduation.md` exists, follows the 0000 template, contains checkable enablement checklist + gap verdicts + observability sketch
+- [x] `git diff --name-only <start-SHA>...HEAD -- docs/adr/0016-social-graduation.md plans/006-social-graduation-spike.md plans/README.md` (three dots; `<start-SHA>` is the commit you recorded in Step 0, NOT `8af478b`) lists only those three documentation files
+- [x] `plans/README.md` status row for 006 updated
+- [x] No secret values, tokens, passwords, or channel IDs anywhere in the new file (names only)
 
 ## STOP conditions
 

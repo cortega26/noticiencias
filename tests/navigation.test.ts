@@ -56,9 +56,14 @@ describe('navigation data', () => {
     expect(overflow.links?.map((link) => link.text)).toEqual([
       'Arqueología',
       'Series',
-      'Carbono en bosques y suelos',
-      'Exoplanetas y señales de vida',
+      'Detector de hype',
     ]);
+    expect(overflow.links?.map((link) => link.href)).not.toContain(
+      '/recursos/carbono-bosques-suelos/'
+    );
+    expect(overflow.links?.map((link) => link.href)).not.toContain(
+      '/recursos/exoplanetas-atmosferas-biosignaturas/'
+    );
   });
 
   it('always exposes a Buscar action', () => {

@@ -1,12 +1,12 @@
 # Voz Editorial y Posicionamiento de Marca — Noticiencias
 
-> **Status**: Borrador inicial — propuesto el 2026-05-17 para validación del editor.
+> **Estado**: Propuesta de voz del 2026-05-17, pendiente de validación editorial. Nota de vigencia actualizada el 2026-12-03.
 > **Audiencia**: Editores humanos, Agentes de IA, diseñadores, ingenieros front-end.
 > **Relación con otros documentos**:
 >
 > - Complementa `docs/EDITORIAL.md` (que cubre estilo de redacción: anglicismos, cursivas, tono de párrafo).
 > - Está subordinado a `AGENTS.md` (laws técnicas) y `src/content.config.ts` (schema sellado).
-> - Cuando este documento entre en conflicto con una decisión visual ya implementada, **gana este documento** y la implementación debe alinearse.
+> - Las propuestas visuales de este borrador requieren revisión editorial. Para comprobar qué reglas y capas se aplican hoy, consultar [la fuente de verdad técnica](SOURCE_OF_TRUTH.md).
 
 ---
 
@@ -14,9 +14,9 @@
 
 > **Noticiencias hace que la ciencia que importa se sienta tan interesante como realmente es.**
 
-> ⏰ **Pendiente de revisión — 2026-06-17.** Esta Promise se mantiene tal cual por ahora. Queda abierta la pregunta de si "la ciencia que importa" es demasiado estrecha para cubrir contenido adyacente (editorial, opinión sobre internet/tech, cultura) que ya forma parte del portal. El arquetipo 3.5 cubre ese contenido mecánicamente, pero la Promise no lo nombra. Revisar al cumplirse un mes con datos reales de lectores y un inventario actualizado de qué se está publicando.
+> La validación editorial prevista para junio quedó pendiente. El editor puede revisar el alcance de la promesa al disponer de un inventario vigente y evidencia de qué contenidos hacen volver a los lectores.
 
-Esta frase es la única fuente de criterio para resolver decisiones editoriales, de diseño y de producto. Toda decisión —desde el copy de un botón hasta la jerarquía de la portada— debe poder defenderse contra esta frase. Si no se puede, la decisión está mal.
+La promesa orienta el tono y la presentación. Las reglas editoriales de aplicación general y la dirección propuesta del sitio se consultan en la [Guía Editorial](EDITORIAL.md) y la [estrategia de largo plazo](strategy/2026-12-02-long-term-operating-strategy.md).
 
 La promesa contiene una tensión deliberada que define toda la marca:
 
@@ -254,7 +254,7 @@ Auditoría rápida del estado actual al 2026-05-17. Sirve como baseline para med
 
 - Identificar qué afirmación de la sección 1-3 justifica el cambio.
 - Si el cambio contradice una decisión D1-D8 de la sección 4, escribir el contraargumento antes de implementar.
-- Cruzar con `AGENTS.md` para validar que la implementación respeta los límites técnicos (no islas, capas DS → template → pages, schema sellado).
+- Cruzar con `AGENTS.md` para validar que la implementación respeta los límites técnicos (renderizado en servidor y schema sellado).
 
 **Cuando este documento se sienta desactualizado:**
 
@@ -266,15 +266,7 @@ Auditoría rápida del estado actual al 2026-05-17. Sirve como baseline para med
 
 ## 7. Métricas para validar la promesa
 
-La voz editorial no se mide por adjetivos sino por comportamiento de lectores. Las métricas siguientes son las que importan, en orden:
-
-1. **Tiempo medio en artículo** (≥60s = lectura real).
-2. **Bounce rate en home** (referencia: <60% es bueno para portada).
-3. **CTR a fuente original** desde artículos (proxy de "Evidencia a la vista" funcionando).
-4. **Suscripciones al boletín por sesión** (proxy de "Útil" funcionando).
-5. **Retorno semanal** (proxy de la promesa entera).
-
-Sin instrumentación (Plausible, GA o equivalente) en `BaseLayout.astro`, estas métricas no existen. Instrumentar es prerrequisito de cualquier rediseño que se quiera defender con datos.
+Para evaluar la promesa, usar los indicadores de profundidad, clics a fuentes, segunda lectura y retorno definidos en [Métricas editoriales](EDITORIAL_METRICS.md). La conversión del boletín aplica cuando se reactive el formulario y se verifique el flujo. Antes de usar un indicador, confirmar el periodo, la cobertura y el acceso a los datos.
 
 ---
 
@@ -284,15 +276,15 @@ El front-end no genera contenido. Los titulares, deks, cuerpos y metadatos llega
 
 ### 8.1 Mapa de prompts activos
 
-| Prompt                            | Archivo                                                        | Rol en el pipeline                                                                                                                                     |
-| --------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `translator`                      | `noticiencias_news_collector/config/prompts.yaml`              | Traducción fiel del inglés. No editorializa.                                                                                                           |
-| `editor`                          | `noticiencias_news_collector/config/prompts.yaml`              | Reescribe la traducción como artículo Noticiencias. Implementa los seis patrones de apertura legítima.                                                 |
-| `editor_critic`                   | `noticiencias_news_collector/config/prompts.yaml`              | Gate de calidad del cuerpo: evalúa 7 criterios (hook, clarity, structure, rigor, voice, shareability, closing). Bloquea publicación si falla.          |
-| `headline`                        | `noticiencias_news_collector/config/prompts.yaml`              | Genera `direct`, `question`, `benefit`, `excerpt`. Aplica los cinco patrones de gancho de la sección 2.1 + lista negra de adjetivos de la sección 2.4. |
-| `headline_critic`                 | `noticiencias_news_collector/config/prompts.yaml`              | Gate de calidad del titular: valida fidelidad gancho-cuerpo y línea roja de sensacionalismo. Bloquea publicación si falla; hasta 2 reintentos.         |
-| `auditor`                         | `noticiencias_news_collector/config/prompts.yaml`              | Score-card informativo, no bloquea. Alimenta el campo `editorial_score` del frontmatter.                                                               |
-| `EDITORIAL_COUNCIL_SYSTEM_PROMPT` | `noticiencias_news_collector/news_collector/config/prompts.py` | Consejo de 4 roles (Científico, Escéptico, Curioso, Editor) con rúbricas específicas alineadas a este doc.                                             |
+| Prompt                            | Archivo                                                        | Rol en el pipeline                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `translator`                      | `noticiencias_news_collector/config/prompts.yaml`              | Traducción fiel del inglés. No editorializa.                                                                                                                                                                                                                                                                                                                             |
+| `editor`                          | `noticiencias_news_collector/config/prompts.yaml`              | Reescribe la traducción como artículo Noticiencias. Implementa los seis patrones de apertura legítima.                                                                                                                                                                                                                                                                   |
+| `editor_critic`                   | `noticiencias_news_collector/config/prompts.yaml`              | Gate de calidad del cuerpo: evalúa 7 criterios (hook, clarity, structure, rigor, voice, shareability, closing). Su resultado es una señal automática. Los casos que bloquean y el tratamiento de fallos del proveedor se documentan en los [modos editoriales del colector](https://github.com/cortega26/noticiencias_news_collector/blob/main/docs/EDITORIAL_MODES.md). |
+| `headline`                        | `noticiencias_news_collector/config/prompts.yaml`              | Genera `direct`, `question`, `benefit`, `excerpt`. Aplica los cinco patrones de gancho de la sección 2.1 + lista negra de adjetivos de la sección 2.4.                                                                                                                                                                                                                   |
+| `headline_critic`                 | `noticiencias_news_collector/config/prompts.yaml`              | Gate de calidad del titular: valida fidelidad gancho-cuerpo y línea roja de sensacionalismo. Bloquea publicación si falla; hasta 2 reintentos.                                                                                                                                                                                                                           |
+| `auditor`                         | `noticiencias_news_collector/config/prompts.yaml`              | Score-card informativo, no bloquea. Alimenta el campo `editorial_score` del frontmatter.                                                                                                                                                                                                                                                                                 |
+| `EDITORIAL_COUNCIL_SYSTEM_PROMPT` | `noticiencias_news_collector/news_collector/config/prompts.py` | Consejo de 4 roles (Científico, Escéptico, Curioso, Editor) con rúbricas específicas alineadas a este doc.                                                                                                                                                                                                                                                               |
 
 ### 8.2 Correspondencia atributos de voz ↔ prompts
 

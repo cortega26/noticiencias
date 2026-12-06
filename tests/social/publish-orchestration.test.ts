@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEPLOY_WORKFLOW_PATH, REQUIRED_DEPLOY_JOBS } from '../../scripts/social/github.js';
 import { BUFFER_OUTCOME } from '../../scripts/social/providers/buffer.js';
+import { encodeTid, type createBlueskyClient } from '../../scripts/social/providers/bluesky.js';
+import { GENERATOR_VERSION } from '../../scripts/social/content.js';
 import { runDistribution } from '../../scripts/social/publish.js';
+import { loadState, recordIntent, recordReconciliation } from '../../scripts/social/state.js';
 
 const repo = 'example/noticiencias';
 const commit = 'a'.repeat(40);
@@ -27,6 +30,19 @@ const rawManifest = JSON.stringify({
   },
   articles,
 });
+const blueskyAccountKey = 'did:plc:example';
+const blueskyMicros = now() * 1000;
+const blueskyRkey = encodeTid(blueskyMicros, 3);
+const blueskyCreatedAt = new Date(now()).toISOString();
+const frozenBlueskyRecord = {
+  $type: 'app.bsky.feed.post',
+  text: 'Frozen Bluesky record for a safe retry.',
+  createdAt: blueskyCreatedAt,
+  langs: ['es'],
+  facets: [],
+};
+const blueskyPayloadHash = 'b'.repeat(64);
+const blueskyGeneratorVersion = GENERATOR_VERSION;
 
 function memoryLedger() {
   let snapshot = JSON.stringify({
@@ -189,6 +205,111 @@ async function runScenario({
   return { summary, sends, verified };
 }
 
+async function seedAmbiguousBlueskyLedger() {
+  const stateStore = memoryLedger();
+  const reserved = await recordIntent({
+    store: stateStore,
+    session: { runId: 'seed', attempt: 1 },
+    article: {
+      social_id: first.social.id,
+      collection_id: first.collection_id,
+      canonical_url: first.canonical_url,
+    },
+    platform: 'bluesky',
+    destination: { account_key: blueskyAccountKey },
+    payload: {
+      frozenPayload: frozenBlueskyRecord,
+      payloadHash: blueskyPayloadHash,
+      generatorVersion: blueskyGeneratorVersion,
+      rkey: blueskyRkey,
+      createdAt: blueskyCreatedAt,
+      blueskyMicros,
+    },
+    now,
+  });
+  expect(reserved.outcome).toBe('applied');
+
+  await recordReconciliation({
+    store: stateStore,
+    session: { runId: 'seed-reconciliation', attempt: 1 },
+    socialId: first.social.id,
+    platform: 'bluesky',
+    intentId: reserved.intentId as string,
+    kind: 'recover-abandoned',
+    ownerLiveness: 'finished',
+    resolution: { actor: 'test', reason: 'seed an ambiguous Bluesky attempt' },
+    now,
+  });
+
+  const { state } = await loadState({ store: stateStore });
+  expect(state.articles[first.social.id]?.platforms.bluesky).toMatchObject({
+    status: 'AMBIGUOUS',
+    rkey: blueskyRkey,
+    created_at: blueskyCreatedAt,
+    frozen_payload: frozenBlueskyRecord,
+  });
+  return stateStore;
+}
+
+async function runBlueskyRetryScenario({ manifestChanged = false } = {}) {
+  const stateStore = await seedAmbiguousBlueskyLedger();
+  const fetchManifest = vi.fn(async () => rawManifest).mockResolvedValueOnce(rawManifest);
+  if (manifestChanged) fetchManifest.mockResolvedValueOnce(`${rawManifest}\n`);
+  const fetchImpl = vi.fn(async (url: string) => publicArticleResponse(url));
+  const uri = `at://${blueskyAccountKey}/app.bsky.feed.post/${blueskyRkey}`;
+  const reconcile = vi.fn(async () => ({
+    decision: 'retry-safe' as const,
+    proposal: {
+      action: 'reissue-same-record' as const,
+      rkey: blueskyRkey,
+      record: frozenBlueskyRecord,
+    },
+    evidence: { read: { state: 'absent' } },
+  }));
+  const putRecord = vi.fn(async () => ({
+    outcome: 'confirmed' as const,
+    uri,
+    cid: 'bafy-retry-confirmed',
+    evidence: { phase: 'put', status: 200 },
+  }));
+  const create = vi.fn(async () => ({
+    outcome: BUFFER_OUTCOME.PUBLISHED,
+    providerId: 'unexpected-buffer-send',
+    evidence: { phase: 'create' },
+  }));
+
+  // This orchestration scenario exercises only reconciliation and putRecord.
+  const blueskyClient = { reconcile, putRecord } as unknown as ReturnType<
+    typeof createBlueskyClient
+  >;
+  const summary = await runDistribution({
+    mode: 'publish',
+    trustedContext: true,
+    selectors: { articleId: first.social.id, platform: 'bluesky' },
+    config: {
+      publishEnabled: true,
+      enabledPlatforms: ['bluesky'],
+      platformAccounts: { bluesky: blueskyAccountKey },
+      repository: repo,
+      defaultBranch: 'main',
+      maxNewArticlesPerRun: 2,
+      pollDelaysMs: [],
+    },
+    session: { runId: '456', attempt: 1 },
+    now,
+    rng: () => 0,
+    sleep: async () => {},
+    fetchManifest,
+    fetchImpl,
+    githubDeps: { fetchImpl: async (url: string) => actionsResponse(url) },
+    stateStore,
+    bufferClient: bufferFixture(create),
+    blueskyClient,
+  });
+  expect(summary.trust).toBe('verified');
+  return { summary, stateStore, reconcile, putRecord, create, uri };
+}
+
 describe('social publish candidate orchestration', () => {
   it('stops only the paused channel and sends the other candidates in order', async () => {
     const { sends, summary } = await runScenario({ firstOutcome: BUFFER_OUTCOME.CHANNEL_BLOCKED });
@@ -245,5 +366,58 @@ describe('social publish candidate orchestration', () => {
     expect(summary.sent).toEqual([
       { social_id: first.social.id, platform: 'facebook', result: 'MANIFEST_CHANGED' },
     ]);
+  });
+
+  it('routes a retry-safe Bluesky entry through putRecord with its frozen key and record', async () => {
+    const { summary, stateStore, reconcile, putRecord, create, uri } =
+      await runBlueskyRetryScenario();
+
+    expect(reconcile).toHaveBeenCalledWith({
+      rkey: blueskyRkey,
+      frozenRecord: frozenBlueskyRecord,
+    });
+    expect(create).not.toHaveBeenCalled();
+    expect(putRecord).toHaveBeenCalledTimes(1);
+    expect(putRecord).toHaveBeenCalledWith({ rkey: blueskyRkey, record: frozenBlueskyRecord });
+    expect(summary.reconciliation).toContainEqual({
+      social_id: first.social.id,
+      platform: 'bluesky',
+      result: 'RETRY_PROPOSED',
+    });
+    expect(summary.sent).toContainEqual(
+      expect.objectContaining({
+        social_id: first.social.id,
+        platform: 'bluesky',
+        result: 'PUBLISHED',
+      })
+    );
+
+    const { state } = await loadState({ store: stateStore });
+    expect(state.articles[first.social.id]?.platforms.bluesky).toMatchObject({
+      status: 'PUBLISHED',
+      rkey: blueskyRkey,
+      created_at: blueskyCreatedAt,
+      provider_id: uri,
+      uri,
+      cid: 'bafy-retry-confirmed',
+    });
+    expect(state.articles[first.social.id]?.platforms.bluesky).not.toHaveProperty('frozen_payload');
+  });
+
+  it('releases a safe Bluesky retry reservation when the manifest changes', async () => {
+    const { summary, stateStore, putRecord, create } = await runBlueskyRetryScenario({
+      manifestChanged: true,
+    });
+
+    expect(summary.sent).toContainEqual({
+      social_id: first.social.id,
+      platform: 'bluesky',
+      result: 'MANIFEST_CHANGED',
+    });
+    expect(putRecord).not.toHaveBeenCalled();
+    expect(create).not.toHaveBeenCalled();
+
+    const { state } = await loadState({ store: stateStore });
+    expect(state.articles[first.social.id]?.platforms.bluesky).toBeUndefined();
   });
 });

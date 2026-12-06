@@ -43,12 +43,8 @@ export const headerData = {
               ...overflowSections.map(categoryLink),
               { text: 'Series', href: getPermalink('/series/') },
               {
-                text: 'Carbono en bosques y suelos',
-                href: getPermalink('/recursos/carbono-bosques-suelos/'),
-              },
-              {
-                text: 'Exoplanetas y señales de vida',
-                href: getPermalink('/recursos/exoplanetas-atmosferas-biosignaturas/'),
+                text: 'Detector de hype',
+                href: getPermalink('/recursos/detector-de-hype/'),
               },
             ],
           },

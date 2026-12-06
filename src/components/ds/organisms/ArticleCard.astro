@@ -133,7 +133,7 @@ const consequenceHeadline = post.why_it_matters?.[0] || post.title;
           />
         )}
         <time datetime={post.publishDate.toISOString()}>
-          {getFormattedDate(post.publishDate, 'relative')}
+          {getFormattedDate(post.publishDate, 'compact')}
         </time>
         {post.readingTime && <span>{post.readingTime} min lectura</span>}
       </div>
