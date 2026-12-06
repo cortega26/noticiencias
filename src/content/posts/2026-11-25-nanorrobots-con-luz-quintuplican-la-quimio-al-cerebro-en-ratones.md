@@ -13,7 +13,7 @@ tags:
 excerpt: Cápsulas microscópicas activadas por luz cruzan la barrera cerebral y entregan cinco veces más fármaco contra tumores en ratones.
 image: ~/assets/images/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.png
 image_alt: 'Ilustración generada con IA: Ilustración científica de una cápsula microscópica impulsada por luz y burbujas de gas cruzando la barrera hematoencefálica intacta.'
-source_url: https://caltech.edu/about/news/tiny-robots-deliver-treatments-to-the-brain
+source_url: https://www.caltech.edu/about/news/tiny-robots-deliver-treatments-to-the-brain
 refinery_id: '8533'
 headlines_variants:
   question: ¿Podrán minúsculos robots impulsados por luz tratar tumores cerebrales?
@@ -45,7 +45,7 @@ why_it_matters:
 confidence: Moderada — estudio revisado por pares en Science Robotics, pero limitado estrictamente a modelos animales preclínicos (ratones)
 sources:
   - title: Tiny Robots Deliver Treatments to the Brain
-    url: https://caltech.edu/about/news/tiny-robots-deliver-treatments-to-the-brain
+    url: https://www.caltech.edu/about/news/tiny-robots-deliver-treatments-to-the-brain
     publisher: Caltech News
     role: primary
 requires_uncertainty_note: true
