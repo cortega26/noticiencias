@@ -454,6 +454,41 @@
       }
     ]
   },
+  "~/assets/images/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "e9511acade7990bd",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-ads-cft-boundary-paper-sculpture.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
