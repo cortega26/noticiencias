@@ -419,38 +419,38 @@
       }
     ]
   },
-  "~/assets/images/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.png": {
+  "~/assets/images/2026-11-11-do-multimodal-models-imagine-electric-sheep.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
-    "hash": "daf46099808e2800",
+    "hash": "fd8aa6f925bd76c6",
     "variants": [
       {
         "width": 400,
         "height": 225,
         "format": "avif",
-        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.400.avif"
+        "objectKey": "posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.400.avif"
       },
       {
         "width": 900,
         "height": 507,
         "format": "avif",
-        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.900.avif"
+        "objectKey": "posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.900.avif"
       },
       {
         "width": 1400,
         "height": 788,
         "format": "avif",
-        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1400.avif"
+        "objectKey": "posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.1400.avif"
       },
       {
         "width": 1672,
         "height": 941,
         "format": "avif",
-        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1672.avif"
+        "objectKey": "posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-11-do-multimodal-models-imagine-electric-sheep.fd8aa6f925bd76c6.1672.avif"
       }
     ]
   },
@@ -486,6 +486,41 @@
         "format": "avif",
         "objectKey": "posts/2026-11-25-mit-team-discovers-that-unrealistic-training-data-makes-ai-climate-predictions-more-reliable.1ac3bba27b7dc429.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-mit-team-discovers-that-unrealistic-training-data-makes-ai-climate-predictions-more-reliable.1ac3bba27b7dc429.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "e9511acade7990bd",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1672.avif"
       }
     ]
   },
@@ -2404,6 +2439,41 @@
         "format": "avif",
         "objectKey": "posts/default.bae717e6ba555df4.1024.avif",
         "url": "https://www.cdn.noticiencias.com/posts/default.bae717e6ba555df4.1024.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "daf46099808e2800",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.daf46099808e2800.1672.avif"
       }
     ]
   }
