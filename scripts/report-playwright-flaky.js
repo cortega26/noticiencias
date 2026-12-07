@@ -14,21 +14,22 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+function flakyInSpec(spec, fallbackFile) {
+  const file = spec.file ?? fallbackFile ?? '';
+  return (spec.tests ?? [])
+    .filter((test) => test.status === 'flaky')
+    .map((test) => `${file} › ${spec.title} [${test.projectName}]`);
+}
+
+function flakyInSuite(suite) {
+  const own = (suite.specs ?? []).flatMap((spec) => flakyInSpec(spec, suite.file));
+  const nested = (suite.suites ?? []).flatMap(flakyInSuite);
+  return [...own, ...nested];
+}
+
 /** Collects "file › title [project]" for every test whose outcome is flaky. */
 export function collectFlaky(report) {
-  const found = [];
-  const walk = (suite) => {
-    for (const spec of suite.specs ?? []) {
-      for (const test of spec.tests ?? []) {
-        if (test.status === 'flaky') {
-          found.push(`${spec.file ?? suite.file ?? ''} › ${spec.title} [${test.projectName}]`);
-        }
-      }
-    }
-    for (const child of suite.suites ?? []) walk(child);
-  };
-  for (const suite of report.suites ?? []) walk(suite);
-  return found;
+  return (report.suites ?? []).flatMap(flakyInSuite);
 }
 
 function main(files) {
