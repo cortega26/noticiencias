@@ -443,9 +443,8 @@ const endpoint = APP_CONFIG?.form?.endpoint || '';
         }
         if (response.status === 422) {
           const errorBody = await response.json().catch(() => null);
-          errorMsg.textContent = errorBody?.error
-            ? `Datos inválidos: ${errorBody.error}`
-            : 'Los datos enviados no son válidos.';
+          // The Worker's message already starts with "Datos inválidos:".
+          errorMsg.textContent = errorBody?.error || 'Los datos enviados no son válidos.';
           errorMsg.classList.remove('hidden');
           return;
         }

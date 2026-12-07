@@ -100,7 +100,21 @@ function validateOptionalString(
   return value;
 }
 
+// Plan 035: 422 messages echo client input, so each echoed key or value is
+// clipped and the list is capped; a hostile payload cannot inflate the reply.
+const MAX_ECHO_LENGTH = 64;
+const MAX_ERRORS = 5;
+
+function clip(value: string): string {
+  return value.length > MAX_ECHO_LENGTH ? `${value.slice(0, MAX_ECHO_LENGTH)}…` : value;
+}
+
 export function validateReportPayload(body: unknown): ValidationResult {
+  const result = collectReportErrors(body);
+  return result.valid ? result : { valid: false, errors: result.errors.slice(0, MAX_ERRORS) };
+}
+
+function collectReportErrors(body: unknown): ValidationResult {
   const errors: string[] = [];
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -111,7 +125,7 @@ export function validateReportPayload(body: unknown): ValidationResult {
 
   for (const key of Object.keys(data)) {
     if (!ALLOWED_KEYS.has(key)) {
-      errors.push(`Campo no permitido: ${key}`);
+      errors.push(`Campo no permitido: ${clip(key)}`);
     }
   }
 
@@ -119,7 +133,7 @@ export function validateReportPayload(body: unknown): ValidationResult {
   if (!data.problem_type || typeof data.problem_type !== 'string') {
     errors.push('Tipo de problema es requerido');
   } else if (!VALID_PROBLEM_TYPES.includes(data.problem_type)) {
-    errors.push(`Tipo de problema inválido: ${data.problem_type}`);
+    errors.push(`Tipo de problema inválido: ${clip(data.problem_type)}`);
   }
 
   // article_url — optional but must be a valid noticiencias.com URL if present

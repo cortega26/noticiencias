@@ -21,7 +21,35 @@ const EMAIL_FETCH_TIMEOUT_MS = 5_000;
 // a second record.
 const IDEMPOTENCY_WINDOW_SECONDS = 600;
 
+const SITE_ORIGIN = 'https://noticiencias.com';
+const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+/**
+ * Plan 035: only the site's own form may submit. A cross-site "simple"
+ * request (text/plain, form-encoded) skips the CORS preflight, so CORS alone
+ * does not stop it; the Content-Type and Origin checks do. Both run before
+ * the body is read and before the rate limiter spends a KV write.
+ *
+ * Browsers always send Origin on a POST. Outside production (wrangler dev,
+ * tests) a missing Origin and localhost origins are accepted.
+ */
+function rejectForeignRequest(request: Request, env: Env): Response | null {
+  const contentType = (request.headers.get('Content-Type') ?? '').split(';')[0].trim();
+  if (contentType.toLowerCase() !== 'application/json') {
+    return errorResponse('El cuerpo de la solicitud debe enviarse como application/json', 415);
+  }
+
+  const origin = request.headers.get('Origin');
+  if (origin === SITE_ORIGIN) return null;
+  const isProduction = env.ENVIRONMENT === 'production';
+  if (!isProduction && (origin === null || LOCAL_ORIGIN.test(origin))) return null;
+  return errorResponse('Origen no permitido', 403);
+}
+
 export async function handleReport(request: Request, env: Env): Promise<Response> {
+  const rejection = rejectForeignRequest(request, env);
+  if (rejection) return rejection;
+
   // Plan 019: trusted identity first (CDN-gated CF-Connecting-IP), shared
   // stricter 'unknown' bucket otherwise — the raw header alone is spoofable
   // on a direct-to-worker path.

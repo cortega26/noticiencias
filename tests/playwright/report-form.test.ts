@@ -255,15 +255,19 @@ test('a 422 response shows a validation error, not success', async ({ page }) =>
     route.fulfill({
       status: 422,
       contentType: 'application/json',
-      body: JSON.stringify({ error: 'Datos inválidos' }),
+      // The Worker's real 422 body (handlers/report.ts): it already carries
+      // the "Datos inválidos:" prefix, so the page must not add another.
+      body: JSON.stringify({ error: 'Datos inválidos: Tipo de problema es requerido' }),
     })
   );
   await page.goto('/reportar-problema/');
 
   await fillAndSubmit(page);
 
-  await expect(page.locator('#form-error')).toBeVisible();
-  await expect(page.locator('#form-error')).toContainText('inválid');
+  const formError = page.locator('#form-error');
+  await expect(formError).toBeVisible();
+  await expect(formError).toHaveText('Datos inválidos: Tipo de problema es requerido');
+  expect(((await formError.textContent()) ?? '').match(/Datos inválidos/g)).toHaveLength(1);
   await expect(page.locator('#success-view')).toBeHidden();
 });
 
