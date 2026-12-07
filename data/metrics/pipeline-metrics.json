@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-06T15:36:54.170Z",
+  "generated_at": "2026-12-07T19:10:32.137Z",
   "content": {
-    "total_articles": 68,
-    "v2_articles": 56,
-    "total_words": 35807,
-    "avg_words": 527,
+    "total_articles": 76,
+    "v2_articles": 64,
+    "total_words": 41499,
+    "avg_words": 546,
     "categories": [
       {
         "name": "Ciencia",
@@ -12,15 +12,15 @@
       },
       {
         "name": "Tecnología",
-        "count": 17
+        "count": 19
       },
       {
         "name": "Salud",
-        "count": 10
+        "count": 14
       },
       {
         "name": "Biología",
-        "count": 6
+        "count": 8
       },
       {
         "name": "Astronomía",
@@ -46,10 +46,14 @@
     "top_tags": [
       {
         "name": "inteligencia artificial",
-        "count": 3
+        "count": 6
       },
       {
         "name": "universo",
+        "count": 2
+      },
+      {
+        "name": "modelo multimodal",
         "count": 2
       },
       {
@@ -65,11 +69,23 @@
         "count": 2
       },
       {
+        "name": "dióxido de carbono",
+        "count": 2
+      },
+      {
         "name": "malaria",
         "count": 2
       },
       {
         "name": "marte",
+        "count": 2
+      },
+      {
+        "name": "regeneración",
+        "count": 2
+      },
+      {
+        "name": "antiviral",
         "count": 2
       },
       {
@@ -147,25 +163,45 @@
       {
         "name": "microbioma",
         "count": 1
-      },
-      {
-        "name": "guardería",
-        "count": 1
-      },
-      {
-        "name": "infantil",
-        "count": 1
-      },
-      {
-        "name": "electridos",
-        "count": 1
-      },
-      {
-        "name": "catalizadores",
-        "count": 1
       }
     ],
     "articles_by_date": [
+      {
+        "slug": "2026-12-04-dos-grupos-de-bacterias-podrian-limpiar-aguas-y-atrapar-carbono-a-la-vez",
+        "title": "Dos grupos de bacterias podrían limpiar aguas y atrapar carbono a la vez",
+        "date": "2026-12-04",
+        "categories": [
+          "Biología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada a limitada — preprint preliminar en bioRxiv pendiente de revisión por pares independiente",
+        "review_status": null
+      },
+      {
+        "slug": "2026-12-04-la-senal-nerviosa-que-podria-ayudar-al-ajolote-a-regenerar-patas",
+        "title": "La señal nerviosa que podría ayudar al ajolote a regenerar patas",
+        "date": "2026-12-04",
+        "categories": [
+          "Biología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — preprint con resultados preliminares en modelo animal (ajolote), sin revisión por pares independiente y sin extrapolación clínica demostrada.",
+        "review_status": null
+      },
+      {
+        "slug": "2026-11-25-nanorrobots-con-luz-quintuplican-la-quimio-al-cerebro-en-ratones",
+        "title": "Nanorrobots con luz quintuplican la quimio al cerebro en ratones",
+        "date": "2026-11-25",
+        "categories": [
+          "Salud"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — estudio revisado por pares en Science Robotics, pero limitado estrictamente a modelos animales preclínicos (ratones)",
+        "review_status": null
+      },
       {
         "slug": "2026-11-25-por-que-entrenar-una-ia-con-datos-climaticos-imposibles-la-hace-mas-confiable",
         "title": "Por qué entrenar una IA con datos climáticos imposibles la hace más confiable",
@@ -179,6 +215,54 @@
         "review_status": null
       },
       {
+        "slug": "2026-11-24-una-ia-generalista-disena-proteinas-con-codigo-pero-con-limites",
+        "title": "Una IA generalista diseña proteínas con código, pero con límites",
+        "date": "2026-11-24",
+        "categories": [
+          "Tecnología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada a limitada — reporte corporativo y preprint sin revisión por pares independiente, con dependencia metodológica de herramientas biológicas previas",
+        "review_status": null
+      },
+      {
+        "slug": "2026-11-19-bloquear-una-proteina-humana-frena-al-ebola-en-el-laboratorio",
+        "title": "Bloquear una proteína humana frena al ébola en el laboratorio",
+        "date": "2026-11-19",
+        "categories": [
+          "Salud"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada a baja — preprint preliminar en bioRxiv sin revisión por pares independiente y con eficacia clínica aún no demostrada en humanos.",
+        "review_status": null
+      },
+      {
+        "slug": "2026-11-16-una-molecula-hallada-con-ia-podria-frenar-una-proteina-del-dengue",
+        "title": "Una molécula hallada con IA podría frenar una proteína del dengue",
+        "date": "2026-11-16",
+        "categories": [
+          "Salud"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada a baja — preprint preliminar no revisado por pares, restringido a simulaciones y ensayos in vitro en un solo tipo celular frente a una proteína aislada",
+        "review_status": null
+      },
+      {
+        "slug": "2026-11-11-una-ia-crea-imagenes-mentales-al-resolver-acertijos-sin-ver-los-cambios",
+        "title": "Una IA aprende a formar imágenes mentales al resolver acertijos",
+        "date": "2026-11-11",
+        "categories": [
+          "Tecnología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — estudio presentado para conferencia (NeurIPS) con código público, pero restringido a un único modelo evaluado en doce tareas controladas de laboratorio.",
+        "review_status": null
+      },
+      {
         "slug": "2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dominante",
         "title": "Resistencia a la malaria del Cuerno de África no sigue cepa dominante",
         "date": "2026-11-10",
@@ -188,6 +272,18 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Limitada — estudio preprint sin revisión por pares, muestra de 120 aislamientos y análisis basado en modelos poblacionales con supuestos no verificados.",
+        "review_status": null
+      },
+      {
+        "slug": "2026-11-10-una-dosis-genetica-redujo-22-de-peso-en-ratones-obesos",
+        "title": "Una dosis genética redujo 22 % de peso en ratones obesos",
+        "date": "2026-11-10",
+        "categories": [
+          "Salud"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — preprint con resultados preliminares limitados a un modelo en ratones de tres semanas, sin revisión por pares ni validación clínica.",
         "review_status": null
       },
       {
@@ -991,15 +1087,15 @@
       "missing_confidence": 0,
       "missing_sources": 0
     },
-    "articles_with_gaps": 56
+    "articles_with_gaps": 64
   },
   "pipeline": {
     "last_validation": null,
-    "generated_at": "2026-12-06T15:36:53.452Z"
+    "generated_at": "2026-12-07T19:10:31.310Z"
   },
   "images": {
     "delivery_mode": "github",
-    "derivatives_available": 68,
+    "derivatives_available": 76,
     "missing_derivatives": 0
   },
   "health": {
@@ -1013,12 +1109,12 @@
     },
     "hero_images": {
       "status": "pass",
-      "detail": "68 artículo(s) con imagen y alt.",
+      "detail": "76 artículo(s) con imagen y alt.",
       "errors": 0
     },
     "derivatives": {
       "status": "pass",
-      "detail": "68 derivativos disponibles."
+      "detail": "76 derivativos disponibles."
     },
     "lint": {
       "status": "pass",
@@ -1027,10 +1123,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "292 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "306 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 292,
+        "processed": 306,
         "failed": 0
       }
     },
