@@ -52,7 +52,7 @@ sources:
     url: https://biorxiv.org/content/10.64898/2026.11.18.767653v1?rss=1
     publisher: bioRxiv
     role: primary
-    doi: 10.64898/2026.11.18.767653v1?rss=1
+    doi: 10.64898/2026.11.18.767653
 requires_uncertainty_note: true
 uncertainty_note: Los resultados provienen de ensayos in vitro y modelos matemáticos publicados como preprint sin revisión por pares, y la eficacia no se ha probado en pacientes.
 social:
