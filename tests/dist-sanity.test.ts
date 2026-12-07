@@ -166,7 +166,9 @@ describe('dist-sanity metadata classifier', () => {
 });
 
 describe('dist-sanity SEO essentials (moved from site-audit, plan 038)', () => {
-  const page = (head: string) => load(`<html><head>${head}</head><body></body></html>`);
+  function page(head: string) {
+    return load(`<html><head>${head}</head><body></body></html>`);
+  }
 
   it('accepts a page with title, description and canonical', () => {
     const $ = page(

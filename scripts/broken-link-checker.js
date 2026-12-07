@@ -50,7 +50,7 @@ function collectHtmlFiles(dir) {
 
 function extractInternalLinks(distDir, htmlContent, filePath) {
   const links = [];
-  const pagePath = '/' + relative(distDir, filePath).split(sep).join('/');
+  const pagePath = `/${relative(distDir, filePath).split(sep).join('/')}`;
   const pageUrl = new URL(pagePath.replace(/index\.html$/, ''), SITE_ORIGIN);
   const $ = cheerio.load(htmlContent);
   $('a[href]').each((_, element) => {
@@ -72,7 +72,7 @@ function extractInternalLinks(distDir, htmlContent, filePath) {
       return;
     }
 
-    const resolved = resolve(distDir, '.' + pathname);
+    const resolved = resolve(distDir, `.${pathname}`);
     if (resolved !== distDir && !resolved.startsWith(distDir + sep)) {
       links.push({ href, resolved: null, sourceFile: filePath });
       return;
