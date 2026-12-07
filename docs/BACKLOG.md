@@ -72,6 +72,9 @@ en `main`), Plan 020 (#346) y Planes 025/028–034 (PR #468; `test:deploy` del
 diseño no equivale a disponer de métricas de audiencia, ingresos o entrega
 social confirmadas.
 
+Auditoría de endurecimiento del 2026-12-07: planes 035–039 en TODO
+([informe](../plans/audit-2026-12-07.md)); 035 y 036 son P1.
+
 ## 4. Deuda menor heredada (sin verificar)
 
 Pendientes de handoffs antiguos de imágenes (jun-2026). Ninguno bloquea nada y ninguno se reverificó:
