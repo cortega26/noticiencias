@@ -77,7 +77,9 @@ function boot(win: FakeWindow, configuredTheme?: string) {
   return win.NoticienciasTheme as ThemeController;
 }
 
-const isDark = (win: FakeWindow) => win.document.documentElement.classList.contains('dark');
+function isDark(win: FakeWindow): boolean {
+  return win.document.documentElement.classList.contains('dark');
+}
 
 describe('theme bootstrap (plan 037)', () => {
   it('falls back to the default without throwing when storage is blocked', () => {

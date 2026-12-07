@@ -44,12 +44,12 @@ declare global {
   }
 }
 
-export function buildThemeBootstrap(configuredTheme: string | undefined | null): string {
-  const defaultTheme = configuredTheme || DEFAULT_THEME;
-  return `(function () {
-  var DEFAULT_THEME = ${JSON.stringify(defaultTheme)};
-  var KEY = ${JSON.stringify(THEME_STORAGE_KEY)};
-  function read() {
+/**
+ * Body of the bootstrap script. Expects `DEFAULT_THEME` and `KEY` to be
+ * declared before it (see buildThemeBootstrap). Kept as a module constant so
+ * the builder stays a thin interpolation.
+ */
+const THEME_RUNTIME = `  function read() {
     try {
       var value = window.localStorage.getItem(KEY);
       return value === 'dark' || value === 'light' ? value : null;
@@ -103,5 +103,12 @@ export function buildThemeBootstrap(configuredTheme: string | undefined | null):
   };
   window.NoticienciasTheme = api;
   api.init();
-})();`;
+`;
+
+export function buildThemeBootstrap(configuredTheme: string | undefined | null): string {
+  const defaultTheme = configuredTheme || DEFAULT_THEME;
+  return `(function () {
+  var DEFAULT_THEME = ${JSON.stringify(defaultTheme)};
+  var KEY = ${JSON.stringify(THEME_STORAGE_KEY)};
+${THEME_RUNTIME}})();`;
 }
