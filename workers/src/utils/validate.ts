@@ -114,70 +114,74 @@ export function validateReportPayload(body: unknown): ValidationResult {
   return result.valid ? result : { valid: false, errors: result.errors.slice(0, MAX_ERRORS) };
 }
 
-function collectReportErrors(body: unknown): ValidationResult {
-  const errors: string[] = [];
-
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
-    return { valid: false, errors: ['El cuerpo de la solicitud debe ser un objeto JSON'] };
-  }
-
-  const data = body as Record<string, unknown>;
-
+function checkUnknownKeys(data: Record<string, unknown>, errors: string[]): void {
   for (const key of Object.keys(data)) {
     if (!ALLOWED_KEYS.has(key)) {
       errors.push(`Campo no permitido: ${clip(key)}`);
     }
   }
+}
 
-  // problem_type — required
+function checkProblemType(data: Record<string, unknown>, errors: string[]): void {
   if (!data.problem_type || typeof data.problem_type !== 'string') {
     errors.push('Tipo de problema es requerido');
   } else if (!VALID_PROBLEM_TYPES.includes(data.problem_type)) {
     errors.push(`Tipo de problema inválido: ${clip(data.problem_type)}`);
   }
+}
 
-  // article_url — optional but must be a valid noticiencias.com URL if present
+/** Optional, but when present it must point at noticiencias.com. */
+function checkArticleUrl(data: Record<string, unknown>, errors: string[]): void {
   const articleUrl = validateOptionalString(data, 'article_url', 'URL del artículo', errors);
-  if (articleUrl !== undefined) {
-    try {
-      const { url, authority } = parseReportUrl(articleUrl);
-      const rawHost = authority.slice(authority.lastIndexOf('@') + 1).split(':')[0];
-      if (!isNoticienciasHost(url.hostname) || !isNoticienciasHost(rawHost.toLowerCase())) {
-        errors.push('URL del artículo debe ser de noticiencias.com');
-      }
-    } catch {
-      errors.push('URL del artículo no es válida');
+  if (articleUrl === undefined) return;
+  try {
+    const { url, authority } = parseReportUrl(articleUrl);
+    const rawHost = authority.slice(authority.lastIndexOf('@') + 1).split(':')[0];
+    if (!isNoticienciasHost(url.hostname) || !isNoticienciasHost(rawHost.toLowerCase())) {
+      errors.push('URL del artículo debe ser de noticiencias.com');
     }
+  } catch {
+    errors.push('URL del artículo no es válida');
+  }
+}
+
+/** Optional, but when present it must be an absolute HTTP(S) URL. */
+function checkEvidenceUrl(data: Record<string, unknown>, errors: string[]): void {
+  const evidenceUrl = validateOptionalString(data, 'evidence_url', 'URL de evidencia', errors);
+  if (evidenceUrl === undefined) return;
+  try {
+    parseReportUrl(evidenceUrl);
+  } catch {
+    errors.push('URL de evidencia no es válida');
+  }
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function checkReporterEmail(data: Record<string, unknown>, errors: string[]): void {
+  const email = validateOptionalString(data, 'reporter_email', 'Correo electrónico', errors);
+  if (email !== undefined && !EMAIL_RE.test(email)) {
+    errors.push('Correo electrónico no es válido');
+  }
+}
+
+function collectReportErrors(body: unknown): ValidationResult {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return { valid: false, errors: ['El cuerpo de la solicitud debe ser un objeto JSON'] };
   }
 
+  const data = body as Record<string, unknown>;
+  const errors: string[] = [];
+
+  checkUnknownKeys(data, errors);
+  checkProblemType(data, errors);
+  checkArticleUrl(data, errors);
   validateOptionalString(data, 'description', 'Descripción', errors);
   validateOptionalString(data, 'content_snippet', 'Fragmento de contenido', errors);
   validateOptionalString(data, 'tech_browser', 'Navegador', errors);
   validateOptionalString(data, 'tech_os', 'Sistema operativo', errors);
-
-  // evidence_url — optional but must be a valid URL if present
-  const evidenceUrl = validateOptionalString(data, 'evidence_url', 'URL de evidencia', errors);
-  if (evidenceUrl !== undefined) {
-    try {
-      parseReportUrl(evidenceUrl);
-    } catch {
-      errors.push('URL de evidencia no es válida');
-    }
-  }
-
-  // reporter_email — optional but must be a valid email if present
-  const reporterEmail = validateOptionalString(
-    data,
-    'reporter_email',
-    'Correo electrónico',
-    errors
-  );
-  if (reporterEmail !== undefined) {
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(reporterEmail)) {
-      errors.push('Correo electrónico no es válido');
-    }
-  }
+  checkEvidenceUrl(data, errors);
+  checkReporterEmail(data, errors);
 
   return { valid: errors.length === 0, errors };
 }
