@@ -15,6 +15,8 @@ test -f .hermes/skills/impeccable/SKILL.md
 test -f .opencode/commands/impeccable.md
 ```
 
+If a `test -f` check fails after the submodule is initialized, the links were checked out as plain text files because `core.symlinks` is `false` in this clone (`git config core.symlinks`). Enabling it is a per-clone choice: `git config core.symlinks true`, then `git checkout -- .agents .claude .hermes .opencode`.
+
 Reload the agent. Use `/impeccable` in OpenCode/Claude Code, or `$impeccable` in Codex. Hermes may require explicit project-skill trust (`hermes skills trust`); do not enable hooks or trust automatically. The skill can bootstrap its own engine when invoked; review the upstream engine and network behavior first. Project telemetry is disabled in `.impeccable/config.json`.
 
 ## Scope and safety

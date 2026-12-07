@@ -55,11 +55,9 @@ describe('Compliance & Security Suite', () => {
   // X-Frame-Options unsupported there) and _headers is not applied on Pages,
   // so the Worker is the enforcement point for HTML responses.
   describe('Framing control lives at the Worker edge', () => {
-    it('sets X-Frame-Options: SAMEORIGIN on HTML passthrough responses', () => {
-      const source = fs.readFileSync(path.join(__dirname, '../workers/src/index.ts'), 'utf-8');
-      expect(source).toContain("response.headers.set('X-Frame-Options', 'SAMEORIGIN')");
-    });
-
+    // The header itself is asserted behaviorally by the Worker suite
+    // (workers/tests/markdown-negotiation.test.ts, plan 019); this file only
+    // checks that the split is documented.
     it('documents the meta/edge split in DEPLOYMENT_SECURITY_HEADERS.md', () => {
       const content = fs.readFileSync(
         path.join(__dirname, '../docs/DEPLOYMENT_SECURITY_HEADERS.md'),
