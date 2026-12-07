@@ -21,6 +21,8 @@ env:
 jobs:
   package:
     runs-on: ubuntu-24.04
+    # Plan 036: p95 5 min, máximo 8.4 en 30 corridas; el build crece con el catálogo.
+    timeout-minutes: 20
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -84,6 +86,8 @@ jobs:
   deploy:
     needs: package
     runs-on: ubuntu-24.04
+    # Plan 036: p95 5 min por corrida completa.
+    timeout-minutes: 15
     env:
       # The canonical public URL is the contract for verification and for the
       # backend callback. `steps.deployment.outputs.page_url` mirrors the Pages

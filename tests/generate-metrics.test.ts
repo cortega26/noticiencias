@@ -228,6 +228,34 @@ describe('generate-metrics health section (plan 060 Phase 5d)', () => {
     expect(health.hero_images.detail).toContain('missing');
   });
 
+  it('counts referenced local images missing from the derivatives manifest (plan 036)', () => {
+    writePost(root, 'local-hero.md', {
+      title: 'Local hero',
+      image: '~/assets/images/hero-a.jpg',
+    });
+    writeFileSync(
+      join(root, 'data', 'image-derivatives-manifest.json'),
+      JSON.stringify({ '~/assets/images/other.jpg': { hash: 'x', variants: [] } })
+    );
+
+    runGenerator(root);
+
+    const metrics = JSON.parse(readFileSync(metricsPath(root), 'utf-8'));
+    expect(metrics.images.missing_derivatives).toBe(1);
+    expect(metrics.pipeline).not.toHaveProperty('last_validation');
+    expect(readHealth(root).derivatives.status).toBe('warning');
+  });
+
+  it('marks derivatives unknown, not healthy, when the manifest is unreadable (plan 036)', () => {
+    writeFileSync(join(root, 'data', 'image-derivatives-manifest.json'), '{broken');
+
+    runGenerator(root);
+
+    const metrics = JSON.parse(readFileSync(metricsPath(root), 'utf-8'));
+    expect(metrics.images.derivatives_available).toBeNull();
+    expect(readHealth(root).derivatives.status).toBe('unknown');
+  });
+
   it('marks hero health unknown when there are no posts', () => {
     rmSync(join(root, 'src', 'content', 'posts', 'science-1.md'));
     rmSync(join(root, 'src', 'content', 'posts', 'tech-1.md'));

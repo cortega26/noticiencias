@@ -56,7 +56,10 @@ const overviewMetrics = [
   {
     title: 'Entrega de imágenes',
     value: images?.delivery_mode === 'r2' ? 'R2 CDN' : 'GitHub',
-    subtitle: images ? `${images.derivatives_available} derivativos` : undefined,
+    subtitle:
+      typeof images?.derivatives_available === 'number'
+        ? `${images.derivatives_available} derivativos`
+        : undefined,
     trend: images?.delivery_mode === 'r2' ? ('up' as const) : ('neutral' as const),
   },
   {

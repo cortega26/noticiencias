@@ -81,4 +81,23 @@ describe('post-publish-callback.js', () => {
 
     expect(sendWebhookNotification).not.toHaveBeenCalled();
   });
+
+  it('a failing run sets exitCode 1 and says Pages was already deployed (plan 036)', async () => {
+    const { runCli } = await import('../scripts/post-publish-callback.js');
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const previous = process.exitCode;
+
+    try {
+      await runCli(() => Promise.reject(new Error('posts dir unreadable')));
+
+      expect(process.exitCode).toBe(1);
+      expect(errorLog).toHaveBeenCalledWith(
+        expect.stringContaining('GitHub Pages was already deployed'),
+        expect.any(Error)
+      );
+    } finally {
+      process.exitCode = previous;
+      errorLog.mockRestore();
+    }
+  });
 });

@@ -16,6 +16,8 @@ import {
 } from './utils/r2-image-quota.js';
 
 const GRAPHQL_ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
+// Plan 036: a stalled Cloudflare API call must not hold the scheduled job.
+const GRAPHQL_TIMEOUT_MS = 15_000;
 
 export const MISSING_CONFIG_ERROR =
   'Missing Cloudflare quota lookup configuration. Expected CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_ACCOUNT_ANALYTICS_READ_TOKEN, and CLOUDFLARE_R2_BUCKET_NAME.';
@@ -133,6 +135,7 @@ export async function fetchR2Usage({
   const { start, end } = getCurrentMonthWindow(now);
   const response = await fetchImpl(GRAPHQL_ENDPOINT, {
     method: 'POST',
+    signal: AbortSignal.timeout(GRAPHQL_TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${apiToken}`,
       'Content-Type': 'application/json',

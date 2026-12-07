@@ -110,9 +110,21 @@ function gitCommitForPost({ baseSha, headSha, repoRoot, relativePath }) {
   return /^[0-9a-f]{40,64}$/i.test(sha) ? sha : null;
 }
 
+// Plan 036: a stalled GitHub API call must not hold the deploy job.
+const GITHUB_API_TIMEOUT_MS = 15_000;
+
 async function pullRequestForCommit({ repository, commitSha, branch, token, apiUrl, fetchImpl }) {
   const [owner, repo, ...extra] = String(repository || '').split('/');
-  if (!owner || !repo || extra.length || !token) return null;
+  if (!owner || !repo || extra.length || !token) {
+    // Plan 036: name the missing configuration instead of a silent null.
+    console.warn(
+      `[publication-ids] PR association lookup skipped for commit ${commitSha.slice(0, 12)}: ` +
+        (token
+          ? `invalid repository ${JSON.stringify(repository)}.`
+          : 'no GitHub token configured.')
+    );
+    return null;
+  }
 
   let response;
   try {
@@ -126,10 +138,12 @@ async function pullRequestForCommit({ repository, commitSha, branch, token, apiU
         Authorization: `Bearer ${token}`,
         'X-GitHub-Api-Version': GITHUB_API_VERSION,
       },
+      signal: AbortSignal.timeout(GITHUB_API_TIMEOUT_MS),
     });
-  } catch {
+  } catch (error) {
     console.warn(
-      `[publication-ids] PR association lookup failed for commit ${commitSha.slice(0, 12)}.`
+      `[publication-ids] PR association lookup failed for commit ${commitSha.slice(0, 12)}: ` +
+        `${error?.name ?? 'Error'}: ${error?.message ?? String(error)}`
     );
     return null;
   }
@@ -145,7 +159,11 @@ async function pullRequestForCommit({ repository, commitSha, branch, token, apiU
   let associated;
   try {
     associated = await response.json();
-  } catch {
+  } catch (error) {
+    console.warn(
+      `[publication-ids] PR association lookup for commit ${commitSha.slice(0, 12)} ` +
+        `returned unreadable JSON: ${error?.message ?? String(error)}`
+    );
     return null;
   }
   if (!Array.isArray(associated)) return null;

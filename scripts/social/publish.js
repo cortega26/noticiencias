@@ -20,6 +20,9 @@ import { makeSocialPost } from './content.js';
 import * as buffer from './providers/buffer.js';
 import * as bluesky from './providers/bluesky.js';
 
+// Plan 036: the manifest fetch is bounded like every other network call.
+const MANIFEST_FETCH_TIMEOUT_MS = 15_000;
+
 /**
  * Orchestration + CLI for the social publisher (plan social-distribution
  * §5 / §12 / §15 / §16 / §17 / §19 / §21).
@@ -1216,7 +1219,14 @@ export async function createRealDependencies({ requireStateWrite = false } = {})
     bufferClient,
     blueskyClient,
     fetchManifest: async () => {
-      const res = await fetchImpl(config.manifestUrl);
+      // Plan 036: bounded, and an HTTP error is an error, not a manifest body
+      // handed to validateManifest.
+      const res = await fetchImpl(config.manifestUrl, {
+        signal: AbortSignal.timeout(MANIFEST_FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) {
+        throw new Error(`social manifest fetch failed: HTTP ${res.status} ${config.manifestUrl}`);
+      }
       return res.text();
     },
   };
