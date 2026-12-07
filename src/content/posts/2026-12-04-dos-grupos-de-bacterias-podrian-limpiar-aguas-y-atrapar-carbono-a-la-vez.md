@@ -52,7 +52,7 @@ sources:
     url: https://biorxiv.org/content/10.64898/2026.12.04.771364v1?rss=1
     publisher: bioRxiv
     role: primary
-    doi: 10.64898/2026.12.04.771364v1?rss=1
+    doi: 10.64898/2026.12.04.771364
 requires_uncertainty_note: true
 uncertainty_note: Es un estudio preliminar publicado en bioRxiv sin revisión por pares que solo se ha probado a escala de laboratorio, sin medir aún las tasas reales de captura de carbono ni su viabilidad industrial.
 social:
