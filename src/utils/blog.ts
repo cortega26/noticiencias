@@ -6,13 +6,13 @@ import { APP_BLOG } from 'astrowind:config';
 import {
   cleanSlug,
   trimSlash,
-  BLOG_BASE,
   POST_PERMALINK_PATTERN,
   CATEGORY_BASE,
   TAG_BASE,
 } from './permalinks';
 import { getConfiguredCategoryTaxonomies } from './categorySections';
 import { getRelatedTopics } from './hub';
+import { getReadingStats } from './reading-stats';
 import { resolveSourcePublisher, resolveSourceTitle } from './source-publisher';
 import { evidenceLabels, publicationChipLabels } from './evidence-labels';
 
@@ -71,7 +71,8 @@ const getNormalizedPost = async (post: CollectionEntry<'posts'>): Promise<Post> 
   const { id, data } = post;
   // Astro 6 glob() loader does not expose slug; derive from id
   const effectiveSlug = id.replace(/\.(md|mdx)$/, '');
-  const { Content, remarkPluginFrontmatter } = await render(post);
+  const { Content } = await render(post);
+  const readingStats = getReadingStats(post.body);
 
   const {
     date: rawPublishDate = new Date(),
@@ -113,7 +114,6 @@ const getNormalizedPost = async (post: CollectionEntry<'posts'>): Promise<Post> 
     requires_uncertainty_note,
   } = data;
 
-  const draft = false; // Schema does not have draft
   const rawCategory = undefined; // Schema does not have category
   const rawUpdateDate = corrected_at; // The schema's explicit revision date is corrected_at
 
@@ -231,8 +231,6 @@ const getNormalizedPost = async (post: CollectionEntry<'posts'>): Promise<Post> 
     refinery_id,
     requires_uncertainty_note,
 
-    draft: draft,
-
     metadata,
 
     displayAuthor,
@@ -245,7 +243,8 @@ const getNormalizedPost = async (post: CollectionEntry<'posts'>): Promise<Post> 
     Content: Content,
     // or 'content' in case you consume from API
 
-    readingTime: remarkPluginFrontmatter?.readingTime,
+    readingTime: readingStats.minutes,
+    wordCount: readingStats.words,
   };
 };
 
@@ -263,29 +262,16 @@ const load = async function (): Promise<Post[]> {
     normalizedPosts.push(...chunk);
   }
 
-  const results = normalizedPosts
-    .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
-    .filter((post) => !post.draft);
-
-  return results;
+  return normalizedPosts.sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf());
 };
 
 let _posts: Array<Post>;
-let _postsBySlug: Map<string, Post>;
-let _postsById: Map<string, Post>;
 
 /** */
 export const isBlogEnabled = APP_BLOG.isEnabled;
 export const isRelatedPostsEnabled = APP_BLOG.isRelatedPostsEnabled;
-export const isBlogListRouteEnabled = APP_BLOG.list.isEnabled;
-export const isBlogPostRouteEnabled = APP_BLOG.post.isEnabled;
 export const isBlogCategoryRouteEnabled = APP_BLOG.category.isEnabled;
 export const isBlogTagRouteEnabled = APP_BLOG.tag.isEnabled;
-
-export const blogListRobots = APP_BLOG.list.robots;
-export const blogPostRobots = APP_BLOG.post.robots;
-export const blogCategoryRobots = APP_BLOG.category.robots;
-export const blogTagRobots = APP_BLOG.tag.robots;
 
 export const blogPostsPerPage = APP_BLOG?.postsPerPage;
 
@@ -306,80 +292,9 @@ export const fetchPosts = async (): Promise<Array<Post>> => {
       }
       seen.set(post.permalink, post.id);
     }
-
-    // Plan 013: index lookups once so findPostsBySlugs/Ids are O(1) per
-    // key instead of a per-key linear scan. First wins, matching find.
-    _postsBySlug = new Map<string, Post>();
-    _postsById = new Map<string, Post>();
-    for (const post of _posts) {
-      if (!_postsBySlug.has(post.slug)) {
-        _postsBySlug.set(post.slug, post);
-      }
-      if (!_postsById.has(post.id)) {
-        _postsById.set(post.id, post);
-      }
-    }
   }
 
   return _posts;
-};
-
-/** */
-export const findPostsBySlugs = async (slugs: Array<string>): Promise<Array<Post>> => {
-  if (!Array.isArray(slugs)) return [];
-
-  await fetchPosts();
-
-  return slugs.reduce((r: Array<Post>, slug: string) => {
-    const post = _postsBySlug.get(slug);
-    if (post) {
-      r.push(post);
-    }
-    return r;
-  }, []);
-};
-
-/** */
-export const findPostsByIds = async (ids: Array<string>): Promise<Array<Post>> => {
-  if (!Array.isArray(ids)) return [];
-
-  await fetchPosts();
-
-  return ids.reduce((r: Array<Post>, id: string) => {
-    const post = _postsById.get(id);
-    if (post) {
-      r.push(post);
-    }
-    return r;
-  }, []);
-};
-
-/** */
-export const findLatestPosts = async ({ count }: { count?: number }): Promise<Array<Post>> => {
-  const _count = count || 4;
-  const posts = await fetchPosts();
-
-  return posts ? posts.slice(0, _count) : [];
-};
-
-/** */
-export const getStaticPathsBlogList = async ({ paginate }: { paginate: PaginateFunction }) => {
-  if (!isBlogEnabled || !isBlogListRouteEnabled) return [];
-  return paginate(await fetchPosts(), {
-    params: { blog: BLOG_BASE || undefined },
-    pageSize: blogPostsPerPage,
-  });
-};
-
-/** */
-export const getStaticPathsBlogPost = async () => {
-  if (!isBlogEnabled || !isBlogPostRouteEnabled) return [];
-  return (await fetchPosts()).flatMap((post) => ({
-    params: {
-      blog: post.permalink,
-    },
-    props: { post },
-  }));
 };
 
 /** */

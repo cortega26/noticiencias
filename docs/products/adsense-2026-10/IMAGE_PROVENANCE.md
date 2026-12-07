@@ -13,7 +13,7 @@ Esta sección conserva un snapshot de producción fechado el 22 de octubre de 20
 
 ## Diagramas de las guías nuevas
 
-`public/assets/diagrams/carbono-flujo-deposito.svg` y `public/assets/diagrams/exoplanetas-evidencia.svg` se escribieron como SVG originales en esta tarea. Sin fotografías, texturas, logos ni trazados copiados. Incluyen título/descripción accesibles, etiquetas en español y una leyenda que aclara su alcance cualitativo. La primera guía cita Hawkins 2023 e IPCC; la segunda NASA, Catling y Meadows. Son diagramas explicativos, no resultados originales ni reconstrucciones de observaciones.
+`public/assets/diagrams/carbono-flujo-deposito.svg` y `public/assets/diagrams/exoplanetas-evidencia.svg` se escribieron como SVG originales en esta tarea. Sin fotografías, texturas, logos ni trazados copiados. Incluyen título/descripción accesibles, etiquetas en español y una leyenda que aclara su alcance cualitativo. La primera guía cita Hawkins 2023 e IPCC; la segunda NASA, Catling y Meadows. Son diagramas explicativos, no resultados originales ni reconstrucciones de observaciones. Ambos se eliminaron del repositorio el 2026-12-07 (plan 038): ninguna ruta los publicaba desde que el operador retiró sus guías el 2026-12-05.
 
 Los SVG se sirven íntegros porque el contenido vectorial y sus etiquetas no necesitan derivados raster. No se sustituyeron las portadas profesionales existentes.
 

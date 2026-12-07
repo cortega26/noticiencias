@@ -22,8 +22,14 @@ const { post, related } = Astro.props;
 // Plan 017 step 3: permalink is always resolved in getNormalizedPost and
 // duplicates abort the build fail-closed in fetchPosts — no route fallback.
 const url = post.permalink;
+// getNormalizedPost always sets Content from render(); a post without it is a bug
+// upstream, so fail the build instead of falling back to raw HTML (plan 038).
+const { Content } = post;
+if (!Content) {
+  throw new Error(`Post "${post.id}" has no rendered Content.`);
+}
 ---
 
 <PostLayout post={post} url={url} related={related}>
-  {post.Content ? <post.Content /> : <Fragment set:html={post.content} />}
+  <Content />
 </PostLayout>

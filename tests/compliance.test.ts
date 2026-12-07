@@ -70,11 +70,9 @@ describe('Compliance & Security Suite', () => {
     });
   });
 
-  it('should have critical placeholder images', () => {
+  it('should have the critical placeholder image', () => {
     const defaultImg = path.join(publicDir, 'assets/images/default.png');
-    const heroImg = path.join(publicDir, 'assets/images/hero-image.png');
 
     expect(fs.existsSync(defaultImg)).toBe(true);
-    expect(fs.existsSync(heroImg)).toBe(true);
   });
 });

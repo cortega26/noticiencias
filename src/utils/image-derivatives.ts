@@ -138,7 +138,3 @@ export function selectPreferredVariantSrc(
   const candidate = sorted.find((variant) => variant.width >= desiredWidth);
   return candidate?.src ?? sorted[sorted.length - 1]?.src ?? null;
 }
-
-export function resetImageDerivativeManifestCache() {
-  manifestCache = null;
-}
