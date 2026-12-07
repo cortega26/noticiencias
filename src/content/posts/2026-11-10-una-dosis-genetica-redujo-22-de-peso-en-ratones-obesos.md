@@ -50,7 +50,7 @@ sources:
     url: https://biorxiv.org/content/10.64898/2026.11.08.759712v1?rss=1
     publisher: bioRxiv
     role: primary
-    doi: 10.64898/2026.11.08.759712v1?rss=1
+    doi: 10.64898/2026.11.08.759712
 requires_uncertainty_note: true
 uncertainty_note: Se trata de un estudio preliminar en ratones publicado como preprint, por lo que aún no ha sido revisado por pares ni probado en personas.
 social:
