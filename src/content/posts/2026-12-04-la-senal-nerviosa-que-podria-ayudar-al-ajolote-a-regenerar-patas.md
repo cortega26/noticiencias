@@ -49,7 +49,7 @@ sources:
     url: https://biorxiv.org/content/10.64898/2026.12.01.770272v1?rss=1
     publisher: bioRxiv
     role: primary
-    doi: 10.64898/2026.12.01.770272v1?rss=1
+    doi: 10.64898/2026.12.01.770272
 requires_uncertainty_note: true
 uncertainty_note: Se trata de un manuscrito preliminar en ajolotes pendiente de revisión por pares, con un efecto celular modesto y sin pruebas en humanos.
 social:
