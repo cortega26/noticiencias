@@ -3,11 +3,14 @@ import path from 'path';
 import { load } from 'cheerio';
 import matter from './utils/frontmatter-parser.js';
 import { fileURLToPath } from 'url';
+import { findBrokenLinks } from './broken-link-checker.js';
 import {
+  findSeoProblems,
   getFrontmatterImageSource,
   isAvifUrl,
   isDefaultRenderedImageUrl,
   isResolvableImageSrc,
+  localImagePath,
   readMeta,
   resolvePostRoute,
 } from './dist-sanity-lib.js';
@@ -115,6 +118,11 @@ function validateHtml(filePath) {
   const relativePath = path.relative(DIST_DIR, filePath);
   const mainNav = $('nav[aria-label="Main navigation"]').first();
 
+  for (const problem of findSeoProblems($)) {
+    console.error(`${RED}[FAIL] ${relativePath}: ${problem}${RESET}`);
+    errorCount++;
+  }
+
   if (mainNav.length) {
     const navClasses = mainNav.attr('class') || '';
     if (navClasses.includes('lg:overflow-x-auto')) {
@@ -163,6 +171,12 @@ function validateHtml(filePath) {
     const width = $(el).attr('width');
     const height = $(el).attr('height');
     const crossorigin = $(el).attr('crossorigin');
+
+    const localPath = localImagePath(src, DIST_DIR);
+    if (localPath && !fs.existsSync(localPath)) {
+      console.error(`${RED}[FAIL] ${relativePath}: Image not found in dist: "${src}"${RESET}`);
+      errorCount++;
+    }
 
     // Invariant 1: No build-time aliases in production source
     if (src.startsWith('~/') || src.startsWith('@/')) {
@@ -677,9 +691,24 @@ function auditHomepageSocialPreview() {
   }
 }
 
+// Plan 038: internal links use the same rules as the scheduled monitor, so a
+// broken link fails the deploy instead of only opening a monitoring issue.
+function auditInternalLinks() {
+  const { totalLinks, brokenLinks } = findBrokenLinks(DIST_DIR);
+  if (totalLinks === 0) {
+    console.error(`${RED}[FAIL] links: no internal links found; the audit cannot pass.${RESET}`);
+    errorCount++;
+  }
+  for (const link of brokenLinks) {
+    console.error(`${RED}[FAIL] links: ${link.source} → ${link.target} (${link.reason})${RESET}`);
+    errorCount++;
+  }
+}
+
 console.log(`${GREEN}Starting Dist-Sanity Check...${RESET}`);
 checkDistFreshness();
 scanDir(DIST_DIR);
+auditInternalLinks();
 auditBuiltArticleHeroes();
 auditHomepageSocialPreview();
 auditSocialManifest();

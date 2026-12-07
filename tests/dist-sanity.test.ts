@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { load } from 'cheerio';
 
 import {
+  findSeoProblems,
   getFrontmatterImageSource,
   isAliasPath,
   isAvifUrl,
   isDefaultRenderedImageUrl,
   isResolvableImageSrc,
+  localImagePath,
   readMeta,
   resolvePostRoute,
   slugifySegment,
@@ -160,5 +162,45 @@ describe('dist-sanity metadata classifier', () => {
       })
     );
     expect(isDefaultRenderedImageUrl(readMeta($, 'meta[property="og:image"]'))).toBe(true);
+  });
+});
+
+describe('dist-sanity SEO essentials (moved from site-audit, plan 038)', () => {
+  const page = (head: string) => load(`<html><head>${head}</head><body></body></html>`);
+
+  it('accepts a page with title, description and canonical', () => {
+    const $ = page(
+      '<title>T</title><meta name="description" content="D"><link rel="canonical" href="https://noticiencias.com/">'
+    );
+    expect(findSeoProblems($)).toEqual([]);
+  });
+
+  it('reports each missing field', () => {
+    expect(findSeoProblems(page('<meta name="description" content="  ">'))).toEqual([
+      'Missing <title> tag',
+      'Missing meta description',
+      'Missing canonical URL',
+    ]);
+  });
+
+  it('skips Astro redirect stubs', () => {
+    expect(findSeoProblems(page('<meta http-equiv="refresh" content="0;url=/x/">'))).toEqual([]);
+  });
+});
+
+describe('dist-sanity local image path', () => {
+  it('maps a site-relative src into dist without query or hash', () => {
+    expect(localImagePath('/_astro/a.webp?v=1#x', '/dist')).toBe('/dist/_astro/a.webp');
+  });
+
+  it('returns null for remote, protocol-relative, inline and empty sources', () => {
+    for (const src of [
+      'https://cdn.example/a.png',
+      '//cdn.example/a.png',
+      'data:image/png;base64,AA',
+      '',
+    ]) {
+      expect(localImagePath(src, '/dist')).toBeNull();
+    }
   });
 });

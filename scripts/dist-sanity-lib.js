@@ -74,3 +74,29 @@ export function isDefaultRenderedImageUrl(src = '') {
 export function readMeta($, selector) {
   return ($(selector).attr('content') || '').trim();
 }
+
+/**
+ * Missing SEO essentials on a built page (moved from scripts/site-audit.ts,
+ * plan 038). Astro redirect stubs (instant meta refresh) are deliberately
+ * minimal, since the target page carries these fields, so they are skipped.
+ * @returns {string[]} one message per missing field
+ */
+export function findSeoProblems($) {
+  if ($('meta[http-equiv="refresh"]').length > 0) return [];
+  const problems = [];
+  if (!$('title').text()) problems.push('Missing <title> tag');
+  if (!readMeta($, 'meta[name="description"]')) problems.push('Missing meta description');
+  if (!($('link[rel="canonical"]').attr('href') || '').trim()) {
+    problems.push('Missing canonical URL');
+  }
+  return problems;
+}
+
+/**
+ * Local file path an `<img src>` must resolve to inside dist, or null when the
+ * source is remote or inline and cannot be checked on disk.
+ */
+export function localImagePath(src = '', distDir) {
+  if (!src || /^(https?:)?\/\//i.test(src) || src.startsWith('data:')) return null;
+  return path.join(distDir, src.split(/[?#]/)[0]);
+}
