@@ -5,17 +5,25 @@
  * Identifies articles that haven't been updated in 180+ days.
  * Outputs structured JSON for CI alerting.
  *
+ * Plan 036: an article's age comes from its frontmatter
+ * (`review_date ?? corrected_at ?? date`, the sealed schema's own fields),
+ * never from the file mtime — a fresh CI checkout stamps every file with
+ * today's date, so an mtime-based alert could never fire.
+ *
  * Usage:
  *   node scripts/check-content-staleness.js [--threshold-days=180]
  */
 
-import { readdirSync, statSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from './utils/frontmatter-parser.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = resolve(__dirname, '..');
+// STALENESS_ROOT lets tests point the check at a fixture tree.
+const REPO_ROOT = process.env.STALENESS_ROOT
+  ? resolve(process.env.STALENESS_ROOT)
+  : resolve(__dirname, '..');
 const POSTS_DIR = resolve(REPO_ROOT, 'src', 'content', 'posts');
 
 // Parse CLI args
@@ -25,7 +33,12 @@ let jsonMode = false;
 
 for (const arg of args) {
   if (arg.startsWith('--threshold-days=')) {
-    thresholdDays = parseInt(arg.slice('--threshold-days='.length), 10);
+    const raw = arg.slice('--threshold-days='.length);
+    thresholdDays = Number(raw);
+    if (!Number.isInteger(thresholdDays) || thresholdDays <= 0) {
+      console.error(`[staleness] invalid --threshold-days value: ${JSON.stringify(raw)}`);
+      process.exit(2);
+    }
   } else if (arg === '--json') {
     jsonMode = true;
   }
@@ -37,34 +50,49 @@ const staleArticles = [];
 
 const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md') || f.endsWith('.mdx'));
 
+const unreadable = [];
+
+/** The last editorial touch: review, then correction, then publication. */
+function lastTouchedAt(fm) {
+  for (const field of ['review_date', 'corrected_at', 'date']) {
+    if (!fm[field]) continue;
+    const parsed = new Date(fm[field]);
+    if (!Number.isNaN(parsed.getTime())) return parsed;
+  }
+  return null;
+}
+
 for (const file of files) {
   const filePath = resolve(POSTS_DIR, file);
-  const stats = statSync(filePath);
-  const ageMs = now - stats.mtimeMs;
+  const slug = basename(file, file.endsWith('.mdx') ? '.mdx' : '.md');
 
+  let fm;
+  try {
+    fm = matter(readFileSync(filePath, 'utf-8')).data;
+  } catch (error) {
+    unreadable.push(slug);
+    console.error(`[staleness] frontmatter unreadable: ${filePath}: ${error.message}`);
+    continue;
+  }
+
+  const touchedAt = lastTouchedAt(fm);
+  if (touchedAt === null) {
+    unreadable.push(slug);
+    console.error(`[staleness] no review_date/corrected_at/date in ${filePath}`);
+    continue;
+  }
+
+  const ageMs = now - touchedAt.getTime();
   if (ageMs < thresholdMs) {
     continue;
   }
 
-  const ageDays = Math.round(ageMs / (24 * 60 * 60 * 1000));
-
-  let title = basename(file, file.endsWith('.mdx') ? '.mdx' : '.md');
-  let date = null;
-  try {
-    const raw = readFileSync(filePath, 'utf-8');
-    const { data: fm } = matter(raw);
-    title = fm.title || title;
-    date = fm.date ? new Date(fm.date).toISOString().slice(0, 10) : null;
-  } catch {
-    // Use filename as fallback
-  }
-
   staleArticles.push({
-    slug: basename(file, file.endsWith('.mdx') ? '.mdx' : '.md'),
-    title,
-    date,
-    age_days: ageDays,
-    last_modified: stats.mtime.toISOString(),
+    slug,
+    title: fm.title || slug,
+    date: fm.date ? new Date(fm.date).toISOString().slice(0, 10) : null,
+    age_days: Math.round(ageMs / (24 * 60 * 60 * 1000)),
+    last_modified: touchedAt.toISOString(),
   });
 }
 
@@ -79,6 +107,7 @@ if (jsonMode) {
         total_articles: files.length,
         stale_count: staleArticles.length,
         stale_articles: staleArticles,
+        unreadable_articles: unreadable,
         generated_at: new Date().toISOString(),
       },
       null,
@@ -90,18 +119,23 @@ if (jsonMode) {
     console.log(
       `[staleness] OK — No articles older than ${thresholdDays} days (${files.length} total).`
     );
-    process.exit(0);
+  } else {
+    console.log(`[staleness] ${staleArticles.length} article(s) older than ${thresholdDays} days:`);
+    for (const a of staleArticles.slice(0, 10)) {
+      console.log(
+        `  - ${a.title} (${a.age_days} días, última revisión: ${a.last_modified.slice(0, 10)})`
+      );
+    }
+    if (staleArticles.length > 10) {
+      console.log(`  ... y ${staleArticles.length - 10} más`);
+    }
   }
+}
 
-  console.log(`[staleness] ${staleArticles.length} article(s) older than ${thresholdDays} days:`);
-  for (const a of staleArticles.slice(0, 10)) {
-    console.log(
-      `  - ${a.title} (${a.age_days} días, última modificación: ${a.last_modified.slice(0, 10)})`
-    );
-  }
-  if (staleArticles.length > 10) {
-    console.log(`  ... y ${staleArticles.length - 10} más`);
-  }
+// An article whose age cannot be computed is a failure, not a silent skip.
+if (unreadable.length > 0) {
+  console.error(`[staleness] ${unreadable.length} article(s) without a readable date.`);
+  process.exit(1);
 }
 
 // Exit non-zero if >20% of articles are stale

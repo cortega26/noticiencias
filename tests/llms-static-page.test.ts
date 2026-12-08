@@ -1,0 +1,33 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import { readStaticPageText } from '~/utils/llms-static-page';
+
+describe('readStaticPageText (plan 036)', () => {
+  let pagesDir: string;
+
+  beforeEach(() => {
+    pagesDir = mkdtempSync(join(tmpdir(), 'noticiencias-pages-'));
+  });
+
+  afterEach(() => {
+    rmSync(pagesDir, { recursive: true, force: true });
+  });
+
+  it('returns the page as plain text', () => {
+    writeFileSync(join(pagesDir, 'nosotros.md'), '# Nosotros\n\nSomos **Noticiencias**.\n');
+
+    const text = readStaticPageText('nosotros.md', pagesDir);
+
+    expect(text).toContain('Somos Noticiencias');
+    expect(text).not.toContain('**');
+  });
+
+  it('fails the build, naming the page, when a declared page is missing', () => {
+    expect(() => readStaticPageText('metodologia.md', pagesDir)).toThrow(
+      'llms-full.txt: static page src/pages/metodologia.md is missing'
+    );
+  });
+});

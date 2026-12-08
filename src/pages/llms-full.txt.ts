@@ -3,22 +3,7 @@ import { getCollection } from 'astro:content';
 import { fetchPosts } from '~/utils/blog';
 import { getPermalink, getCanonical } from '~/utils/permalinks';
 import { serializePostToMarkdown } from '~/utils/markdownArticle';
-import { stripMarkdown } from '~/utils/build-search-index';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
-
-const readStaticPage = (filename: string): string => {
-  try {
-    const fullPath = path.join(process.cwd(), 'src', 'pages', filename);
-    if (fs.existsSync(fullPath)) {
-      const fileContent = fs.readFileSync(fullPath, 'utf-8');
-      return stripMarkdown(fileContent);
-    }
-  } catch (error) {
-    console.error(`Error reading static page ${filename}:`, error);
-  }
-  return '';
-};
+import { readStaticPageText } from '~/utils/llms-static-page';
 
 export const GET: APIRoute = async () => {
   const posts = await fetchPosts();
@@ -28,10 +13,10 @@ export const GET: APIRoute = async () => {
   const rawPosts = await getCollection('posts');
   const postBodyMap = new Map(rawPosts.map((p) => [p.id, p.body]));
 
-  const nosotrosContent = readStaticPage('nosotros.md');
-  const metodologiaContent = readStaticPage('metodologia.md');
-  const transparenciaContent = readStaticPage('transparencia.md');
-  const hypeContent = readStaticPage('recursos/detector-de-hype.md');
+  const nosotrosContent = readStaticPageText('nosotros.md');
+  const metodologiaContent = readStaticPageText('metodologia.md');
+  const transparenciaContent = readStaticPageText('transparencia.md');
+  const hypeContent = readStaticPageText('recursos/detector-de-hype.md');
 
   const nosotrosUrl = String(getCanonical(getPermalink('/nosotros/')));
   const metodologiaUrl = String(getCanonical(getPermalink('/metodologia/')));

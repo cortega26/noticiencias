@@ -159,6 +159,39 @@ describe('getChangedPostRefineryIds', () => {
     expect(request.headers.Authorization).toBe('Bearer test-token');
   });
 
+  it('names a network failure instead of hiding its cause (plan 036)', async () => {
+    const baseSha = commitAll(repoRoot, 'base');
+    writeFileSync(
+      join(postsDir, 'post-a.md'),
+      '---\ntitle: A\nrefinery_id: "101"\n---\nContent A\n'
+    );
+    const headSha = commitAll(repoRoot, 'add post');
+    const fetchImpl = vi.fn().mockRejectedValue(new TypeError('fetch failed: ECONNRESET'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    try {
+      const refs = await getChangedPostAttemptRefs({
+        baseSha,
+        headSha,
+        repoRoot,
+        repository: 'org/repo',
+        branch: 'main',
+        token: 'test-token',
+        apiUrl: 'https://api.example',
+        fetchImpl,
+      });
+
+      expect(refs).toEqual([]); // no attempt reference without a PR number
+      expect(fetchImpl.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('TypeError: fetch failed: ECONNRESET')
+      );
+      expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('no GitHub token'));
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   it('omits attempt refs when the same refinery_id maps to multiple changed posts', async () => {
     const baseSha = commitAll(repoRoot, 'base');
     writeFileSync(

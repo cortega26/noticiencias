@@ -39,13 +39,10 @@ const failureArtifactPath =
   process.env.BACKEND_NOTIFY_ARTIFACT_PATH ||
   join(process.env.RUNNER_TEMP || __dirname, 'backend-notify-failure.json');
 
+// Plan 036: an unreadable posts directory is an error, not "0 articles".
 function countArticles() {
   const postsDir = resolve(REPO_ROOT, 'src', 'content', 'posts');
-  try {
-    return readdirSync(postsDir).filter((f) => f.endsWith('.md') || f.endsWith('.mdx')).length;
-  } catch {
-    return 0;
-  }
+  return readdirSync(postsDir).filter((f) => f.endsWith('.md') || f.endsWith('.mdx')).length;
 }
 
 async function main() {
@@ -129,8 +126,23 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  main();
+/**
+ * Plan 036: a failure here must fail the step loudly, while making clear
+ * that GitHub Pages was already deployed — only the notification is missing.
+ */
+function runCli(run = main) {
+  return run().catch((error) => {
+    console.error(
+      '[post-publish-callback] Callback failed; GitHub Pages was already deployed, ' +
+        'only the backend notification is missing:',
+      error
+    );
+    process.exitCode = 1;
+  });
 }
 
-export { main };
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runCli();
+}
+
+export { main, runCli };

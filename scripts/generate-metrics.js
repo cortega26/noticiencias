@@ -15,6 +15,7 @@ import { resolve, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from './utils/frontmatter-parser.js';
 import { collectHeroImageDiagnostics } from './utils/hero-placeholders.js';
+import { getPostImageSource } from './utils/image-derivatives.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // METRICS_ROOT override is used by the test suite to run against a temp
@@ -145,20 +146,10 @@ function collectContentMetrics() {
 // ---------------------------------------------------------------------------
 
 function collectPipelineMetrics() {
-  // Read checks from pre-publish diagnostics if available
-  let lastValidation = null;
-  try {
-    const diagFile = resolve(REPO_ROOT, 'data', 'pre-publish-diagnostics.json');
-    if (existsSync(diagFile)) {
-      const raw = readFileSync(diagFile, 'utf-8');
-      lastValidation = JSON.parse(raw);
-    }
-  } catch {
-    // No diagnostics available yet
-  }
-
+  // Plan 036: `last_validation` was dropped. It read
+  // data/pre-publish-diagnostics.json, which only exists inside the deploy
+  // job, so the committed metrics always carried null; nothing consumed it.
   return {
-    last_validation: lastValidation,
     generated_at: new Date().toISOString(),
   };
 }
@@ -167,34 +158,52 @@ function collectPipelineMetrics() {
 // Image metrics
 // ---------------------------------------------------------------------------
 
-function collectImageMetrics() {
-  let deliveryMode = 'github';
+/**
+ * Plan 036: a file that exists but cannot be read is reported and becomes
+ * `null` ("unknown"), never a silent 0 that reads as healthy.
+ */
+function readJsonOrNull(filePath, label) {
+  if (!existsSync(filePath)) return undefined;
   try {
-    if (existsSync(IMAGE_DELIVERY_FILE)) {
-      const raw = readFileSync(IMAGE_DELIVERY_FILE, 'utf-8');
-      const config = JSON.parse(raw);
-      deliveryMode = config.mode || 'github';
-    }
-  } catch {
-    // Default
+    return JSON.parse(readFileSync(filePath, 'utf-8'));
+  } catch (error) {
+    console.warn(`[metrics] ${label} unreadable at ${filePath}: ${error.message}`);
+    return null;
   }
+}
 
-  let derivativesCount = 0;
-  let missingDerivatives = 0;
-  try {
-    if (existsSync(DERIVATIVES_MANIFEST)) {
-      const raw = readFileSync(DERIVATIVES_MANIFEST, 'utf-8');
-      const manifest = JSON.parse(raw);
-      derivativesCount = Object.keys(manifest.images || manifest || {}).length;
+/** Local raster hero images referenced by the posts (same rule as check:image-derivatives). */
+function collectReferencedImageSources() {
+  const sources = new Set();
+  for (const file of readdirSync(POSTS_DIR).filter(
+    (f) => f.endsWith('.md') || f.endsWith('.mdx')
+  )) {
+    const filePath = resolve(POSTS_DIR, file);
+    try {
+      const source = getPostImageSource(matter(readFileSync(filePath, 'utf-8')).data);
+      if (source) sources.add(source);
+    } catch (error) {
+      console.warn(`[metrics] frontmatter unreadable at ${filePath}: ${error.message}`);
     }
-  } catch {
-    // Not available
   }
+  return sources;
+}
+
+function collectImageMetrics() {
+  const deliveryConfig = readJsonOrNull(IMAGE_DELIVERY_FILE, 'image delivery mode');
+  const deliveryMode = deliveryConfig === null ? 'unknown' : deliveryConfig?.mode || 'github';
+
+  const manifest = readJsonOrNull(DERIVATIVES_MANIFEST, 'image derivatives manifest');
+  if (manifest === null) {
+    return { delivery_mode: deliveryMode, derivatives_available: null, missing_derivatives: null };
+  }
+  const entries = manifest?.images || manifest || {};
+  const missing = [...collectReferencedImageSources()].filter((source) => !(source in entries));
 
   return {
     delivery_mode: deliveryMode,
-    derivatives_available: derivativesCount,
-    missing_derivatives: missingDerivatives,
+    derivatives_available: Object.keys(entries).length,
+    missing_derivatives: missing.length,
   };
 }
 
@@ -288,7 +297,10 @@ function collectHeroHealth() {
 }
 
 function collectDerivativesHealth(images) {
-  if (!images || images.derivatives_available <= 0) {
+  if (!images || images.derivatives_available === null || images.missing_derivatives === null) {
+    return unknownHealth('Manifiesto de derivados ilegible.');
+  }
+  if (images.derivatives_available <= 0) {
     return unknownHealth('Sin manifiesto de derivados.');
   }
   if (images.missing_derivatives > 0) {

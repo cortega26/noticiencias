@@ -53,6 +53,9 @@ import { resolve, join } from 'node:path';
 const DELIVERY_ID_VERSION = 'v2';
 const DEFAULT_MAX_ATTEMPTS = 3;
 const DEFAULT_RETRY_BASE_MS = 1000;
+// Plan 036: each delivery attempt is bounded; a stalled webhook counts as a
+// failed attempt and the retry loop moves on.
+const DELIVERY_TIMEOUT_MS = 15_000;
 
 function sleep(ms) {
   return new Promise((resolvePromise) => setTimeout(resolvePromise, ms));
@@ -228,6 +231,7 @@ export async function sendWebhookNotification({
         method: 'POST',
         headers,
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(DELIVERY_TIMEOUT_MS),
       });
 
       if (response.ok) {

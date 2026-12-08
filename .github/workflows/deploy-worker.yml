@@ -17,6 +17,8 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    # Plan 036: tests del Worker con workerd.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -42,6 +44,8 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-24.04
+    # Plan 036: wrangler deploy; la espera de aprobación del entorno no cuenta.
+    timeout-minutes: 10
     environment:
       name: cloudflare-workers
     steps:
