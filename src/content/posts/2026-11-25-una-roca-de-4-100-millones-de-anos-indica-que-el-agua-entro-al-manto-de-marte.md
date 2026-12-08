@@ -13,7 +13,7 @@ tags:
 excerpt: Científicos hallan en el Sahara un meteorito de 4.100 millones de años que sugiere que el agua superficial penetró en el manto de Marte.
 image: ~/assets/images/2026-11-25-a-rosetta-stone-for-mars-oldest-known-martian-meteorite-discovered.png
 image_alt: 'Ilustración generada con IA: Ilustración científica de un corte geológico del Marte temprano que muestra agua superficial filtrándose por la corteza rocosa hasta el manto fundido.'
-source_url: https://caltech.edu/about/news/a-rosetta-stone-for-mars-oldest-known-martian-meteorite-discovered
+source_url: https://www.caltech.edu/about/news/a-rosetta-stone-for-mars-oldest-known-martian-meteorite-discovered
 refinery_id: '8534'
 headlines_variants:
   question: ¿Cómo revela un meteorito hallado en el Sahara el pasado de Marte?
@@ -47,14 +47,14 @@ why_it_matters:
 confidence: Moderada — reporte institucional sobre un estudio publicado en la revista revisada por pares Science, aunque limitado a un fragmento único cuyo contexto geográfico exacto en Marte es desconocido.
 sources:
   - title: 'A Rosetta Stone for Mars: Oldest-known Martian Meteorite Discovered'
-    url: https://caltech.edu/about/news/a-rosetta-stone-for-mars-oldest-known-martian-meteorite-discovered
+    url: https://www.caltech.edu/about/news/a-rosetta-stone-for-mars-oldest-known-martian-meteorite-discovered
     publisher: Caltech News
     role: primary
 requires_uncertainty_note: true
 uncertainty_note: Al ser un meteorito desprendido por un impacto antiguo, los científicos solo pueden deducir su región probable de origen en Marte, sin conocer el cráter exacto.
 social:
   publish: true
-  id: 7b48ec7aad98344f022faa223339686aa46a1275eae0a8c4bfad07f16e97234b
+  id: bae29006a35b8b03b54533919ac2f364f6214375de20086cc2a6d8b8cf42b13d
 ---
 
 ## El meteorito marciano más antiguo conocido revela un planeta temprano con agua y un interior activo
