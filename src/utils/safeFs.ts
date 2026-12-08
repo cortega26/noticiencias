@@ -16,9 +16,3 @@ export function safeResolve(input: string): string {
 export function safeRead(file: string): string {
   return fs.readFileSync(safeResolve(file), 'utf8');
 }
-
-export function safeReadDir(dir: string): string[] {
-  return fs.readdirSync(safeResolve(dir));
-}
-
-// Add other fs methods if needed by codebase, but sticking to prompt's core + readdir (common)

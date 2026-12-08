@@ -222,7 +222,7 @@ Las decisiones siguientes se derivan directamente de las secciones 1-3. No son o
 | D5  | `uncertainty_note` debe tener un componente visible cuando esté poblado (badge o callout). Pasa de opcional a obligatorio cuando el titular usa un _curiosity gap_ sobre hallazgo preliminar | Atributo "Riguroso" + contrapeso del atributo "Curioso" (sección 2.4)            |
 | D6  | `investigation: true` debe disparar diferencias visuales reales (badge, tipografía, posición en home), no solo metadata                                                                      | Sin diferenciación visible, marcar `investigation` no cuesta nada y pierde valor |
 | D7  | El módulo "Qué cambia" merece tratamiento visual diferenciado del resto de cards (no solo `variant="compact"`)                                                                               | Es un arquetipo, no una sub-lista                                                |
-| D8  | Botones legacy `.btn`/`.btn-primary` en `src/styles/global.css` se deprecan a favor de `src/components/ds/atoms/Button.astro` con `rounded-md` editorial                                     | Un solo sistema visual                                                           |
+| D8  | Botones legacy `.btn`/`.btn-primary` se deprecan a favor de `src/components/ds/atoms/Button.astro` con `rounded-md` editorial (hecho: la hoja legacy se eliminó en el plan 038)              | Un solo sistema visual                                                           |
 
 Cada una de estas decisiones es candidata a issue/PR independiente. La numeración sirve como referencia estable.
 
