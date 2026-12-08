@@ -53,6 +53,34 @@ describe('article dataset (#233, #234)', () => {
     });
   });
 
+  it('measures from site publication and keeps the source date and lag', () => {
+    const rows = buildEditorialRows([
+      { ...post('a', '2026-12-07T15:00:00Z'), sourceDate: new Date('2026-11-10') },
+    ]);
+    expect(rows[0]).toMatchObject({
+      published_at: '2026-12-07T15:00:00.000Z',
+      source_date: '2026-11-10',
+      publication_lag_days: 27,
+    });
+  });
+
+  it('leaves windows that have not closed blank instead of 0', () => {
+    const rows = buildEditorialRows([post('a', '2026-10-01T12:00:00Z')]);
+    addWindows(
+      rows,
+      [{ slug: 'a', date: '2026-10-02', clicks: 0, impressions: 4 }],
+      'web',
+      '2026-10-10'
+    );
+    expect(rows[0]).toMatchObject({
+      web_impressions_1d: 0,
+      web_impressions_7d: 4,
+      web_impressions_28d: '',
+      web_clicks_28d: '',
+      web_ctr_28d: '',
+    });
+  });
+
   it('quotes CSV cells that need it', () => {
     expect(toCsv([{ a: 'x,y', b: 'di "hola"' }])).toBe('a,b\n"x,y","di ""hola"""');
   });
