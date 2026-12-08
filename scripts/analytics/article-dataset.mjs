@@ -7,6 +7,11 @@
  * Search Console credentials are available, it adds per-article Discover and
  * Web performance at 1, 7 and 28 days after publication.
  *
+ * "Publication" is the date the article appeared on the site (the git commit
+ * that added it), not the frontmatter `date`, which is the source/paper date
+ * and often precedes publication by weeks. The frontmatter date is kept as
+ * `source_date`; the difference is `publication_lag_days`.
+ *
  * No personal data: only page-level aggregates.
  *
  * Usage:
@@ -18,10 +23,12 @@
  *   GSC_SITE         property, default "sc-domain:noticiencias.com"
  */
 
+import { execFileSync } from 'node:child_process';
 import { createSign } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseGitAddedDates, resolveFeedPubDate } from '../../src/utils/rss-dates.ts';
 import matter from '../utils/frontmatter-parser.js';
 
 const REPO_ROOT = process.env.DATASET_ROOT
@@ -75,12 +82,15 @@ export function buildEditorialRows(posts) {
   const times = sorted.map((p) => p.published.getTime());
   return sorted.map((post) => {
     const ts = post.published.getTime();
+    const source = post.sourceDate ?? post.published;
     const d = post.data;
     const categories = [].concat(d.categories ?? d.category ?? []);
     const tags = [].concat(d.tags ?? []);
     return {
       slug: post.slug,
       published_at: post.published.toISOString(),
+      source_date: source.toISOString().slice(0, 10),
+      publication_lag_days: Math.floor((ts - source.getTime()) / DAY_MS),
       weekday_utc: post.published.getUTCDay(),
       hour_utc: post.published.getUTCHours(),
       category: categories[0] ?? '',
@@ -101,12 +111,51 @@ export function buildEditorialRows(posts) {
   });
 }
 
-function loadPosts() {
+const NONE = new Map();
+
+/** slug -> date the post was added to the site, from git history; null if unavailable. */
+function loadSiteAddedDates() {
+  try {
+    const git = (args) =>
+      execFileSync('git', args, {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        maxBuffer: 10 * 1024 * 1024,
+      });
+    if (git(['rev-parse', '--is-shallow-repository']).trim() === 'true') return null;
+    return parseGitAddedDates(
+      git([
+        'log',
+        '--diff-filter=A',
+        '--no-renames',
+        '--name-only',
+        '--format=COMMIT %cI',
+        '--',
+        'src/content/posts/',
+      ])
+    );
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Site publication = later of the frontmatter date and the git add date (the same rule the RSS
+ * feed uses), so backdated source dates don't shift the measurement windows.
+ */
+export function loadPosts(addedDates = loadSiteAddedDates()) {
   return readdirSync(POSTS_DIR)
     .filter((f) => f.endsWith('.md'))
     .map((file) => {
       const { data, content } = matter(readFileSync(resolve(POSTS_DIR, file), 'utf8'));
-      return { slug: basename(file, '.md'), data, content, published: new Date(data.date) };
+      const slug = basename(file, '.md');
+      const sourceDate = new Date(data.date);
+      const published = resolveFeedPubDate(
+        { id: slug, publishDate: sourceDate },
+        addedDates ?? NONE
+      );
+      return { slug, data, content, sourceDate, published };
     })
     .filter((p) => !Number.isNaN(p.published.getTime()) && !p.data.draft);
 }
@@ -169,8 +218,11 @@ async function gscDaily(token, site, type, startDate, endDate) {
   }
 }
 
-/** Adds {type}_{metric}_{N}d columns: totals in the N days after publication. */
-export function addWindows(rows, daily, type) {
+/**
+ * Adds {type}_{metric}_{N}d columns: totals in the N days after publication. Windows that end
+ * after `asOf` (last day with final data, YYYY-MM-DD) are left blank: not yet measurable, not 0.
+ */
+export function addWindows(rows, daily, type, asOf) {
   const bySlug = new Map();
   for (const r of daily) {
     if (!bySlug.has(r.slug)) bySlug.set(r.slug, []);
@@ -180,6 +232,12 @@ export function addWindows(rows, daily, type) {
     const start = Date.parse(row.published_at.slice(0, 10));
     const entries = bySlug.get(row.slug) ?? [];
     for (const n of WINDOWS) {
+      if (asOf && start + n * DAY_MS > Date.parse(asOf) + DAY_MS) {
+        row[`${type}_impressions_${n}d`] = '';
+        row[`${type}_clicks_${n}d`] = '';
+        row[`${type}_ctr_${n}d`] = '';
+        continue;
+      }
       const inWindow = entries.filter((e) => {
         const t = Date.parse(e.date);
         return t >= start && t < start + n * DAY_MS;
@@ -211,8 +269,15 @@ export function toCsv(rows) {
 async function main() {
   const outIdx = process.argv.indexOf('--out');
   const outDir = resolve(REPO_ROOT, outIdx > -1 ? process.argv[outIdx + 1] : 'data/analytics');
-  const rows = buildEditorialRows(loadPosts());
+  const addedDates = loadSiteAddedDates();
+  const rows = buildEditorialRows(loadPosts(addedDates));
   const notes = [];
+  if (!addedDates) {
+    notes.push(
+      'WARNING: git history unavailable (shallow clone?); published_at falls back to the ' +
+        'frontmatter source date and the windows may predate publication'
+    );
+  }
 
   if (process.env.GSC_CREDENTIALS) {
     const site = process.env.GSC_SITE ?? 'sc-domain:noticiencias.com';
@@ -221,10 +286,14 @@ async function main() {
     // Search Console keeps 16 months; the API rejects older start dates.
     const floor = new Date(Date.now() - 480 * DAY_MS).toISOString().slice(0, 10);
     const end = new Date().toISOString().slice(0, 10);
-    for (const type of ['discover', 'web']) {
-      addWindows(rows, await gscDaily(token, site, type, start > floor ? start : floor, end), type);
-    }
-    notes.push(`Search Console: ${site}`);
+    const from = start > floor ? start : floor;
+    const web = await gscDaily(token, site, 'web', from, end);
+    const discover = await gscDaily(token, site, 'discover', from, end);
+    // Final data lags ~2-3 days; the latest day present in Web is the measurement horizon.
+    const asOf = web.reduce((m, r) => (r.date > m ? r.date : m), '') || undefined;
+    addWindows(rows, discover, 'discover', asOf);
+    addWindows(rows, web, 'web', asOf);
+    notes.push(`Search Console: ${site} (final data through ${asOf ?? 'unknown'})`);
   } else {
     notes.push('Search Console: not configured (set GSC_CREDENTIALS); editorial features only');
   }
