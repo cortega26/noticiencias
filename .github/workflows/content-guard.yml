@@ -237,6 +237,11 @@ jobs:
           CI: true
         run: npm run test:e2e:consent
 
+      - name: Report flaky browser tests
+        # Retries stay on in CI; this makes "passed only on retry" visible as a
+        # warning annotation and job summary instead of silently absorbed.
+        run: node scripts/report-playwright-flaky.js reports/playwright/e2e.json reports/playwright/consent.json
+
       - name: Upload Playwright report on failure
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

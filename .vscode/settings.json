@@ -1,17 +1,17 @@
 {
-    "cSpell.language": "en,es-ES",
-    "cSpell.words": [
-        "Beehiiv",
-        "Curaduría",
-        "jekyll",
-        "kramdown",
-        "lunr",
-        "noticiencias",
-        "Noticiencias",
-        "Orquestador",
-        "Substack"
-    ],
-    "css.lint.unknownAtRules": "ignore",
-    "scss.lint.unknownAtRules": "ignore",
-    "less.lint.unknownAtRules": "ignore"
+  "cSpell.language": "en,es-ES",
+  "cSpell.words": [
+    "Beehiiv",
+    "Curaduría",
+    "jekyll",
+    "kramdown",
+    "lunr",
+    "noticiencias",
+    "Noticiencias",
+    "Orquestador",
+    "Substack"
+  ],
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore"
 }

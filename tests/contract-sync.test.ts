@@ -92,16 +92,16 @@ describe('check-contract-sync', () => {
     const PY_PATH = '../noticiencias_news_collector/news_collector/contracts/frontend_schema.py';
     const TS_PATH = 'src/content.config.ts';
 
-    it('confirms parity between the actual backend and frontend schemas', () => {
-      // Skip if backend schema not available (e.g., CI without backend checkout)
-      if (!existsSync(resolve(PY_PATH))) {
-        console.warn('Backend schema not found — skipping real-schema parity test');
-        return;
+    // Reported as skipped (not silently passed) without a backend checkout;
+    // CI covers parity in the content-guard "Contract Parity Gate" step.
+    it.skipIf(!existsSync(resolve(PY_PATH)))(
+      'confirms parity between the actual backend and frontend schemas',
+      () => {
+        const result = runSync(`${PY_PATH} ${TS_PATH}`);
+        expect(result.exitCode).toBe(0);
+        expect(result.combined).toContain('full parity confirmed');
       }
-      const result = runSync(`${PY_PATH} ${TS_PATH}`);
-      expect(result.exitCode).toBe(0);
-      expect(result.combined).toContain('full parity confirmed');
-    });
+    );
   });
 
   // ── Structural schema module extraction ────────────────────────
@@ -224,8 +224,8 @@ describe('check-contract-sync', () => {
   //       hermetically, so it greps; see CROSS_FIELD_INVARIANTS coupling
   //       note in scripts/check-contract-sync.js);
   //   (c) gate: the live gate run verifies the invariant mirror pair.
-  // Backend-dependent parts skip (warn-only) when the backend checkout is
-  // absent, mirroring the 'real schemas' test above.
+  // Backend-dependent parts are reported as skipped when the backend checkout
+  // is absent, mirroring the 'real schemas' test above.
   describe('cross-field invariants', () => {
     const BACKEND_SCHEMA = resolve(
       process.env.BACKEND_SCHEMA_PATH ||
@@ -237,62 +237,26 @@ describe('check-contract-sync', () => {
     );
     const TS_PATH = resolve('src/content.config.ts');
 
-    let gateResult: { combined: string; exitCode: number } | null = null;
-
-    beforeAll(() => {
-      if (!existsSync(BACKEND_SCHEMA)) {
-        console.warn('Backend schema not found — skipping live-gate invariant assertions');
-        return;
-      }
-      gateResult = runSync(`${BACKEND_SCHEMA} ${TS_PATH}`);
-    });
-
-    function expectBackendCases(cases: string[]): void {
-      if (!existsSync(BACKEND_UNIT_TEST)) {
-        console.warn('Backend contract tests not found — skipping backend-case assertions');
-        return;
-      }
-      const content = readFileSync(BACKEND_UNIT_TEST, 'utf-8');
-      for (const name of cases) {
-        expect(content).toContain(name);
-      }
-    }
-
-    function expectGateVerifies(id: string): void {
-      if (gateResult === null) {
-        console.warn('No live gate run — skipping gate invariant assertion');
-        return;
-      }
-      expect(gateResult.exitCode).toBe(0);
-      expect(gateResult.combined).toContain(id);
-    }
-
-    it('v2-editorial-block: both sides reject a v2 post without editorial fields', () => {
+    it('v2-editorial-block: the frontend rejects a v2 post without editorial fields', () => {
       expect(postsSchema.safeParse({ ...invariantBasePost, schema_version: 2 }).success).toBe(
         false
       );
-      expectBackendCases(['test_v2_missing_summary_points_raises']);
-      expectGateVerifies('v2-editorial-block');
     });
 
-    it('featured-rank: both sides reject featured=true without a rank', () => {
+    it('featured-rank: the frontend rejects featured=true without a rank', () => {
       expect(postsSchema.safeParse({ ...invariantBasePost, featured: true }).success).toBe(false);
-      expectBackendCases(['test_featured_true_without_rank_raises']);
-      expectGateVerifies('featured-rank');
     });
 
-    it('correction-pair: both sides reject a half-correction', () => {
+    it('correction-pair: the frontend rejects a half-correction', () => {
       expect(
         postsSchema.safeParse({ ...invariantBasePost, corrected_at: '2026-09-02' }).success
       ).toBe(false);
       expect(
         postsSchema.safeParse({ ...invariantBasePost, correction_summary: 'Una cifra.' }).success
       ).toBe(false);
-      expectBackendCases(['test_correction_half_pair_raises']);
-      expectGateVerifies('correction-pair');
     });
 
-    it('social-id: both sides reject publish=true without id, non-bool publish, and null', () => {
+    it('social-id: the frontend rejects publish=true without id, non-bool publish, and null', () => {
       expect(
         postsSchema.safeParse({ ...invariantBasePost, social: { publish: true } }).success
       ).toBe(false);
@@ -302,16 +266,9 @@ describe('check-contract-sync', () => {
         );
       }
       expect(postsSchema.safeParse({ ...invariantBasePost, social: null }).success).toBe(false);
-      expectBackendCases([
-        // eslint-disable-next-line no-secrets/no-secrets -- backend test-case name, not a secret
-        'test_social_id_required_when_publishing',
-        'test_social_publish_rejects_non_bool',
-        'test_social_explicit_null_rejected',
-      ]);
-      expectGateVerifies('social-id');
     });
 
-    it('doi-primary: both sides reject a doi without primary role', () => {
+    it('doi-primary: the frontend rejects a doi without primary role', () => {
       expect(
         postsSchema.safeParse({
           ...invariantBasePost,
@@ -320,16 +277,54 @@ describe('check-contract-sync', () => {
           ],
         }).success
       ).toBe(false);
-      expectBackendCases(['test_doi_without_primary_role_raises']);
-      expectGateVerifies('doi-primary');
     });
 
-    it('image-alt: both sides reject a post with no alt text anywhere', () => {
+    it('image-alt: the frontend rejects a post with no alt text anywhere', () => {
       expect(postsSchema.safeParse({ ...invariantBasePost, image_alt: undefined }).success).toBe(
         false
       );
-      expectBackendCases(['test_missing_image_alt_without_inline_alt_raises']);
-      expectGateVerifies('image-alt');
+    });
+
+    // Backend evidence and the live gate need the Collector checkout. Without
+    // it these are reported as skipped; CI enforces parity in the
+    // content-guard "Contract Parity Gate" step instead.
+    const INVARIANT_BACKEND_CASES: Array<[string, string[]]> = [
+      ['v2-editorial-block', ['test_v2_missing_summary_points_raises']],
+      ['featured-rank', ['test_featured_true_without_rank_raises']],
+      ['correction-pair', ['test_correction_half_pair_raises']],
+      [
+        'social-id',
+        [
+          // eslint-disable-next-line no-secrets/no-secrets -- backend test-case name, not a secret
+          'test_social_id_required_when_publishing',
+          'test_social_publish_rejects_non_bool',
+          'test_social_explicit_null_rejected',
+        ],
+      ],
+      ['doi-primary', ['test_doi_without_primary_role_raises']],
+      ['image-alt', ['test_missing_image_alt_without_inline_alt_raises']],
+    ];
+
+    describe.skipIf(!existsSync(BACKEND_UNIT_TEST))('backend suite names a rejecting case', () => {
+      it.each(INVARIANT_BACKEND_CASES)('%s', (_id, cases) => {
+        const content = readFileSync(BACKEND_UNIT_TEST, 'utf-8');
+        for (const name of cases) {
+          expect(content).toContain(name);
+        }
+      });
+    });
+
+    describe.skipIf(!existsSync(BACKEND_SCHEMA))('live gate verifies the invariant mirror', () => {
+      let gateResult: { combined: string; exitCode: number };
+
+      beforeAll(() => {
+        gateResult = runSync(`${BACKEND_SCHEMA} ${TS_PATH}`);
+      });
+
+      it.each(INVARIANT_BACKEND_CASES)('%s', (id) => {
+        expect(gateResult.exitCode).toBe(0);
+        expect(gateResult.combined).toContain(id);
+      });
     });
   });
 

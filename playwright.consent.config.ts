@@ -19,7 +19,11 @@ export default defineConfig({
   workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: process.env.CI ? 'github' : 'list',
+  // CI keeps retries (plan 039), so a test that only passes on retry would be
+  // invisible; the JSON report feeds scripts/report-playwright-flaky.js.
+  reporter: process.env.CI
+    ? [['github'], ['json', { outputFile: 'reports/playwright/consent.json' }]]
+    : 'list',
   timeout: 15000,
   use: { baseURL: `http://127.0.0.1:${PORT}` },
   projects: [

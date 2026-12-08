@@ -1,5 +1,7 @@
 # build output
 dist/
+# Pages deploys from the Actions artifact with the custom domain set in the
+# repository settings, so a CNAME file is ignored by GitHub (plan 039).
 /public/CNAME
 .playwright-cli/
 .playwright-mcp/
@@ -33,8 +35,9 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-# vscode
-.vscode/
+# vscode: only the shared workspace settings are tracked (plan 039).
+.vscode/*
+!.vscode/settings.json
 
 
 #Ignore vscode AI rules

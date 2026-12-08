@@ -1,48 +1,36 @@
 /**
- * Plan 044: Pagination configuration regression test.
- *
- * Verifies that the blog archive route uses the configured `postsPerPage`
- * value (6) from src/config.yaml, not a hardcoded inline value. The test
- * parses the route file to check for the `blogPostsPerPage` import and
- * asserts no hardcoded `pageSize: <number>` exists.
+ * Plan 044 / plan 039: the blog archive paginates with the configured
+ * `apps.blog.postsPerPage`, checked on the built HTML rather than by grepping
+ * the route source (which a rename or refactor could satisfy while the
+ * rendered page drifts).
  */
-import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { load as loadYaml } from 'js-yaml';
+import { load } from 'cheerio';
 
-const routePath = resolve(process.cwd(), 'src/pages/blog/[...page].astro');
-const routeSource = readFileSync(routePath, 'utf-8');
+const root = process.cwd();
+const config = loadYaml(readFileSync(resolve(root, 'src/config.yaml'), 'utf-8')) as {
+  apps: { blog: { postsPerPage: number } };
+};
+const postsPerPage = config.apps.blog.postsPerPage;
 
-describe('Pagination configuration (plan 044)', () => {
-  it('blog archive should import blogPostsPerPage from utils/blog', () => {
-    expect(
-      routeSource.includes('blogPostsPerPage'),
-      'blog archive route must import blogPostsPerPage from ~/utils/blog'
-    ).toBe(true);
+function archiveCards(page: string): number {
+  const file = resolve(root, 'dist', page, 'index.html');
+  if (!existsSync(file)) {
+    throw new Error(`${file} not found. Run npm run build first.`);
+  }
+  return load(readFileSync(file, 'utf-8'))('main article').length;
+}
+
+describe('blog archive pagination (plan 044)', () => {
+  it('configures a positive page size', () => {
+    expect(Number.isInteger(postsPerPage) && postsPerPage > 0).toBe(true);
   });
 
-  it('blog archive should not hardcode pageSize to a literal number', () => {
-    // Check that there's no `pageSize: <number>` pattern (the only valid
-    // usage is `pageSize: blogPostsPerPage`).
-    const hardcodedMatch = routeSource.match(/pageSize:\s*\d+/);
-    expect(
-      hardcodedMatch,
-      `blog archive route must not hardcode pageSize — found: ${hardcodedMatch?.[0]}`
-    ).toBeNull();
-  });
-
-  it('blog archive should use blogPostsPerPage as pageSize', () => {
-    expect(
-      routeSource.includes('pageSize: blogPostsPerPage'),
-      'blog archive route must use pageSize: blogPostsPerPage'
-    ).toBe(true);
-  });
-
-  it('config.yaml postsPerPage should be 6', () => {
-    const configPath = resolve(process.cwd(), 'src/config.yaml');
-    const config = readFileSync(configPath, 'utf-8');
-    const match = config.match(/postsPerPage:\s*(\d+)/);
-    expect(match, 'config.yaml must define postsPerPage').toBeTruthy();
-    expect(parseInt(match![1], 10)).toBe(6);
+  it('renders exactly postsPerPage cards on a full archive page', () => {
+    expect(archiveCards('blog')).toBe(postsPerPage);
+    expect(archiveCards('blog/2')).toBe(postsPerPage);
   });
 });

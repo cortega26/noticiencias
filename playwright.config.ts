@@ -33,7 +33,11 @@ export default defineConfig({
   // roughly halves wall time without stressing the single preview server
   // (the webServer is shared and browser instances are isolated per test).
   workers: process.env.CI ? 2 : undefined,
-  reporter: process.env.CI ? 'github' : 'list',
+  // CI keeps retries (plan 039), so a test that only passes on retry would be
+  // invisible; the JSON report feeds scripts/report-playwright-flaky.js.
+  reporter: process.env.CI
+    ? [['github'], ['json', { outputFile: 'reports/playwright/e2e.json' }]]
+    : 'list',
   timeout: 15000,
 
   use: {
