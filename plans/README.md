@@ -288,3 +288,17 @@ table above records its current status.
 - Worker PR CI gate missing: rejected — verified `.github/workflows/content-guard.yml:200-212` runs `workers/` typecheck and tests on pull requests.
 - GitHub Actions supply-chain / expression injection: rejected — verified all 16 workflows use SHA-pinned `uses:`, explicit scoped `permissions:`, no `pull_request_target`, and no untrusted user-input `${{ ... }}` interpolation in `run:` blocks.
 - Local `workers/reports/2026-08-11/*.json` artifact: rejected — verified untracked in git (`git ls-files`).
+
+## Auditoría de endurecimiento (2026-12-07, base `c3676bcb`)
+
+Deuda técnica, código y pruebas sin uso, refactors a medio terminar y sad paths en `src/`, `workers/`, `scripts/` y CI. Deduplicada contra 2026-11-22, los planes `028`–`034` y `docs/BACKLOG.md`. [Informe](audit-2026-12-07.md) · [informe del Collector](../../noticiencias_news_collector/plans/audit-2026-12-07.md).
+
+| Plan | Title                                                                                                        | Priority | Effort | Depends on | Status |
+| ---- | ------------------------------------------------------------------------------------------------------------ | -------- | ------ | ---------- | ------ |
+| 035  | [Worker de reportes y formulario: errores claros y origen verificado](035-worker-reportes-y-formulario.md)   | P1       | S–M    | —          | TODO   |
+| 036  | [Monitoreo y scripts que pueden fallar](036-monitoreo-que-puede-fallar.md)                                   | P1       | M      | —          | TODO   |
+| 037  | [El cliente funciona con almacenamiento bloqueado y sin JS](037-robustez-del-cliente.md)                     | P2       | S      | —          | TODO   |
+| 038  | [Tiempo de lectura real y eliminación de código muerto](038-codigo-muerto-y-dependencias.md)                 | P2       | M      | 035        | TODO   |
+| 039  | [Residuos de refactor, leyes de AGENTS.md, pruebas e higiene](039-residuos-de-refactor-pruebas-e-higiene.md) | P3       | M      | 038        | TODO   |
+
+Orden sugerido: 035 y 036 en paralelo (archivos disjuntos), luego 037, 038 y 039. Decisiones pendientes del dueño: registrar o borrar el tiempo de lectura (038) y almacenamiento de `docs/image-rights/` (ver el informe).
