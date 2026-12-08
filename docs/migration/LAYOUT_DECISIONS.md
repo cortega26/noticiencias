@@ -12,7 +12,7 @@
 
 ## Global Styles
 
-- **Tailwind**: Configured via `src/styles/global.css` and `tailwind.config.mjs`.
+- **Tailwind**: Configured in CSS via `src/assets/styles/tailwind.css` (Tailwind v4, no `tailwind.config.*`). The unused legacy `src/styles/global.css` was removed in plan 038.
 - **CustomStyles**: Ported `CustomStyles.astro` to `src/components/template/CustomStyles.astro` to handle CSS variables (colors, fonts).
 
 ## Data

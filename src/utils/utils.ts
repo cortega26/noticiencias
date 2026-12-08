@@ -1,6 +1,3 @@
-// Re-export for backward compatibility — prefer importing from '~/utils/date'
-export { getFormattedDate } from './date';
-
 export const trim = (str = '', ch?: string) => {
   let start = 0,
     end = str.length || 0;

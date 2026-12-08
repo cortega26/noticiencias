@@ -11,7 +11,7 @@ vi.mock('astrowind:config', () => ({
   },
 }));
 
-import { buildSeriesDossiers, getSeriesDossier } from '../src/utils/series';
+import { buildSeriesDossiers } from '../src/utils/series';
 import { makePost as post } from './helpers/post-factory';
 
 describe('series dossiers', () => {
@@ -99,13 +99,6 @@ describe('series dossiers', () => {
 
     expect(espacio?.description).toContain('Astronomía');
     expect(unknown?.description).toBe('Serie de Noticiencias sobre Serie desconocida.');
-  });
-
-  it('finds a dossier by slug and returns undefined when absent', () => {
-    const posts = [post({ id: 'a1', series: 'IA en la práctica' })];
-
-    expect(getSeriesDossier(posts, 'ia-en-la-practica')?.name).toBe('IA en la práctica');
-    expect(getSeriesDossier(posts, 'no-existe')).toBeUndefined();
   });
 
   it('returns an empty list when no post belongs to a series', () => {

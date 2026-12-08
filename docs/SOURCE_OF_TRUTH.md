@@ -146,7 +146,8 @@ reader-facing `confirmed`/`verified` labels express support by the supplied
 sources, not independent scientific confirmation or individual human review.
 The source panel explains that distinction and links the correction channel.
 
-`src/config.yaml` keeps `form.newsletter_endpoint` empty. The public Buttondown
+The newsletter has no endpoint setting: `form.newsletter_endpoint` had no
+reader left and was removed (plan 038). The public Buttondown
 destination returned HTTP 404 on a read-only check on 2026-10-22; the site removes
 subscription forms and promises across homepage, taxonomy, footer and trust
 pages. A public GET of `/newsletter/` on 2026-12-03 returned HTTP 200 and

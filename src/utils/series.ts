@@ -52,7 +52,3 @@ export function buildSeriesDossiers(posts: Post[]): SeriesDossier[] {
         a.name.localeCompare(b.name, 'es')
     );
 }
-
-export function getSeriesDossier(posts: Post[], slug: string): SeriesDossier | undefined {
-  return buildSeriesDossiers(posts).find((dossier) => dossier.slug === slug);
-}

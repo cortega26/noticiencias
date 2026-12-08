@@ -71,7 +71,7 @@ const publisherOrg = {
   },
 };
 
-const wordCount = post.content ? post.content.split(/\s+/).filter(Boolean).length : undefined;
+const wordCount = post.wordCount;
 
 // JSON-LD needs absolute image URLs. Reuse the Open Graph adaptation so the
 // structured data and og:image point at the same optimized file; the raw

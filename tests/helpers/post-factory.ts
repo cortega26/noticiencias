@@ -9,7 +9,6 @@ const base: Post = {
   excerpt: 'Excerpt',
   tags: [],
   metadata: {},
-  draft: false,
   displayAuthor: 'Noticiencias',
   isNoticienciasAi: false,
   institutionalAuthor: true,

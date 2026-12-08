@@ -48,18 +48,6 @@ describe('configBuilder', () => {
     expect(result.APP_CONFIG!.form.endpoint).toBe('https://example.com/api/report');
   });
 
-  it('lets an explicit newsletter endpoint override the empty default without dropping the sibling form endpoint', () => {
-    const result = configBuilder({
-      form: { newsletter_endpoint: 'https://buttondown.com/api/emails/embed-subscribe/example' },
-    });
-    const form = result.APP_CONFIG?.form;
-    expect(form?.newsletter_endpoint).toBe(
-      'https://buttondown.com/api/emails/embed-subscribe/example'
-    );
-    // Untouched sibling default field must survive the merge.
-    expect(form?.endpoint).toBe('');
-  });
-
   // Regression guard (plan 009): `partytown: true` used to be the default while
   // `@astrojs/partytown` was never installed, so Analytics.astro tagged both GA
   // scripts with an unknown `text/partytown` MIME type and the browser never ran
