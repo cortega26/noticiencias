@@ -31,11 +31,6 @@ vars = { ENVIRONMENT = "production" }
 binding = "REPORT_BUCKET"
 bucket_name = "noticiencias-reports"
 
-# KV namespace for pipeline status (optional — create the namespace first)
-# [[env.production.kv_namespaces]]
-# binding = "STATUS_KV"
-# id = ""
-
 # KV namespace for report-endpoint rate limiting + idempotency
 # (created with `wrangler kv namespace create RATE_LIMIT_KV`)
 [[env.production.kv_namespaces]]

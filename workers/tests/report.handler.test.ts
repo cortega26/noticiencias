@@ -407,4 +407,91 @@ describe('handleReport', () => {
     expect(logged).not.toContain('informacion-sensible-del-reporte');
     consoleSpy.mockRestore();
   });
+
+  describe('request origin and content type (plan 035)', () => {
+    it('rejects a POST without Origin in production with 403', async () => {
+      const r2 = makeFakeR2();
+      const env = { ENVIRONMENT: 'production', REPORT_BUCKET: r2 as never } as Env;
+
+      const res = await handleReport(makeRequest(VALID_PAYLOAD), env);
+
+      expect(res.status).toBe(403);
+      expect(r2.put).not.toHaveBeenCalled();
+    });
+
+    it('accepts the site origin in production', async () => {
+      const r2 = makeFakeR2();
+      const env = { ENVIRONMENT: 'production', REPORT_BUCKET: r2 as never } as Env;
+
+      const res = await handleReport(
+        makeRequest(VALID_PAYLOAD, { Origin: 'https://noticiencias.com' }),
+        env
+      );
+
+      expect(res.status).toBe(201);
+    });
+
+    it('accepts localhost outside production (wrangler dev)', async () => {
+      const env = { ENVIRONMENT: 'preview', REPORT_BUCKET: makeFakeR2() as never } as Env;
+
+      const res = await handleReport(
+        makeRequest(VALID_PAYLOAD, { Origin: 'http://localhost:4321' }),
+        env
+      );
+
+      expect(res.status).toBe(201);
+    });
+
+    it('rejects a form-encoded POST with 415 and spends no KV write', async () => {
+      const kv = makeFakeKV();
+      const env = { ENVIRONMENT: 'test', RATE_LIMIT_KV: kv as never } as Env;
+
+      const res = await handleReport(
+        makeRequest('problem_type=content_factual', {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        }),
+        env
+      );
+
+      expect(res.status).toBe(415);
+      expect(kv.put).not.toHaveBeenCalled();
+    });
+  });
+
+  it('returns 503 when R2 fails and the email API answers non-2xx', async () => {
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const env = {
+      ENVIRONMENT: 'test',
+      REPORT_BUCKET: makeFakeR2(true) as never,
+      EMAIL_API_KEY: 'key',
+      EMAIL_FROM: 'from@noticiencias.com',
+      EMAIL_TO: 'to@noticiencias.com',
+    } as Env;
+    fetchSpy.mockResolvedValueOnce(new Response('quota exceeded', { status: 429 }));
+
+    try {
+      const res = await handleReport(makeRequest(VALID_PAYLOAD), env);
+
+      expect(res.status).toBe(503);
+      expect(errorLog).toHaveBeenCalledWith(expect.stringMatching(/phase=r2_store failed/));
+      expect(errorLog).toHaveBeenCalledWith(expect.stringMatching(/phase=email_delivery failed/));
+    } finally {
+      errorLog.mockRestore();
+    }
+  });
+
+  it('bounds the 422 message for a hostile payload (plan 035)', async () => {
+    // Under the 20 KB body cap, but every echoed key/value is far over 64 chars.
+    const hostile: Record<string, string> = { problem_type: 'x'.repeat(2_000) };
+    for (let i = 0; i < 10; i += 1) hostile[`${'k'.repeat(1_500)}${i}`] = 'v';
+    const env = { ENVIRONMENT: 'test', REPORT_BUCKET: makeFakeR2() as never } as Env;
+
+    const res = await handleReport(makeRequest(hostile), env);
+    const json = (await res.json()) as { error: string };
+
+    expect(res.status).toBe(422);
+    expect(json.error.startsWith('Datos inválidos: ')).toBe(true);
+    expect(json.error.split('; ')).toHaveLength(5);
+    expect(json.error.length).toBeLessThan(600);
+  });
 });

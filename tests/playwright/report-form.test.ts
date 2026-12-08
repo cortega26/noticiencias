@@ -118,13 +118,15 @@ test('a successful submission shows success only after a 2xx response with a rep
 }) => {
   const form = page.locator('form#report-problem-form');
   await useTestEndpoint(page);
-  await page.route('**/api/report', (route) =>
-    route.fulfill({
+  let sentHeaders: Record<string, string> = {};
+  await page.route('**/api/report', (route) => {
+    sentHeaders = route.request().headers();
+    return route.fulfill({
       status: 201,
       contentType: 'application/json',
       body: JSON.stringify({ id: 'abc-123', message: 'ok' }),
-    })
-  );
+    });
+  });
   await page.goto('/reportar-problema/');
 
   await fillAndSubmit(page);
@@ -132,6 +134,11 @@ test('a successful submission shows success only after a 2xx response with a rep
   await expect(page.locator('#success-view')).toBeVisible();
   await expect(page.locator('#report-receipt-id')).toHaveText('abc-123');
   await expect(form).toBeHidden();
+  // Plan 035: the Worker rejects a missing/foreign Origin (403) and any
+  // non-JSON body (415) before reading it. A real browser POST must carry
+  // the page origin (referrer policy strict-origin-when-cross-origin) and JSON.
+  expect(sentHeaders['origin']).toBe(new URL(page.url()).origin);
+  expect(sentHeaders['content-type']).toMatch(/^application\/json/);
 });
 
 test('requires the shared URL and a nonblank description before sending', async ({ page }) => {
@@ -255,15 +262,19 @@ test('a 422 response shows a validation error, not success', async ({ page }) =>
     route.fulfill({
       status: 422,
       contentType: 'application/json',
-      body: JSON.stringify({ error: 'Datos inválidos' }),
+      // The Worker's real 422 body (handlers/report.ts): it already carries
+      // the "Datos inválidos:" prefix, so the page must not add another.
+      body: JSON.stringify({ error: 'Datos inválidos: Tipo de problema es requerido' }),
     })
   );
   await page.goto('/reportar-problema/');
 
   await fillAndSubmit(page);
 
-  await expect(page.locator('#form-error')).toBeVisible();
-  await expect(page.locator('#form-error')).toContainText('inválid');
+  const formError = page.locator('#form-error');
+  await expect(formError).toBeVisible();
+  await expect(formError).toHaveText('Datos inválidos: Tipo de problema es requerido');
+  expect(((await formError.textContent()) ?? '').match(/Datos inválidos/g)).toHaveLength(1);
   await expect(page.locator('#success-view')).toBeHidden();
 });
 

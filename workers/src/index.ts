@@ -4,7 +4,11 @@
  * Handles interactive endpoints under /api/*:
  *   POST /api/report  — form submission from reportar-problema page
  *   GET  /api/health  — health check
- *   GET  /api/status  — pipeline status (reads from R2/KV)
+ *
+ * Every /api/* handler runs inside a try/catch (plan 035): an unexpected
+ * error answers 500 JSON with CORS, so the form can show a real message
+ * instead of an opaque network error. A known route called with another
+ * method answers 405 with `Allow`.
  *
  * Also performs Accept-based Markdown negotiation for article pages (see
  * docs/adr/0008-markdown-for-agents.md in the frontend repo): an
@@ -15,7 +19,6 @@
  */
 
 import { handleReport } from './handlers/report';
-import { handleStatus } from './handlers/status';
 import { handleHealth } from './handlers/status';
 import { prefersMarkdown } from './utils/accept';
 
@@ -43,33 +46,8 @@ export default {
     const { pathname } = url;
     const method = request.method;
 
-    // POST /api/report — form submission
-    if (pathname === '/api/report' && method === 'POST') {
-      return handleReport(request, env);
-    }
-
-    // GET /api/health — health check
-    if (pathname === '/api/health' && method === 'GET') {
-      return handleHealth(env);
-    }
-
-    // GET /api/status — pipeline status
-    if (pathname === '/api/status' && method === 'GET') {
-      return handleStatus(env);
-    }
-
-    // CORS preflight for /api/* routes
-    if (method === 'OPTIONS' && pathname.startsWith('/api/')) {
-      return new Response(null, {
-        status: 204,
-        headers: corsHeaders(),
-      });
-    }
-
-    // Unknown /api/* path — preserve the existing 404 contract rather than
-    // falling through to origin passthrough below.
     if (pathname.startsWith('/api/')) {
-      return new Response('Not Found', { status: 404 });
+      return routeApi(request, env, pathname, method);
     }
 
     // Recursion guard: the artifact namespace is never itself negotiated.
@@ -127,6 +105,50 @@ export default {
 };
 
 // ---------------------------------------------------------------------------
+// /api/* routing
+// ---------------------------------------------------------------------------
+
+type ApiHandler = (request: Request, env: Env) => Promise<Response>;
+
+const API_ROUTES: Record<string, Partial<Record<string, ApiHandler>>> = {
+  '/api/report': { POST: handleReport },
+  '/api/health': { GET: (_request, env) => handleHealth(env) },
+};
+
+async function routeApi(
+  request: Request,
+  env: Env,
+  pathname: string,
+  method: string
+): Promise<Response> {
+  // CORS preflight for /api/* routes
+  if (method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  const route = API_ROUTES[pathname];
+  if (!route) {
+    // Unknown /api/* path — keep the 404 contract rather than falling
+    // through to the origin passthrough.
+    return new Response('Not Found', { status: 404 });
+  }
+
+  const handler = route[method];
+  if (!handler) {
+    const response = errorResponse('Método no permitido', 405);
+    response.headers.set('Allow', [...Object.keys(route), 'OPTIONS'].join(', '));
+    return response;
+  }
+
+  try {
+    return await handler(request, env);
+  } catch (error) {
+    console.error(`[api] unhandled error path=${pathname}`, error);
+    return errorResponse('Error interno del servidor. Intente nuevamente más tarde.', 500);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Environment bindings
 // ---------------------------------------------------------------------------
 
@@ -134,8 +156,6 @@ export interface Env {
   ENVIRONMENT: string;
   // R2 bucket for storing form submissions (optional)
   REPORT_BUCKET?: R2Bucket;
-  // KV namespace for pipeline status (optional)
-  STATUS_KV?: KVNamespace;
   // KV namespace for report-endpoint rate limiting + idempotency (optional)
   RATE_LIMIT_KV?: KVNamespace;
   // Email service API key (optional — SendGrid, Mailgun, etc.)

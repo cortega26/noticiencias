@@ -10,7 +10,7 @@
  */
 
 import { env, createExecutionContext, waitOnExecutionContext } from 'cloudflare:test';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import worker, { type Env as WorkerEnv } from '../src';
 
 // cloudflare:test's env is typed as the generated Cloudflare.Env, whose
@@ -80,13 +80,85 @@ describe('worker fetch boundary (plan 031)', () => {
     expect(response.status).toBe(404);
   });
 
-  it('returns 404 for GET /api/report (method not routed)', async () => {
+  it('returns 405 with Allow and CORS for GET /api/report (plan 035)', async () => {
     const response = await fetchThrough(
       new IncomingRequest('https://noticiencias.com/api/report', {
         headers: { 'CF-Connecting-IP': uniqueIp() },
       })
     );
+    expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('POST, OPTIONS');
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://noticiencias.com');
+  });
+
+  it('no longer serves /api/status (plan 035)', async () => {
+    const response = await fetchThrough(
+      new IncomingRequest('https://noticiencias.com/api/status', {
+        headers: { 'CF-Connecting-IP': uniqueIp() },
+      })
+    );
     expect(response.status).toBe(404);
+  });
+
+  it('rejects a text/plain POST with 415 before reading it (plan 035)', async () => {
+    const response = await fetchThrough(
+      post('/api/report', JSON.stringify(VALID_PAYLOAD), {
+        'CF-Connecting-IP': uniqueIp(),
+        'Content-Type': 'text/plain',
+      })
+    );
+    expect(response.status).toBe(415);
+    expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://noticiencias.com');
+  });
+
+  it('rejects a POST from a foreign Origin with 403 (plan 035)', async () => {
+    const response = await fetchThrough(
+      post('/api/report', VALID_PAYLOAD, {
+        'CF-Connecting-IP': uniqueIp(),
+        Origin: 'https://evil.example',
+      })
+    );
+    expect(response.status).toBe(403);
+  });
+
+  it('accepts a POST from the site origin (plan 035)', async () => {
+    const response = await fetchThrough(
+      post('/api/report', VALID_PAYLOAD, {
+        'CF-Connecting-IP': uniqueIp(),
+        Origin: 'https://noticiencias.com',
+      })
+    );
+    expect(response.status).toBe(201);
+  });
+
+  it('answers 500 JSON with CORS when a handler throws unexpectedly (plan 035)', async () => {
+    const errorLog = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const brokenEnv = {
+      ...testEnv,
+      get RATE_LIMIT_KV(): never {
+        throw new Error('binding exploded');
+      },
+    } as WorkerEnv;
+    try {
+      const ctx = createExecutionContext();
+      const response = await worker.fetch(
+        post('/api/report', VALID_PAYLOAD, { 'CF-Connecting-IP': uniqueIp() }),
+        brokenEnv,
+        ctx
+      );
+      await waitOnExecutionContext(ctx);
+
+      expect(response.status).toBe(500);
+      expect(response.headers.get('Access-Control-Allow-Origin')).toBe('https://noticiencias.com');
+      const json = (await response.json()) as { error: string };
+      expect(json.error).toContain('Error interno');
+      expect(errorLog).toHaveBeenCalledWith(
+        expect.stringContaining('[api] unhandled error path=/api/report'),
+        expect.any(Error)
+      );
+    } finally {
+      errorLog.mockRestore();
+    }
   });
 
   it('returns 204 CORS preflight for /api/* with the CORS headers', async () => {
