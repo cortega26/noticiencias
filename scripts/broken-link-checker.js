@@ -8,16 +8,18 @@
  *
  * Usage:
  *   node scripts/broken-link-checker.js [dist_dir]
+ *
+ * `findBrokenLinks(distDir)` is also imported by dist-sanity.js (plan 038), so
+ * the same link rules gate deploys and the scheduled monitor.
  */
 
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join, extname, relative, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as cheerio from 'cheerio';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
-const DIST_DIR = resolve(process.argv[2] || resolve(REPO_ROOT, 'dist'));
 const SITE_ORIGIN = 'https://noticiencias.com';
 
 // ---------------------------------------------------------------------------
@@ -46,9 +48,9 @@ function collectHtmlFiles(dir) {
 // Extract internal links from HTML
 // ---------------------------------------------------------------------------
 
-function extractInternalLinks(htmlContent, filePath) {
+function extractInternalLinks(distDir, htmlContent, filePath) {
   const links = [];
-  const pagePath = '/' + relative(DIST_DIR, filePath).split(sep).join('/');
+  const pagePath = `/${relative(distDir, filePath).split(sep).join('/')}`;
   const pageUrl = new URL(pagePath.replace(/index\.html$/, ''), SITE_ORIGIN);
   const $ = cheerio.load(htmlContent);
   $('a[href]').each((_, element) => {
@@ -70,8 +72,8 @@ function extractInternalLinks(htmlContent, filePath) {
       return;
     }
 
-    const resolved = resolve(DIST_DIR, '.' + pathname);
-    if (resolved !== DIST_DIR && !resolved.startsWith(DIST_DIR + sep)) {
+    const resolved = resolve(distDir, `.${pathname}`);
+    if (resolved !== distDir && !resolved.startsWith(distDir + sep)) {
       links.push({ href, resolved: null, sourceFile: filePath });
       return;
     }
@@ -106,37 +108,51 @@ function verifyLink(resolved) {
 }
 
 // ---------------------------------------------------------------------------
-// Main
+// Scan
 // ---------------------------------------------------------------------------
 
-function main() {
-  console.log(`[broken-link-checker] Scanning ${DIST_DIR}...`);
-
-  const htmlFiles = collectHtmlFiles(DIST_DIR);
-  console.log(`[broken-link-checker] Found ${htmlFiles.length} HTML files.`);
-  if (htmlFiles.length === 0) {
-    console.error('[broken-link-checker] No HTML files found; build the site first.');
-    process.exit(1);
-  }
-
+/**
+ * Checks every internal link in the built site.
+ * @param {string} distDir absolute path of the build output
+ * @returns {{ htmlFiles: number, totalLinks: number, brokenLinks: Array<{ source: string, target: string, reason: string }> }}
+ */
+export function findBrokenLinks(distDir) {
+  const root = resolve(distDir);
+  const htmlFiles = collectHtmlFiles(root);
   const brokenLinks = [];
   let totalLinks = 0;
 
   for (const file of htmlFiles) {
-    const content = readFileSync(file, 'utf-8');
-    const links = extractInternalLinks(content, file);
+    const links = extractInternalLinks(root, readFileSync(file, 'utf-8'), file);
     totalLinks += links.length;
 
     for (const link of links) {
       const result = verifyLink(link.resolved);
       if (!result.valid) {
         brokenLinks.push({
-          source: link.sourceFile.replace(DIST_DIR, ''),
+          source: link.sourceFile.replace(root, ''),
           target: link.href,
           reason: result.reason,
         });
       }
     }
+  }
+
+  return { htmlFiles: htmlFiles.length, totalLinks, brokenLinks };
+}
+
+// ---------------------------------------------------------------------------
+// CLI
+// ---------------------------------------------------------------------------
+
+function main(distDir) {
+  console.log(`[broken-link-checker] Scanning ${distDir}...`);
+  const { htmlFiles, totalLinks, brokenLinks } = findBrokenLinks(distDir);
+
+  console.log(`[broken-link-checker] Found ${htmlFiles} HTML files.`);
+  if (htmlFiles === 0) {
+    console.error('[broken-link-checker] No HTML files found; build the site first.');
+    process.exit(1);
   }
 
   console.log(`[broken-link-checker] Checked ${totalLinks} internal links.`);
@@ -160,4 +176,6 @@ function main() {
   console.log('[broken-link-checker] No broken internal links found.');
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main(resolve(process.argv[2] || resolve(REPO_ROOT, 'dist')));
+}
