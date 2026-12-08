@@ -2,24 +2,18 @@ import { isUnpicCompatible, unpicOptimizer, astroAssetsOptimizer } from './image
 import type { ImageMetadata } from 'astro';
 import type { OpenGraph, OpenGraphMedia } from '~/components/common/seo';
 import type { ImagesOptimizer } from './images-optimization';
-import { selectPreferredVariantSrc, type DerivativeAwareImageMetadata } from './image-derivatives';
+import type { DerivativeAwareImageMetadata } from './image-derivatives';
 import { getAsset } from './permalinks';
 /** The optimized image shape returned by our ImagesOptimizer */
 type OptimizedImage = Awaited<ReturnType<ImagesOptimizer>>[0];
 
-const load = async function () {
-  let images: Record<string, () => Promise<unknown>> | undefined = undefined;
-  try {
-    images = import.meta.glob([
-      '~/assets/images/**/*.{jpeg,jpg,png,tiff,webp,avif,gif,svg,JPEG,JPG,PNG,TIFF,WEBP,AVIF,GIF,SVG}',
-      '!~/assets/images/noti-logo.jpg',
-    ]);
-  } catch (error) {
-    // Local collection unavailable: warn with context, keep passthrough behavior.
-    console.warn('[images] local image collection unavailable, using passthrough:', error);
-  }
-  return images;
-};
+// import.meta.glob is expanded at build time, so there is nothing to catch here:
+// a bad pattern fails the build instead of silently disabling local images.
+const load = async (): Promise<Record<string, () => Promise<unknown>>> =>
+  import.meta.glob([
+    '~/assets/images/**/*.{jpeg,jpg,png,tiff,webp,avif,gif,svg,JPEG,JPG,PNG,TIFF,WEBP,AVIF,GIF,SVG}',
+    '!~/assets/images/noti-logo.jpg',
+  ]);
 
 let _images: Record<string, () => Promise<unknown>> | undefined = undefined;
 
@@ -94,37 +88,6 @@ export const findImage = async (
   const key = resolveImageKey(imagePath);
 
   return resolveImageFromCollection(key, images);
-};
-
-/** */
-export const resolveImageUrl = async (
-  imagePath?: string | ImageMetadata | null,
-  { width = 400, height }: { width?: number; height?: number } = {}
-): Promise<string | null> => {
-  const resolvedImage = await findImage(imagePath);
-
-  if (!resolvedImage) {
-    return null;
-  }
-
-  if (typeof resolvedImage === 'string') {
-    if (resolvedImage.startsWith('/')) {
-      return getAsset(resolvedImage);
-    }
-
-    return resolvedImage;
-  }
-
-  const optimizedImages = await astroAssetsOptimizer(resolvedImage, [width], width, height);
-  const preferredSrc = selectPreferredVariantSrc(
-    optimizedImages.map((image) => ({
-      src: image.src,
-      width: image.width,
-    })),
-    width
-  );
-
-  return preferredSrc ?? resolvedImage.src;
 };
 
 /** */
