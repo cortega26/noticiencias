@@ -40,9 +40,6 @@ pnpm-debug.log*
 !.vscode/settings.json
 
 
-#Ignore vscode AI rules
-.github/instructions/codacy.instructions.md
-
 # local development data
 data/metrics/development/*.db
 

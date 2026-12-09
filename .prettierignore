@@ -2,7 +2,6 @@ dist/
 dist-consent/
 .editorconfig
 .astro/
-.codacy/
 node_modules/
 public/
 reports/
