@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:15:36.025Z",
+  "generated_at": "2026-12-09T20:49:27.332Z",
   "content": {
     "total_articles": 76,
     "v2_articles": 64,
@@ -1090,7 +1090,7 @@
     "articles_with_gaps": 64
   },
   "pipeline": {
-    "generated_at": "2026-12-08T18:15:34.569Z"
+    "generated_at": "2026-12-09T20:49:26.630Z"
   },
   "images": {
     "delivery_mode": "github",
@@ -1122,10 +1122,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "310 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "318 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 310,
+        "processed": 318,
         "failed": 0
       }
     },
