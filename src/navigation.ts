@@ -2,8 +2,6 @@ import { getPermalink, getAsset } from './utils/permalinks';
 import { configuredCategorySections } from './utils/categorySections';
 import type { CategorySection } from './utils/categorySections';
 
-// Named function (not a const arrow) on purpose: Codacy's Biome/Qwik rule
-// false-positives on `const fn = () => ...` assignments.
 function categoryLink({ title, slug }: CategorySection) {
   return {
     text: title,
