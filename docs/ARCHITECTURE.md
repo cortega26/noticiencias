@@ -68,6 +68,12 @@ The editorial-field checker and site audit use `glob` 14; the dependency
 override selects `minimatch` 11 for the development toolchain. These versions
 require a compatible Node release; the project uses Node 24.
 
+The root dependency override also pins `css-what` to 8.1.0, the upstream-fixed
+release for selector parsing and serialization stack exhaustion. This single
+override covers the older 6.x and 7.x ranges selected by Cheerio and Astro's
+SVG optimizer; keep it while those dependency chains still resolve to affected
+versions.
+
 ### Search Flow
 
 1. `src/pages/search.json.js` reads `getCollection('posts')` during build.
