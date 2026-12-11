@@ -664,6 +664,41 @@
       }
     ]
   },
+  "~/assets/images/2026-11-30-reclaiming-ai-for-the-public-good.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "35a505943e263bda",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-reclaiming-ai-for-the-public-good.35a505943e263bda.1672.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-12-02-ads-cft-boundary-paper-sculpture.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
