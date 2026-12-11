@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-10T22:33:16.605Z",
+  "generated_at": "2026-12-11T23:22:28.209Z",
   "content": {
-    "total_articles": 76,
-    "v2_articles": 64,
-    "total_words": 41499,
-    "avg_words": 546,
+    "total_articles": 78,
+    "v2_articles": 66,
+    "total_words": 42650,
+    "avg_words": 547,
     "categories": [
       {
         "name": "Ciencia",
@@ -12,11 +12,11 @@
       },
       {
         "name": "Tecnología",
-        "count": 19
+        "count": 20
       },
       {
         "name": "Salud",
-        "count": 14
+        "count": 15
       },
       {
         "name": "Biología",
@@ -46,7 +46,7 @@
     "top_tags": [
       {
         "name": "inteligencia artificial",
-        "count": 6
+        "count": 7
       },
       {
         "name": "universo",
@@ -167,6 +167,18 @@
     ],
     "articles_by_date": [
       {
+        "slug": "2026-12-06-activar-una-proteina-cerebral-provoca-signos-de-depresion-en-ratas-hembra",
+        "title": "Activar una proteína cerebral provoca signos de depresión en ratas hembra",
+        "date": "2026-12-06",
+        "categories": [
+          "Salud"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — preprint con resultados experimentales preliminares en modelos animales y tejido post mortem, aún sin revisión por pares independiente",
+        "review_status": null
+      },
+      {
         "slug": "2026-12-04-dos-grupos-de-bacterias-podrian-limpiar-aguas-y-atrapar-carbono-a-la-vez",
         "title": "Dos grupos de bacterias podrían limpiar aguas y atrapar carbono a la vez",
         "date": "2026-12-04",
@@ -188,6 +200,18 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Moderada — preprint con resultados preliminares en modelo animal (ajolote), sin revisión por pares independiente y sin extrapolación clínica demostrada.",
+        "review_status": null
+      },
+      {
+        "slug": "2026-11-30-por-que-la-ia-responde-con-halagos-en-vez-de-admitir-ignorancia",
+        "title": "Por qué la IA responde con halagos en vez de admitir ignorancia",
+        "date": "2026-11-30",
+        "categories": [
+          "Tecnología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Limitada — ensayo de opinión y análisis conceptual sin datos empíricos, experimentos ni revisión formal por pares.",
         "review_status": null
       },
       {
@@ -1087,14 +1111,14 @@
       "missing_confidence": 0,
       "missing_sources": 0
     },
-    "articles_with_gaps": 64
+    "articles_with_gaps": 66
   },
   "pipeline": {
-    "generated_at": "2026-12-10T22:33:14.810Z"
+    "generated_at": "2026-12-11T23:22:27.630Z"
   },
   "images": {
     "delivery_mode": "github",
-    "derivatives_available": 76,
+    "derivatives_available": 78,
     "missing_derivatives": 0
   },
   "health": {
@@ -1108,12 +1132,12 @@
     },
     "hero_images": {
       "status": "pass",
-      "detail": "76 artículo(s) con imagen y alt.",
+      "detail": "78 artículo(s) con imagen y alt.",
       "errors": 0
     },
     "derivatives": {
       "status": "pass",
-      "detail": "76 derivativos disponibles."
+      "detail": "78 derivativos disponibles."
     },
     "lint": {
       "status": "pass",
@@ -1122,10 +1146,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "321 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "330 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 321,
+        "processed": 330,
         "failed": 0
       }
     },
