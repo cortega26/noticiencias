@@ -40,6 +40,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Prepare generated content sidecars
+        # R2 credentials are not supplied to this validation job; these checks
+        # only build local manifests in the runner workspace.
+        run: |
+          npm run sync:hero-placeholders
+          npm run publish:image-derivatives
+
       - name: Audit dependencies (including development)
         run: npm audit --include=dev --audit-level=low
 
