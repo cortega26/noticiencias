@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-11T23:22:28.209Z",
+  "generated_at": "2026-12-12T22:04:16.384Z",
   "content": {
-    "total_articles": 78,
-    "v2_articles": 66,
-    "total_words": 42650,
-    "avg_words": 547,
+    "total_articles": 80,
+    "v2_articles": 68,
+    "total_words": 44052,
+    "avg_words": 551,
     "categories": [
       {
         "name": "Ciencia",
-        "count": 21
+        "count": 22
       },
       {
         "name": "Tecnología",
@@ -20,7 +20,7 @@
       },
       {
         "name": "Biología",
-        "count": 8
+        "count": 9
       },
       {
         "name": "Astronomía",
@@ -65,7 +65,15 @@
         "count": 2
       },
       {
+        "name": "el niño",
+        "count": 2
+      },
+      {
         "name": "célula madre",
+        "count": 2
+      },
+      {
+        "name": "bosque tropical",
         "count": 2
       },
       {
@@ -155,17 +163,33 @@
       {
         "name": "superposición",
         "count": 1
-      },
-      {
-        "name": "ordenadores cuánticos",
-        "count": 1
-      },
-      {
-        "name": "microbioma",
-        "count": 1
       }
     ],
     "articles_by_date": [
+      {
+        "slug": "2026-12-09-dos-estimulos-sin-receptores-en-comun-pueden-oler-igual-en-ratones",
+        "title": "Dos estímulos sin receptores en común pueden oler igual en ratones",
+        "date": "2026-12-09",
+        "categories": [
+          "Biología"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — preprint en bioRxiv no revisado por pares, basado en un modelo animal con estimulación artificial y sin confirmación independiente.",
+        "review_status": null
+      },
+      {
+        "slug": "2026-12-09-el-co2-subio-al-doble-de-velocidad-porque-los-tropicos-lo-expulsaron",
+        "title": "El CO2 subió al doble de velocidad porque los trópicos lo expulsaron",
+        "date": "2026-12-09",
+        "categories": [
+          "Ciencia"
+        ],
+        "schema_version": 2,
+        "editorial_score": null,
+        "confidence": "Moderada — basada en observaciones satelitales consistentes reportadas por científicos y agencias espaciales, pero correspondiente a un evento en curso y documentado a través de una cobertura periodística secundaria",
+        "review_status": null
+      },
       {
         "slug": "2026-12-06-activar-una-proteina-cerebral-provoca-signos-de-depresion-en-ratas-hembra",
         "title": "Activar una proteína cerebral provoca signos de depresión en ratas hembra",
@@ -1111,14 +1135,14 @@
       "missing_confidence": 0,
       "missing_sources": 0
     },
-    "articles_with_gaps": 66
+    "articles_with_gaps": 68
   },
   "pipeline": {
-    "generated_at": "2026-12-11T23:22:27.630Z"
+    "generated_at": "2026-12-12T22:04:15.556Z"
   },
   "images": {
     "delivery_mode": "github",
-    "derivatives_available": 78,
+    "derivatives_available": 80,
     "missing_derivatives": 0
   },
   "health": {
@@ -1132,12 +1156,12 @@
     },
     "hero_images": {
       "status": "pass",
-      "detail": "78 artículo(s) con imagen y alt.",
+      "detail": "80 artículo(s) con imagen y alt.",
       "errors": 0
     },
     "derivatives": {
       "status": "pass",
-      "detail": "78 derivativos disponibles."
+      "detail": "80 derivativos disponibles."
     },
     "lint": {
       "status": "pass",
@@ -1146,10 +1170,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "330 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "335 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 330,
+        "processed": 335,
         "failed": 0
       }
     },
