@@ -37,6 +37,7 @@ export async function GET() {
             // shipping the raw body to the browser.
             content: stripMarkdown(post.body),
             categories: post.data.categories,
+            sourceTitles: post.data.sources?.map((source) => source.title),
             tags: post.data.tags,
             series: post.data.series,
             date: post.data.date,

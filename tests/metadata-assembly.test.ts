@@ -169,3 +169,42 @@ describe('buildHead Twitter mirroring (social-distribution §11)', () => {
     expect(findMeta(tags, 'property', 'og:image')).toHaveLength(1);
   });
 });
+
+describe('article Open Graph properties', () => {
+  const fields = {
+    'article:published_time': '2026-01-01T00:00:00.000Z',
+    'article:modified_time': '2026-01-02T00:00:00.000Z',
+    'article:section': 'Biología',
+  };
+
+  it('emits each article property exactly once without altering its value', () => {
+    const tags = buildHead({ openGraph: { type: 'article', ...fields } });
+    for (const [property, content] of Object.entries(fields)) {
+      expect(findMeta(tags, 'property', property)).toEqual([
+        { tag: 'meta', attrs: { property, content } },
+      ]);
+    }
+  });
+
+  it.each([undefined, '   '])('omits empty sections and keeps equal dates (%s)', (section) => {
+    const tags = buildHead({
+      openGraph: {
+        type: 'article',
+        ...fields,
+        'article:section': section,
+        'article:modified_time': fields['article:published_time'],
+      },
+    });
+    expect(findMeta(tags, 'property', 'article:section')).toHaveLength(0);
+    for (const property of ['article:published_time', 'article:modified_time']) {
+      expect(findMeta(tags, 'property', property)).toHaveLength(1);
+    }
+  });
+
+  it('never leaks article values onto a website page', () => {
+    const tags = buildHead({ openGraph: { type: 'website', ...fields } });
+    for (const property of Object.keys(fields)) {
+      expect(findMeta(tags, 'property', property)).toHaveLength(0);
+    }
+  });
+});

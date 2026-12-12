@@ -112,7 +112,11 @@ export function buildSearchArtifact(documents: SearchDocument[]): SearchArtifact
   const index = new MiniSearch(MINI_SEARCH_OPTIONS);
   index.addAll(
     sorted.map((doc, id) => ({
-      ...normalizeSearchDocument(doc),
+      // Give categories and citations body weight without enlarging the card store.
+      ...normalizeSearchDocument({
+        ...doc,
+        content: [doc.content, ...(doc.categories ?? []), ...new Set(doc.sourceTitles)].join(' '),
+      }),
       id: String(id),
     }))
   );

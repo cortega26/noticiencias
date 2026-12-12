@@ -83,9 +83,24 @@ export function runPrePublishChecks(checks, { runCheck }) {
         continue;
       }
 
-      diagnostics.push(parsed);
-
-      if (parsed.status === 'fail') {
+      if (parsed?.status === 'fail') {
+        // Keep the producer's file-level errors even on a nonzero exit.
+        diagnostics.push(parsed);
+        hasFailures = true;
+      } else if (
+        result.status === 0 &&
+        !result.signal &&
+        (parsed?.status === 'pass' || parsed?.status === 'warning')
+      ) {
+        diagnostics.push(parsed);
+      } else {
+        const reason = result.signal || `exit ${result.status}`;
+        diagnostics.push({
+          check: check.name,
+          status: 'error',
+          filesCount: 0,
+          errors: [{ file: '', message: `Invalid check result (${reason})` }],
+        });
         hasFailures = true;
       }
     } catch (err) {

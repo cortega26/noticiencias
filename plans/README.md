@@ -302,3 +302,19 @@ Deuda técnica, código y pruebas sin uso, refactors a medio terminar y sad path
 | 039  | [Residuos de refactor, leyes de AGENTS.md, pruebas e higiene](039-residuos-de-refactor-pruebas-e-higiene.md) | P3       | M      | 038        | TODO   |
 
 Orden sugerido: 035 y 036 en paralelo (archivos disjuntos), luego 037, 038 y 039. Decisiones pendientes del dueño: registrar o borrar el tiempo de lectura (038) y almacenamiento de `docs/image-rights/` (ver el informe).
+
+## Auditoría del 12 de diciembre de 2026
+
+Base auditada `a1e841a9`. Orden recomendado entre repositorios · frontend 040 → 041, Collector 255 → 256 → 257, frontend 042 → 043. Solo 256 requiere 255. Cada equipo puede avanzar en archivos independientes.
+
+| Plan | Título                                                                                           | Prioridad | Esfuerzo | Depende de | Estado      |
+| ---- | ------------------------------------------------------------------------------------------------ | --------- | -------- | ---------- | ----------- |
+| 040  | [Validar portadas nuevas en cada ejecución de CI](040-portadas-en-ci.md)                         | P1        | S        | —          | IN_PROGRESS |
+| 041  | [Bloquear la publicación cuando falla un proceso de validación](041-resultado-prepublicacion.md) | P1        | S        | —          | IN_PROGRESS |
+| 042  | [Emitir fechas y sección de artículos en Open Graph](042-open-graph-articulos.md)                | P2        | S        | —          | IN_PROGRESS |
+| 043  | [Hacer verificable la búsqueda por fuente sin agrandar el presupuesto](043-busqueda-fuentes.md)  | P2        | M        | —          | IN_PROGRESS |
+
+### Decisiones de alcance
+
+- La exploración por fuente se evalúa en 043 con el buscador actual. Evitar páginas adicionales hasta demostrar utilidad dentro del presupuesto. Coordinar con 039 si cambia la entrada de datos.
+- El plan 040 conserva el contrato de PR sin archivos compartidos. El plan 041 cubre el resultado del proceso de validación, separado de las notificaciones del 024.

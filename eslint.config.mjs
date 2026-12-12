@@ -23,6 +23,7 @@ export default [
       'reports/',
       '.astro/',
       '.env.example',
+      'vendor/impeccable/',
       'workers/',
     ],
   },

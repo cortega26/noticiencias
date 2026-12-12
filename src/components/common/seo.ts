@@ -3,9 +3,10 @@
  *
  * The site's metadata contract (see `Metadata.astro`, `images.ts`,
  * `~/types.d.ts MetaData`) only uses a small subset of what `@astrolib/seo`
- * rendered. This module mirrors exactly that subset, so the rendered
- * `<head>` output stays byte-identical after the wrapper is removed.
+ * rendered, plus the article properties supplied by PostLayout.
  */
+
+import type { MetaDataOpenGraph } from '~/types';
 
 export interface OpenGraphMedia {
   url: string;
@@ -16,7 +17,10 @@ export interface OpenGraphMedia {
   secureUrl?: string;
 }
 
-export interface OpenGraph {
+export interface OpenGraph extends Pick<
+  MetaDataOpenGraph,
+  'article:published_time' | 'article:modified_time' | 'article:section'
+> {
   url?: string;
   /** snake_case — matches the runtime shape from `config.yaml` (lodash.merge preserves it). */
   site_name?: string;

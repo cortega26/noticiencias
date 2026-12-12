@@ -4,7 +4,7 @@
  * same self-closing style) so the rendered `<head>` was byte-identical
  * after the wrapper was removed.
  *
- * It now deliberately diverges in one place: the Twitter block also emits
+ * PostLayout supplies article dates and section. The Twitter block also emits
  * `twitter:title` / `twitter:description` / `twitter:image` from the
  * already-adapted OpenGraph values (plan social-distribution §11), which
  * `@astrolib/seo` does not.
@@ -93,6 +93,17 @@ export const buildHead = (config: SeoProps): HeadTag[] => {
 
     if (og.url) push({ tag: 'meta', attrs: { property: 'og:url', content: og.url } });
     if (og.type) push({ tag: 'meta', attrs: { property: 'og:type', content: og.type } });
+
+    if (og.type === 'article') {
+      for (const property of [
+        'article:published_time',
+        'article:modified_time',
+        'article:section',
+      ] as const) {
+        const content = og[property];
+        if (content?.trim()) push({ tag: 'meta', attrs: { property, content } });
+      }
+    }
 
     if (og.images?.length) {
       for (const medium of og.images as ReadonlyArray<OpenGraphMedia>) {
