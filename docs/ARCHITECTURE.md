@@ -64,6 +64,14 @@ image-delivery mode as an ordinary log line, not an Actions annotation; the
 `github` or `r2` selection is still owned by the existing image delivery
 configuration and is not changed here.
 
+Refinery article PRs contain the article Markdown and any new hero image. The
+refinery lookup manifest, hero-placeholder allowlist, image-derivative
+manifest, and generated metrics are shared sidecars, so Content Guard rebuilds
+the required sidecars in its runner before lint. The `sync-manifest` check
+validates generated derivatives in its own workspace and does not push a
+manifest commit onto the article branch. Production builds still regenerate
+the image-derivative manifest before Astro reads it.
+
 The editorial-field checker and site audit use `glob` 14; the dependency
 override selects `minimatch` 11 for the development toolchain. These versions
 require a compatible Node release; the project uses Node 24.
