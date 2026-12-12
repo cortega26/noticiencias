@@ -67,7 +67,10 @@ configuration and is not changed here.
 Refinery article PRs contain the article Markdown and any new hero image. The
 refinery lookup manifest, hero-placeholder allowlist, image-derivative
 manifest, and generated metrics are shared sidecars, so Content Guard rebuilds
-the required sidecars in its runner before lint. The `sync-manifest` check
+the required sidecars in its runner before lint. Hero Image Delivery independently
+syncs the placeholder allowlist and builds the derivative manifest on PRs and
+pushes before checking alt text, placeholder reasons, published sidecars and
+image hashes. Neither job needs R2 credentials. The `sync-manifest` check
 validates generated derivatives in its own workspace and does not push a
 manifest commit onto the article branch. Production builds still regenerate
 the image-derivative manifest before Astro reads it.

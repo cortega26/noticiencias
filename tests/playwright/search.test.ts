@@ -83,6 +83,10 @@ const SEARCH_REGRESSION_CASES = [
     '/arqueologia/2026-09-20-el-plomo-en-la-tinta-lee-los-rollos-del-vesubio-sin-abrirlos/',
   ],
   ['bienvenidos a Noticiencias ciencia al alcance de todos', '/editorial/2026-02-12-bienvenidos/'],
+  [
+    'rewilding',
+    '/ciencia/2026-01-17-cientificos-descubren-adn-preservado-en-guepardos-momificados/',
+  ],
 ] as const;
 
 // Trailing-slash investigation concluded 2026-08-11 (plan 031): production

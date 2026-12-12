@@ -4,6 +4,7 @@ export interface SearchDocument {
   description: string;
   content: string;
   categories?: string[];
+  sourceTitles?: string[];
   tags?: string | string[];
   date?: string;
   series?: string;

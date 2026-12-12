@@ -8,6 +8,7 @@ interface WorkflowStep {
 }
 
 interface Workflow {
+  on: Record<string, unknown>;
   permissions?: { contents?: string };
   jobs: Record<string, { steps: WorkflowStep[] }>;
 }
@@ -47,5 +48,24 @@ describe('publication artifact workflows', () => {
     expect(commands).toContain('npm run publish:image-derivatives');
     expect(commands).toContain('npm run check:image-derivatives');
     expect(commands).not.toMatch(/git\s+(?:add|commit|push)\b/);
+  });
+
+  it('prepares hero sidecars locally on both article PRs and pushes', () => {
+    const workflow = readWorkflow('hero-image-delivery.yml');
+    expect(workflow.on).toHaveProperty('pull_request');
+    expect(workflow.on).toHaveProperty('push');
+    expect(workflow.permissions).toEqual({ contents: 'read' });
+    const job = workflow.jobs['hero-delivery'];
+    const commands = job.steps.flatMap((step) => step.run?.trim().split('\n') ?? []);
+    const required = [
+      'npm ci',
+      'npm run sync:hero-placeholders',
+      'npm run publish:image-derivatives',
+      'npm run check:hero-images',
+      'npm run check:published-sidecars',
+      'npm run check:image-derivatives',
+    ];
+    expect(commands.filter((command) => required.includes(command))).toEqual(required);
+    expect(JSON.stringify(workflow)).not.toMatch(/git\s+(?:add|commit|push|diff)\b|secrets\.R2_/);
   });
 });

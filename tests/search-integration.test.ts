@@ -110,3 +110,20 @@ describe('buildSearchArtifact edge cases', () => {
     expect(Object.values(artifact.store).map((entry) => entry.url)).toEqual(['/a/', '/m/', '/z/']);
   });
 });
+
+it('indexes categories and distinct source titles without storing them in cards', () => {
+  const document = {
+    ...mockDocuments[0],
+    categories: ['Paleontología'],
+    sourceTitles: ['Restauración de humedales', 'Restauración de humedales'],
+  };
+  const artifact = buildSearchArtifact([document, mockDocuments[1]]);
+  const index = MiniSearch.loadJSON(JSON.stringify(artifact.index), MINI_SEARCH_OPTIONS);
+  for (const term of ['paleontologia', 'restauracion', 'humedales']) {
+    const matches = index.search(term);
+    expect(matches.map(({ id }) => artifact.store[id].url)).toEqual([document.url]);
+    expect(artifact.store[matches[0].id]).not.toHaveProperty('sourceTitles');
+  }
+  const unique = { ...document, sourceTitles: document.sourceTitles.slice(0, 1) };
+  expect(artifact.index).toEqual(buildSearchArtifact([unique, mockDocuments[1]]).index);
+});

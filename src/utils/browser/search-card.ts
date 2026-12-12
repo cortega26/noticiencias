@@ -17,6 +17,7 @@ import type { SearchDocument } from '~/utils/search';
 
 /** Status line for the header dialog when results exist. */
 export function dialogCountMessage(count: number): string {
+  if (count === 1) return '1 resultado.';
   return `${count} resultados.`;
 }
 
@@ -27,6 +28,7 @@ export function dialogEmptyMessage(query: string): string {
 
 /** Status line for the `/buscar/` page when results exist. */
 export function pageCountMessage(count: number): string {
+  if (count === 1) return 'Se encontró 1 resultado.';
   return `Se encontraron ${count} resultados.`;
 }
 

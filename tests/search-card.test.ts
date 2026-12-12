@@ -9,6 +9,7 @@ import {
 
 describe('search-card status strings', () => {
   it('formats the dialog count line', () => {
+    expect(dialogCountMessage(1)).toBe('1 resultado.');
     expect(dialogCountMessage(3)).toBe('3 resultados.');
   });
 
@@ -17,6 +18,7 @@ describe('search-card status strings', () => {
   });
 
   it('formats the page count line', () => {
+    expect(pageCountMessage(1)).toBe('Se encontró 1 resultado.');
     expect(pageCountMessage(7)).toBe('Se encontraron 7 resultados.');
   });
 });
