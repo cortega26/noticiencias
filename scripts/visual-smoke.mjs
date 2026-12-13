@@ -17,8 +17,8 @@ const DEFAULT_ROUTES = [
   '/buscar/',
   '/newsletter/',
   '/categorias/ciencia/',
-  '/temas/materia-oscura/',
-  '/ciencia/2026-01-18-article-64/',
+  '/temas/agujero-negro/',
+  '/ciencia/2026-01-28-article-279/',
   '/privacidad/',
   '/terminos/',
 ];

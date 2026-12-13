@@ -111,12 +111,12 @@ describe('rendered source line', () => {
     expect(text).not.toContain('doi.org');
   });
 
-  it('credits the turtle study and its secondary coverage', () => {
+  it('credits the harpoons study and its secondary coverage', () => {
     const text = sourceLine(
-      '2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado'
+      '2026-01-23-descubren-los-arpones-mas-antiguos-una-revelacion-que-cambia-nuestra-perspectiva-sobre-la-caza-de-ballenas'
     );
-    expect(text).toContain('Fuente primaria: Proceedings of the Royal Society B');
-    expect(text).toContain('Cobertura: Yale News');
+    expect(text).toContain('Fuente primaria: Nature Communications');
+    expect(text).toContain('Cobertura: Live Science');
     expect(text).not.toContain('traducción NotiAI');
   });
 

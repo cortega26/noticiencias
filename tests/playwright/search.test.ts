@@ -71,8 +71,8 @@ const SEARCH_REGRESSION_CASES = [
     '/tecnologia/2026-10-24-un-modelo-explica-una-nube-marciana-de-1-600-km-con-fisica-teorica-nunca-observada/',
   ],
   [
-    'tortuga ADN especies extintas',
-    '/biologia/2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado/',
+    'turberas CO2 El Niño satélites',
+    '/ciencia/2026-12-09-el-co2-subio-al-doble-de-velocidad-porque-los-tropicos-lo-expulsaron/',
   ],
   [
     'océanos Marte agua líquida',

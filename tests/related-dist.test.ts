@@ -28,10 +28,9 @@ describe('related content on articles (P2-01)', () => {
       .find('article h2 a')
       .map((_, el) => page(el).text().trim())
       .get();
-    expect(titles.length).toBe(3);
+    expect(titles.length).toBe(2);
     expect(titles.join(' | ')).toContain('Shanidar');
     expect(titles.join(' | ')).toContain('Arpones');
-    expect(titles.join(' | ').toLowerCase()).toContain('herramientas');
   });
 
   it('falls back to Más reciente when no signal reaches the threshold', () => {
