@@ -123,6 +123,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          # Align with the 15-minute job timeout (default is 600000ms = 10 min) so
+          # transient GitHub Pages queue delays do not abort healthy deployments.
+          timeout: 840000
         env:
           # actions/deploy-pages@v5 bundles the deprecated `punycode` module in its compiled runtime.
           # Suppress only DEP0040 here so the deploy log stays clean until upstream removes that dependency.

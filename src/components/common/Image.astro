@@ -121,10 +121,16 @@ if (
       image.attributes.srcset.length > 0 &&
       (props.format ?? 'avif') === 'avif'
     ) {
-      const fallbackWidth = Math.min(Number(props.width) || 1280, 1280);
+      const requestedWidth = Number(props.width) || 1280;
+      const quantizedWidth = requestedWidth <= 640 ? 640 : 1280;
+      const fallbackWidth =
+        typeof _image.width === 'number' && _image.width > 0
+          ? Math.min(quantizedWidth, _image.width)
+          : quantizedWidth;
       const fallback = await getImage({
         src: _image,
         width: fallbackWidth,
+        quality: 75,
         inferSize: true,
       });
       avifSource = {

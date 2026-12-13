@@ -1,7 +1,9 @@
+import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 
 import configBuilder, { type Config } from './utils/configBuilder';
 import loadConfig from './utils/loadConfig';
+import { pruneUnusedDistImages } from './pruneUnusedDistImages';
 
 export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegration => {
   return {
@@ -67,9 +69,17 @@ export default ({ config: _themeConfig = 'src/config.yaml' } = {}): AstroIntegra
           buildLogger.info(`Astrowind config has been loaded.`);
         }
       },
-      // Plan 036: the `astro:build:done` hook that rewrote robots.txt was
-      // removed. public/robots.txt already declares the sitemap and Astro copies
-      // it verbatim; the hook only re-wrote the same line inside an empty catch.
+      'astro:build:done': ({ dir, logger }) => {
+        const buildLogger = logger.fork('astrowind');
+        const distDir = fileURLToPath(dir);
+        const result = pruneUnusedDistImages(distDir);
+        if (result.removedFiles.length > 0) {
+          const reclaimedMb = (result.reclaimedBytes / (1024 * 1024)).toFixed(2);
+          buildLogger.info(
+            `Pruned ${result.removedFiles.length} unreferenced raster image(s) from dist/_astro (${reclaimedMb} MB reclaimed).`
+          );
+        }
+      },
     },
   };
 };

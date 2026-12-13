@@ -193,38 +193,60 @@ const getStyle = ({
     .join(' ');
 };
 
-const getBreakpoints = ({
+export const getBreakpoints = ({
   width,
   breakpoints,
   layout,
+  intrinsicWidth,
 }: {
   width?: number;
   breakpoints?: number[];
   layout: Layout;
+  intrinsicWidth?: number;
 }): number[] => {
+  const capToIntrinsic = (values: number[]): number[] => {
+    if (!intrinsicWidth || intrinsicWidth <= 0) {
+      return values;
+    }
+    const withinSource = values.filter((w) => w <= intrinsicWidth);
+    return withinSource.length > 0 ? withinSource : [intrinsicWidth];
+  };
+
   if (
     layout === 'fullWidth' ||
     layout === 'cover' ||
     layout === 'responsive' ||
     layout === 'contained'
   ) {
-    return breakpoints ?? config.deviceSizes;
+    return capToIntrinsic(breakpoints ?? config.deviceSizes);
   }
   if (!width) {
     return [];
   }
   const doubleWidth = width * 2;
   if (layout === 'fixed') {
-    return [width, doubleWidth];
+    return capToIntrinsic([width, doubleWidth]);
   }
   if (layout === 'constrained') {
-    return [
+    // When callers pass explicit `widths`, respect their declared upper bound
+    // instead of synthesizing upscaled 2x variants (e.g. 2400w/2560w) that
+    // inflate build time and Pages artifact size.
+    if (breakpoints && breakpoints.length > 0) {
+      const explicitMax = Math.max(...breakpoints);
+      const boundedDouble = Math.min(doubleWidth, explicitMax);
+      return capToIntrinsic([
+        Math.min(width, explicitMax),
+        boundedDouble,
+        ...breakpoints.filter((w) => w < boundedDouble),
+      ]);
+    }
+    return capToIntrinsic([
       // Always include the image at 1x and 2x the specified width
       width,
       doubleWidth,
       // Filter out any resolutions that are larger than the double-res image
-      ...(breakpoints ?? config.deviceSizes).filter((w) => w < doubleWidth),
-    ];
+      ...config.deviceSizes.filter((w) => w < doubleWidth),
+    ]);
   }
 
   return [];
@@ -283,13 +305,15 @@ export const astroAssetsOptimizer: ImagesOptimizer = async (
   const derivativeWidths = resolveDerivativeWidths(derivativeEntry, breakpoints);
   const effectiveBreakpoints = derivativeWidths.length > 0 ? derivativeWidths : breakpoints;
 
+  const targetQuality = format === 'avif' ? 60 : 75;
+
   return Promise.all(
     effectiveBreakpoints.map(async (w: number) => {
       const result = await getImage({
         src: image,
         width: w,
         inferSize: true,
-        quality: 75,
+        quality: targetQuality,
         ...(format ? { format: format } : {}),
       });
 
@@ -410,10 +434,19 @@ export async function getImagesOptimized(
     layout
   );
 
-  widths ||= config.deviceSizes;
+  const explicitWidths = widths && widths.length > 0 ? widths : undefined;
+  const intrinsicWidth =
+    typeof image === 'object' && image !== null && typeof image.width === 'number'
+      ? image.width
+      : undefined;
   sizes ||= getSizes(Number(width) || undefined, layout);
 
-  let breakpoints = getBreakpoints({ width: width, breakpoints: widths, layout: layout });
+  let breakpoints = getBreakpoints({
+    width: width,
+    breakpoints: explicitWidths,
+    layout: layout,
+    intrinsicWidth,
+  });
   breakpoints = [...new Set(breakpoints)].sort((a, b) => a - b);
 
   const optimizedVariants = await transform(
