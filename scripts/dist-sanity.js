@@ -705,9 +705,29 @@ function auditInternalLinks() {
   }
 }
 
+const MAX_DIST_BYTES = 150 * 1024 * 1024;
+
+function auditDistSizeBudget() {
+  const allDistFiles = collectFiles(DIST_DIR, () => true);
+  const totalBytes = allDistFiles.reduce((sum, filePath) => sum + fs.statSync(filePath).size, 0);
+  const totalMb = (totalBytes / (1024 * 1024)).toFixed(2);
+  const budgetMb = (MAX_DIST_BYTES / (1024 * 1024)).toFixed(0);
+  if (totalBytes > MAX_DIST_BYTES) {
+    console.error(
+      `${RED}[FAIL] dist size budget exceeded: ${totalMb} MB across ${allDistFiles.length} files (limit ${budgetMb} MB). Check for unpruned raw assets in dist/_astro/.${RESET}`
+    );
+    errorCount++;
+  } else {
+    console.log(
+      `${GREEN}PASSED: dist size within budget (${totalMb} MB / ${budgetMb} MB across ${allDistFiles.length} files).${RESET}`
+    );
+  }
+}
+
 console.log(`${GREEN}Starting Dist-Sanity Check...${RESET}`);
 checkDistFreshness();
 scanDir(DIST_DIR);
+auditDistSizeBudget();
 auditInternalLinks();
 auditBuiltArticleHeroes();
 auditHomepageSocialPreview();

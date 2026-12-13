@@ -62,7 +62,13 @@ and job summary. Publication webhooks carry validation and deployment events.
 The build reports its active
 image-delivery mode as an ordinary log line, not an Actions annotation; the
 `github` or `r2` selection is still owned by the existing image delivery
-configuration and is not changed here.
+configuration and is not changed here. After `astro build` finishes emitting
+static pages, `src/integration/pruneUnusedDistImages.ts` removes unreferenced
+raw raster source images that Vite emitted into `dist/_astro/` via
+`import.meta.glob`, keeping the GitHub Pages artifact compact; `scripts/dist-sanity.js`
+enforces the `dist/` artifact size budget (150 MB ceiling), and
+`.github/workflows/deploy.yml` configures `actions/deploy-pages` with a
+14-minute timeout aligned with the 15-minute `deploy` job limit.
 
 Refinery article PRs contain the article Markdown and any new hero image. The
 refinery lookup manifest, hero-placeholder allowlist, image-derivative
