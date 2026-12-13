@@ -6,6 +6,7 @@ import TrustPanel from '~/components/common/TrustPanel.astro';
 import TopicBadge from '~/components/ds/atoms/TopicBadge.astro';
 import InvestigationBadge from '~/components/ds/atoms/InvestigationBadge.astro';
 import ArticleRail from '~/components/ds/molecules/ArticleRail.astro';
+import EvidenceSnapshot from '~/components/ds/molecules/EvidenceSnapshot.astro';
 import SourceLine from '~/components/ds/molecules/SourceLine.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Breadcrumbs from '~/components/ds/molecules/Breadcrumbs.astro';
@@ -260,6 +261,8 @@ const breadcrumbItems = [
       </a>
       <SocialShare text={post.title} url={canonical} />
     </div>
+
+    <EvidenceSnapshot post={post} class="mx-auto mt-6 max-w-5xl" />
 
     {
       // P1-05: "Qué cambia" is optional prose (1-3 short paragraphs from

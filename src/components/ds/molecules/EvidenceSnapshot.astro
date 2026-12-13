@@ -1,0 +1,198 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Post } from '~/types';
+import { evidenceLabels, publicationLabels } from '~/utils/evidence-labels';
+
+interface Props {
+  post: Post;
+  class?: string;
+}
+
+const { post, class: className = '' } = Astro.props;
+
+const subjectType =
+  post.evidence_subject_type && post.evidence_subject_type !== 'unknown'
+    ? post.evidence_subject_type
+    : undefined;
+const evidenceDetail = post.evidence_detail?.trim() || undefined;
+const pubStatus =
+  post.publication_status && post.publication_status !== 'other'
+    ? post.publication_status
+    : undefined;
+const institution = post.institution?.trim() || undefined;
+
+const sources = post.sourceFallback ?? [];
+const primarySources = sources.filter((source) => source.role === 'primary');
+const hasDoi = primarySources.some((source) => Boolean(source.doi));
+const sourceSummary =
+  primarySources.length > 0
+    ? `${primarySources.length === 1 ? '1 fuente primaria' : `${primarySources.length} fuentes primarias`}${hasDoi ? ' (con DOI)' : ''}`
+    : sources.length > 0
+      ? `${sources.length === 1 ? '1 fuente secundaria' : `${sources.length} fuentes secundarias`}`
+      : undefined;
+
+const knownPoints = (post.known_points ?? []).slice(0, 3);
+const openQuestions = (post.open_questions ?? []).slice(0, 3);
+const uncertaintyNote = post.uncertainty_note?.trim() || undefined;
+const hasLimits = openQuestions.length > 0 || Boolean(uncertaintyNote);
+const isCautionary =
+  Boolean(post.requires_uncertainty_note) ||
+  pubStatus === 'preprint' ||
+  (post.category?.slug === 'salud' && Boolean(subjectType) && subjectType !== 'humans');
+
+const hasSubstantiveEvidence =
+  Boolean(subjectType) ||
+  Boolean(pubStatus) ||
+  Boolean(institution) ||
+  primarySources.length > 0 ||
+  knownPoints.length > 0 ||
+  hasLimits;
+
+const factCells = [
+  ...(subjectType
+    ? [
+        {
+          label: 'Tipo de evidencia',
+          value: evidenceLabels[subjectType],
+          detail: evidenceDetail,
+        },
+      ]
+    : []),
+  ...(pubStatus
+    ? [
+        {
+          label: 'Publicación',
+          value: publicationLabels[pubStatus],
+          detail: undefined,
+        },
+      ]
+    : []),
+  ...(sourceSummary
+    ? [
+        {
+          label: 'Respaldo documental',
+          value: sourceSummary,
+          detail: undefined,
+        },
+      ]
+    : []),
+  ...(institution
+    ? [
+        {
+          label: 'Institución',
+          value: institution,
+          detail: undefined,
+        },
+      ]
+    : []),
+];
+---
+
+{hasSubstantiveEvidence && (
+  <section
+    aria-labelledby="estado-evidencia-heading"
+    data-evidence-snapshot
+    class:list={[
+      'not-prose rounded-md border border-border-subtle bg-surface-paper p-5 sm:p-6',
+      className,
+    ]}
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      <h2
+        id="estado-evidencia-heading"
+        class="flex items-center gap-2 font-heading text-lg font-bold text-text-body sm:text-xl"
+      >
+        <Icon name="tabler:microscope" class="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+        Estado de la evidencia
+      </h2>
+      <a
+        href="/recursos/detector-de-hype/"
+        class="text-xs font-semibold text-primary underline underline-offset-4 hover:no-underline"
+      >
+        Cómo leer límites y matices
+      </a>
+    </div>
+
+    {factCells.length > 0 && (
+      <dl class="mt-4 grid gap-4 border-t border-border-subtle pt-4 sm:grid-cols-2 lg:grid-cols-4">
+        {factCells.map((cell) => (
+          <div class="min-w-0">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-text-muted">
+              {cell.label}
+            </dt>
+            <dd class="mt-1 text-sm font-medium leading-snug text-text-body">{cell.value}</dd>
+            {cell.detail && (
+              <dd class="mt-1 text-xs leading-relaxed text-text-muted">{cell.detail}</dd>
+            )}
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {(knownPoints.length > 0 || hasLimits) && (
+      <div
+        class:list={[
+          'mt-4 grid gap-5 border-t border-border-subtle pt-4',
+          knownPoints.length > 0 && hasLimits ? 'md:grid-cols-2' : '',
+        ]}
+      >
+        {knownPoints.length > 0 && (
+          <div class="min-w-0 border-l-2 border-primary pl-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-primary">
+              Lo que muestra el estudio
+            </h3>
+            <ul class="mt-2.5 grid gap-2 text-sm leading-relaxed text-text-body">
+              {knownPoints.map((point) => (
+                <li class="pl-3.5 [text-indent:-0.875rem]">
+                  <span class="font-bold text-primary" aria-hidden="true">
+                    •
+                  </span>{' '}
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {hasLimits && (
+          <div
+            class:list={[
+              'min-w-0 border-l-2 pl-4',
+              isCautionary ? 'border-amber-500' : 'border-border-subtle',
+            ]}
+          >
+            <h3
+              class:list={[
+                'text-xs font-bold uppercase tracking-wider',
+                isCautionary ? 'text-amber-700 dark:text-amber-400' : 'text-text-muted',
+              ]}
+            >
+              Qué todavía no prueba
+            </h3>
+            {openQuestions.length > 0 && (
+              <ul class="mt-2.5 grid gap-2 text-sm leading-relaxed text-text-muted">
+                {openQuestions.map((question) => (
+                  <li class="pl-3.5 [text-indent:-0.875rem]">
+                    <span
+                      class:list={[
+                        'font-bold',
+                        isCautionary ? 'text-amber-600 dark:text-amber-400' : 'text-text-muted',
+                      ]}
+                      aria-hidden="true"
+                    >
+                      •
+                    </span>{' '}
+                    {question}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {uncertaintyNote && (
+              <p class="mt-2.5 text-sm leading-relaxed text-text-muted">{uncertaintyNote}</p>
+            )}
+          </div>
+        )}
+      </div>
+    )}
+  </section>
+)}
