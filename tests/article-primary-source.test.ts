@@ -31,8 +31,10 @@ describe('P0-01 primary source hierarchy', () => {
     expect($('article').text()).toContain('no es una réplica independiente');
   });
 
-  it('the turtle article distinguishes the primary study from coverage', () => {
-    const $ = loadSlug('2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado');
+  it('the climate AI article distinguishes the primary study from coverage', () => {
+    const $ = loadSlug(
+      '2026-11-25-por-que-entrenar-una-ia-con-datos-climaticos-imposibles-la-hace-mas-confiable'
+    );
     expect($('h3').filter((_, el) => $(el).text().trim() === 'Fuente primaria').length).toBe(1);
     expect($('h3').filter((_, el) => $(el).text().trim() === 'Cobertura').length).toBe(1);
   });

@@ -1,39 +1,4 @@
 {
-  "~/assets/images/2026-08-26-galapagos-tortoise-lineage-print-v2.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "7661cdd716892c74",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-08-26-galapagos-tortoise-lineage-print-v2.7661cdd716892c74.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-09-10-panama-canal-el-nino-original.webp": {
     "originalWidth": 1536,
     "originalHeight": 1024,
@@ -384,41 +349,6 @@
       }
     ]
   },
-  "~/assets/images/2026-11-06-skeletal-stem-cell-state-print-v2.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "051bd5af6d41c867",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-06-skeletal-stem-cell-state-print-v2.051bd5af6d41c867.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-11-10-peptide-sequence-determines-the-efficacy-of-single-dose-aav-vectorized-glp-1r-agonists-in-diet-induced-obese-mice.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -521,41 +451,6 @@
         "format": "avif",
         "objectKey": "posts/2026-11-16-computational-identification-and-in-vitro-evaluation-of-astragaloside-ii-as-an-inhibitor-of-dengue-virus-ns1-induced-endothelial-hyperpermeability.c4de6bbc2596b56b.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-11-16-computational-identification-and-in-vitro-evaluation-of-astragaloside-ii-as-an-inhibitor-of-dengue-virus-ns1-induced-endothelial-hyperpermeability.c4de6bbc2596b56b.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "7799beee7ee5dca4",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-targeting-host-eif4a-with-zotatifin-inhibits-bundibugyo-virus-and-other-filoviruses.7799beee7ee5dca4.1672.avif"
       }
     ]
   },
@@ -874,41 +769,6 @@
       }
     ]
   },
-  "~/assets/images/2026-12-02-artemis-ii-lunar-flyby.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "9231248c35ff77f5",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-artemis-ii-lunar-flyby.9231248c35ff77f5.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-12-02-artemis-ii-optical-link.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1186,76 +1046,6 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-coral-cilia-heat-coordination-print.320d3b6da3218033.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-dark-matter-detector-comparison.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "53ea50e93b95b551",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-dark-matter-detector-comparison.53ea50e93b95b551.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-daycare-microbiome-sharing-print.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "b35238fcb5a59480",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-daycare-microbiome-sharing-print.b35238fcb5a59480.1672.avif"
       }
     ]
   },
@@ -1644,41 +1434,6 @@
       }
     ]
   },
-  "~/assets/images/2026-12-02-high-altitude-platform.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "d13e6a4f4b48a32a",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-high-altitude-platform.d13e6a4f4b48a32a.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-12-02-inca-hair-nail-samples-concept.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1819,41 +1574,6 @@
       }
     ]
   },
-  "~/assets/images/2026-12-02-malaria-multiple-trajectories-concept-print.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "fb049fad109fc769",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-multiple-trajectories-concept-print.fb049fad109fc769.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-12-02-malaria-red-cell-portal-print.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -1886,41 +1606,6 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-malaria-red-cell-portal-print.48124a739a828736.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-marine-glass-sponge-worm.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "92838aa5dc646586",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-marine-glass-sponge-worm.92838aa5dc646586.1672.avif"
       }
     ]
   },
@@ -2026,76 +1711,6 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-micromasters-course-path.af629dbe33f1a651.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-muse-glimmer-single-gpu-print.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "934518578e2d9833",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-muse-glimmer-single-gpu-print.934518578e2d9833.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-openclaw-scoped-permissions-print.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "d78f2ebeb5e34977",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-openclaw-scoped-permissions-print.d78f2ebeb5e34977.1672.avif"
       }
     ]
   },
@@ -2309,41 +1924,6 @@
       }
     ]
   },
-  "~/assets/images/2026-12-02-robot-and-athlete-separate-tracks.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "76233f31a4361169",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-robot-and-athlete-separate-tracks.76233f31a4361169.1672.avif"
-      }
-    ]
-  },
   "~/assets/images/2026-12-02-solar-geoengineering-no-consensus-paper.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -2516,216 +2096,6 @@
         "format": "avif",
         "objectKey": "posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-two-platform-court-cases.cf8b405e1b030469.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-vibe-coding-prototype-print.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "7f7e817c27e6dc22",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-vibe-coding-prototype-print.7f7e817c27e6dc22.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-02-xigou-possible-hafting.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "6751c2284066ab1a",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-02-xigou-possible-hafting.6751c2284066ab1a.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "2352aeb3cd9f9341",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-ligand-receptor-analysis-reveals-putative-nerve-derived-signals-supporting-axolotl-limb-regeneration.2352aeb3cd9f9341.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "23c0368da2a271de",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-04-synergistic-bioelectrochemical-coupling-of-anammox-and-acetogenic-carbon-fixation-for-simultaneous-bioremediation-of-nitrogen-and-carbon-pollution.23c0368da2a271de.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "4fa334a342586deb",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-06-prefrontal-cortical-epha2-receptor-activation-drives-female-biased-behavioural-cellular-and-circuit-changes-associated-with-depression.4fa334a342586deb.1672.avif"
-      }
-    ]
-  },
-  "~/assets/images/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.png": {
-    "originalWidth": 1672,
-    "originalHeight": 941,
-    "hash": "bf867f03e6ccbd28",
-    "variants": [
-      {
-        "width": 400,
-        "height": 225,
-        "format": "avif",
-        "objectKey": "posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.400.avif"
-      },
-      {
-        "width": 900,
-        "height": 507,
-        "format": "avif",
-        "objectKey": "posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.900.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.900.avif"
-      },
-      {
-        "width": 1400,
-        "height": 788,
-        "format": "avif",
-        "objectKey": "posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.1400.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.1400.avif"
-      },
-      {
-        "width": 1672,
-        "height": 941,
-        "format": "avif",
-        "objectKey": "posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.1672.avif",
-        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-an-odour-defined-low-dimensional-receptor-space-for-olfactory-perception.bf867f03e6ccbd28.1672.avif"
       }
     ]
   },

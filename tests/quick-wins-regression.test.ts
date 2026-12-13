@@ -52,7 +52,7 @@ describe('quick wins regression coverage', () => {
     const rss = fs.readFileSync(rssPath, 'utf8');
     expect(rss).not.toContain('/posts/');
     expect(rss).toContain(
-      'https://noticiencias.com/ciencia/2026-01-18-nasa-se-prepara-para-un-paso-historico-en-la-exploracion-espacial-humana-con-artemis-ii/'
+      'https://noticiencias.com/ciencia/2026-01-28-observatorio-de-la-energia-oscura-refina-comprension-de-expansion-cosmica/'
     );
   });
 
@@ -198,7 +198,7 @@ describe('quick wins regression coverage', () => {
       '/',
       '/blog/',
       '/categorias/ciencia/',
-      '/temas/materia-oscura/',
+      '/temas/agujero-negro/',
       '/ciencia/2026-05-15-un-asteroide-de-700-metros-rota-cada-1-88-minutos-desafiando-teorias-astronomicas/',
     ]) {
       const page = load(readDistHtml(route));

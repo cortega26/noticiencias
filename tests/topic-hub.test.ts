@@ -35,7 +35,7 @@ describe('topic hubs (P2-06)', () => {
   });
 
   it('keeps singleton tags as simple listings without inventing a description', () => {
-    const page = load(readDistHtml('/temas/materia-oscura/'));
+    const page = load(readDistHtml('/temas/agujero-negro/'));
     const header = page('h1').closest('header');
 
     expect(header.text()).toContain('1 historia publicada sobre este hilo');

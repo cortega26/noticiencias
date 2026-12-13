@@ -4,7 +4,8 @@ import path from 'node:path';
 import matter from './frontmatter-parser.js';
 import { globSync } from 'glob';
 
-export const MIN_CONTENT_QUALITY_WORDS = 80;
+export const MIN_CONTENT_QUALITY_WORDS = 300;
+export const MIN_SECTION_QUALITY_WORDS = 25;
 export const MIN_TITLE_LENGTH = 20;
 export const MAX_TITLE_LENGTH = 140;
 export const BLOCKED_CONTENT_PATTERNS = [
@@ -35,6 +36,7 @@ export const BLOCKED_IMAGE_ALT_PATTERNS = [
 const WORD_RE = /\b[\p{L}\p{N}'-]+\b/gu;
 const FENCE_DELIMITER_RE = /^\s*(```+|~~~+)/;
 const HEADING_RE = /^\s{0,3}(#{1,6})\s+(.*\S)\s*$/;
+const TERMINAL_PUNCT_RE = /[.!?»"')*_]\s*$/;
 
 function stripFencedCodeBlocks(body) {
   const lines = body.split('\n');
@@ -81,22 +83,6 @@ function extractNarrativeText(body) {
     .filter(Boolean);
 
   return lines.join(' ');
-}
-
-function countNarrativeBlocks(body) {
-  return normalizeBody(body)
-    .split(/\n\s*\n/g)
-    .map((block) =>
-      block
-        .split('\n')
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .filter((line) => !line.startsWith('#'))
-        .filter((line) => !line.startsWith('>'))
-        .join(' ')
-        .trim()
-    )
-    .filter(Boolean).length;
 }
 
 function countWords(text) {
@@ -233,9 +219,53 @@ function collectHeadingStructureDiagnostics(body) {
   return diagnostics;
 }
 
+function collectTruncationDiagnostics(body, { minSectionWords = MIN_SECTION_QUALITY_WORDS } = {}) {
+  const diagnostics = [];
+  const lines = normalizeBody(body).split('\n');
+  const sections = [];
+  let currentHeading = null;
+  let currentLines = [];
+
+  for (const line of lines) {
+    const headingMatch = line.match(HEADING_RE);
+    if (headingMatch && headingMatch[1].length === 2) {
+      if (currentHeading !== null) {
+        sections.push({ heading: currentHeading, lines: currentLines });
+      }
+      currentHeading = headingMatch[2].trim();
+      currentLines = [];
+    } else if (currentHeading !== null && !headingMatch) {
+      currentLines.push(line);
+    }
+  }
+  if (currentHeading !== null) {
+    sections.push({ heading: currentHeading, lines: currentLines });
+  }
+
+  for (const section of sections) {
+    const text = section.lines.join(' ').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+    const words = countWords(text);
+    if (words < minSectionWords) {
+      diagnostics.push(
+        `article section "${section.heading}" appears truncated or under-developed (${words} < ${minSectionWords} words)`
+      );
+    }
+  }
+
+  const nonEmptyLines = lines.map((line) => line.trim()).filter(Boolean);
+  const lastLine = nonEmptyLines.at(-1) ?? '';
+  if (lastLine && (HEADING_RE.test(lastLine) || !TERMINAL_PUNCT_RE.test(lastLine))) {
+    diagnostics.push('article body ends abruptly without terminal punctuation');
+  }
+
+  return diagnostics;
+}
+
 export function collectContentQualityDiagnostics({
   repoRoot = process.cwd(),
   postsGlob = 'src/content/posts/*.md',
+  minWords = MIN_CONTENT_QUALITY_WORDS,
+  minSectionWords = MIN_SECTION_QUALITY_WORDS,
 } = {}) {
   const files = globSync(postsGlob, {
     cwd: repoRoot,
@@ -252,7 +282,6 @@ export function collectContentQualityDiagnostics({
     const normalizedBody = normalizeBody(parsed.content);
     const narrativeText = extractNarrativeText(parsed.content);
     const wordCount = countWords(narrativeText);
-    const blockCount = countNarrativeBlocks(parsed.content);
 
     for (const diagnostic of collectFrontmatterDiagnostics(parsed.data)) {
       errors.push(`${relativePath}: ${diagnostic}`);
@@ -268,9 +297,13 @@ export function collectContentQualityDiagnostics({
       errors.push(`${relativePath}: ${diagnostic}`);
     }
 
-    if (wordCount < MIN_CONTENT_QUALITY_WORDS && blockCount <= 2) {
+    for (const diagnostic of collectTruncationDiagnostics(parsed.content, { minSectionWords })) {
+      errors.push(`${relativePath}: ${diagnostic}`);
+    }
+
+    if (wordCount < minWords) {
       errors.push(
-        `${relativePath}: article body is too thin for publication (${wordCount} < ${MIN_CONTENT_QUALITY_WORDS} words)`
+        `${relativePath}: article body is too thin for publication (${wordCount} < ${minWords} words)`
       );
     }
   }

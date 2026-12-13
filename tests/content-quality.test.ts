@@ -88,7 +88,7 @@ La investigación plantea preguntas sobre cómo comunicar el origen de las imág
         )
     );
 
-    expect(collectContentQualityDiagnostics({ repoRoot }).errors).toEqual([]);
+    expect(collectContentQualityDiagnostics({ repoRoot, minWords: 80 }).errors).toEqual([]);
   });
 
   it('rejects placeholder-style stub articles', () => {
@@ -131,7 +131,7 @@ Fuente original: [https://example.com/source](https://example.com/source)
 `
     );
 
-    const diagnostics = collectContentQualityDiagnostics({ repoRoot });
+    const diagnostics = collectContentQualityDiagnostics({ repoRoot, minWords: 80 });
 
     expect(diagnostics.errors).toEqual([]);
   });
@@ -155,7 +155,7 @@ El resultado se conecta con preguntas de largo plazo en el campo y ofrece una ex
 `
     );
 
-    const diagnostics = collectContentQualityDiagnostics({ repoRoot });
+    const diagnostics = collectContentQualityDiagnostics({ repoRoot, minWords: 80 });
 
     expect(diagnostics.errors).toEqual([]);
   });
@@ -279,7 +279,7 @@ Los criterios de participación, los canales para reportar errores y los comprom
     text = text.replace('  - Ciencia', '  - Editorial');
     text = text.replace('source_url: "https://example.com/source"\n', '');
     fs.writeFileSync(file, text);
-    const result = collectContentQualityDiagnostics({ repoRoot });
+    const result = collectContentQualityDiagnostics({ repoRoot, minWords: 80 });
     expect(result.errors).toEqual([]);
   });
 
@@ -352,6 +352,57 @@ El segundo párrafo agrega contexto, longitud y una estructura normal para evita
         expect.stringContaining('summary_points must contain 2 to 5'),
         expect.stringContaining('glossary entries must include'),
         expect.stringContaining('sources must use absolute http(s) URLs'),
+      ])
+    );
+  });
+
+  it('rejects articles below the 300-word substance floor even with multiple paragraphs', () => {
+    const repoRoot = makeRepo();
+    writePost(
+      repoRoot,
+      '2026-12-04-short-stub.md',
+      `## Contexto
+
+Un texto muy breve sobre un experimento preliminar en laboratorio.
+
+## Resultados
+
+El segundo párrafo sigue siendo demasiado corto para ser un artículo completo.
+
+## Cierre
+
+El tercer párrafo tampoco alcanza el umbral mínimo editorial.`
+    );
+
+    const diagnostics = collectContentQualityDiagnostics({ repoRoot });
+    expect(diagnostics.errors).toEqual(
+      expect.arrayContaining([expect.stringContaining('article body is too thin for publication')])
+    );
+  });
+
+  it('rejects amputated H2 closing sections and abrupt endings', () => {
+    const repoRoot = makeRepo();
+    const richParagraph =
+      'Los satélites de observación terrestre registraron cambios notables en los bosques tropicales durante la sequía prolongada y permitieron contrastar la caída de la fotosíntesis con los incendios en turberas secas mediante sensores independientes. '.repeat(
+        6
+      );
+    writePost(
+      repoRoot,
+      '2026-12-09-amputated.md',
+      `## Cómo funcionó el experimento
+
+${richParagraph}
+
+## Qué queda fuera del alcance
+
+Aunque el trabajo demuestra que es posible predecir percepciones olfativas en este modelo, conviene mantener la cautela`
+    );
+
+    const diagnostics = collectContentQualityDiagnostics({ repoRoot });
+    expect(diagnostics.errors).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('appears truncated or under-developed'),
+        expect.stringContaining('ends abruptly without terminal punctuation'),
       ])
     );
   });
