@@ -67,7 +67,7 @@ function stripFencedCodeBlocks(body) {
 function normalizeBody(body) {
   return stripFencedCodeBlocks(body)
     .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/^\s*Fuente original:\s*\[[^\]]+\]\([^)]+\)\s*$/gim, ' ')
+    .replace(/^\s*Fuente(?:\s+original)?:\s*(?:\[[^\]]+\]\([^)]+\)|https?:\/\/\S+)\s*$/gim, ' ')
     .trim();
 }
 
