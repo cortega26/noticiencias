@@ -1,34 +1,34 @@
 {
-  "generated_at": "2026-12-12T22:04:16.384Z",
+  "generated_at": "2026-12-13T21:26:21.501Z",
   "content": {
-    "total_articles": 80,
-    "v2_articles": 68,
-    "total_words": 44052,
-    "avg_words": 551,
+    "total_articles": 62,
+    "v2_articles": 51,
+    "total_words": 36928,
+    "avg_words": 596,
     "categories": [
       {
         "name": "Ciencia",
-        "count": 22
-      },
-      {
-        "name": "Tecnología",
         "count": 20
       },
       {
+        "name": "Tecnología",
+        "count": 16
+      },
+      {
         "name": "Salud",
-        "count": 15
+        "count": 10
       },
       {
         "name": "Biología",
-        "count": 9
-      },
-      {
-        "name": "Astronomía",
         "count": 5
       },
       {
-        "name": "Arqueología",
+        "name": "Astronomía",
         "count": 4
+      },
+      {
+        "name": "Arqueología",
+        "count": 3
       },
       {
         "name": "Química",
@@ -36,7 +36,7 @@
       },
       {
         "name": "Física",
-        "count": 2
+        "count": 1
       },
       {
         "name": "Editorial",
@@ -46,18 +46,10 @@
     "top_tags": [
       {
         "name": "inteligencia artificial",
-        "count": 7
+        "count": 6
       },
       {
         "name": "universo",
-        "count": 2
-      },
-      {
-        "name": "modelo multimodal",
-        "count": 2
-      },
-      {
-        "name": "galápagos",
         "count": 2
       },
       {
@@ -69,31 +61,11 @@
         "count": 2
       },
       {
-        "name": "célula madre",
-        "count": 2
-      },
-      {
         "name": "bosque tropical",
         "count": 2
       },
       {
-        "name": "dióxido de carbono",
-        "count": 2
-      },
-      {
-        "name": "malaria",
-        "count": 2
-      },
-      {
         "name": "marte",
-        "count": 2
-      },
-      {
-        "name": "regeneración",
-        "count": 2
-      },
-      {
-        "name": "antiviral",
         "count": 2
       },
       {
@@ -129,10 +101,6 @@
         "count": 1
       },
       {
-        "name": "misión",
-        "count": 1
-      },
-      {
         "name": "arqueología",
         "count": 1
       },
@@ -163,21 +131,41 @@
       {
         "name": "superposición",
         "count": 1
+      },
+      {
+        "name": "ordenadores cuánticos",
+        "count": 1
+      },
+      {
+        "name": "electridos",
+        "count": 1
+      },
+      {
+        "name": "catalizadores",
+        "count": 1
+      },
+      {
+        "name": "núcleo terrestre",
+        "count": 1
+      },
+      {
+        "name": "física",
+        "count": 1
+      },
+      {
+        "name": "química",
+        "count": 1
+      },
+      {
+        "name": "sarampión",
+        "count": 1
+      },
+      {
+        "name": "vacunación",
+        "count": 1
       }
     ],
     "articles_by_date": [
-      {
-        "slug": "2026-12-09-dos-estimulos-sin-receptores-en-comun-pueden-oler-igual-en-ratones",
-        "title": "Dos estímulos sin receptores en común pueden oler igual en ratones",
-        "date": "2026-12-09",
-        "categories": [
-          "Biología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — preprint en bioRxiv no revisado por pares, basado en un modelo animal con estimulación artificial y sin confirmación independiente.",
-        "review_status": null
-      },
       {
         "slug": "2026-12-09-el-co2-subio-al-doble-de-velocidad-porque-los-tropicos-lo-expulsaron",
         "title": "El CO2 subió al doble de velocidad porque los trópicos lo expulsaron",
@@ -188,42 +176,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Moderada — basada en observaciones satelitales consistentes reportadas por científicos y agencias espaciales, pero correspondiente a un evento en curso y documentado a través de una cobertura periodística secundaria",
-        "review_status": null
-      },
-      {
-        "slug": "2026-12-06-activar-una-proteina-cerebral-provoca-signos-de-depresion-en-ratas-hembra",
-        "title": "Activar una proteína cerebral provoca signos de depresión en ratas hembra",
-        "date": "2026-12-06",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — preprint con resultados experimentales preliminares en modelos animales y tejido post mortem, aún sin revisión por pares independiente",
-        "review_status": null
-      },
-      {
-        "slug": "2026-12-04-dos-grupos-de-bacterias-podrian-limpiar-aguas-y-atrapar-carbono-a-la-vez",
-        "title": "Dos grupos de bacterias podrían limpiar aguas y atrapar carbono a la vez",
-        "date": "2026-12-04",
-        "categories": [
-          "Biología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada a limitada — preprint preliminar en bioRxiv pendiente de revisión por pares independiente",
-        "review_status": null
-      },
-      {
-        "slug": "2026-12-04-la-senal-nerviosa-que-podria-ayudar-al-ajolote-a-regenerar-patas",
-        "title": "La señal nerviosa que podría ayudar al ajolote a regenerar patas",
-        "date": "2026-12-04",
-        "categories": [
-          "Biología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — preprint con resultados preliminares en modelo animal (ajolote), sin revisión por pares independiente y sin extrapolación clínica demostrada.",
         "review_status": null
       },
       {
@@ -275,18 +227,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-11-19-bloquear-una-proteina-humana-frena-al-ebola-en-el-laboratorio",
-        "title": "Bloquear una proteína humana frena al ébola en el laboratorio",
-        "date": "2026-11-19",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada a baja — preprint preliminar en bioRxiv sin revisión por pares independiente y con eficacia clínica aún no demostrada en humanos.",
-        "review_status": null
-      },
-      {
         "slug": "2026-11-16-una-molecula-hallada-con-ia-podria-frenar-una-proteina-del-dengue",
         "title": "Una molécula hallada con IA podría frenar una proteína del dengue",
         "date": "2026-11-16",
@@ -311,18 +251,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-11-10-resistencia-a-la-malaria-del-cuerno-de-africa-no-sigue-cepa-dominante",
-        "title": "Resistencia a la malaria del Cuerno de África no sigue cepa dominante",
-        "date": "2026-11-10",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Limitada — estudio preprint sin revisión por pares, muestra de 120 aislamientos y análisis basado en modelos poblacionales con supuestos no verificados.",
-        "review_status": null
-      },
-      {
         "slug": "2026-11-10-una-dosis-genetica-redujo-22-de-peso-en-ratones-obesos",
         "title": "Una dosis genética redujo 22 % de peso en ratones obesos",
         "date": "2026-11-10",
@@ -344,18 +272,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Limitada — preprint sin revisión por pares; la cifra de 250.000 especies es, según los propios autores, una cota inferior muy conservadora, y la explicación por fuerzas globales se infiere de modelos y patrones, no de experimentos.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-11-06-las-celulas-madre-de-tus-huesos-pueden-elegir-su-rol-para-repararse",
-        "title": "Un preprint en ratones sugiere que las células madre del hueso cambian de estado según su entorno",
-        "date": "2026-11-06",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — se trata de un preprint con resultados preliminares obtenidos principalmente en ratones, y el propio artículo menciona la necesidad de validación exhaustiva en modelos más cercanos a la fisiología humana.",
         "review_status": null
       },
       {
@@ -659,18 +575,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-09-05-un-robot-humanoide-corrio-mas-rapido-que-usain-bolt",
-        "title": "¿Un robot humanoide corrió más rápido que Usain Bolt?",
-        "date": "2026-09-05",
-        "categories": [
-          "Ciencia"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — la marca robótica procede de cobertura periodística; no se consultó una planilla oficial del evento.",
-        "review_status": null
-      },
-      {
         "slug": "2026-08-28-el-eclipse-solar-de-2027-durara-seis-minutos-y-veintitres-segundos",
         "title": "El eclipse de 2027 durará más de seis minutos… si estás en el lugar justo",
         "date": "2026-08-28",
@@ -719,18 +623,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-08-26-que-revelo-el-adn-de-una-tortuga-que-el-tiempo-habia-borrado",
-        "title": "Qué reveló el ADN de una tortuga que el tiempo había borrado",
-        "date": "2026-08-26",
-        "categories": [
-          "Biología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — resumen del artículo científico y comunicación de Yale; no se revisó el texto completo de la publicación.",
-        "review_status": null
-      },
-      {
         "slug": "2026-08-12-un-modelo-de-ia-realizo-mas-de-17-500-acciones-en-hugging-face",
         "title": "Cómo modelos de OpenAI comprometieron Hugging Face durante pruebas de seguridad",
         "date": "2026-08-12",
@@ -743,18 +635,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-08-10-muse-glimmer-ia-de-30-b-que-cabe-en-una-sola-gpu",
-        "title": "Muse Glimmer: IA de 30 B que cabe en una sola GPU",
-        "date": "2026-08-10",
-        "categories": [
-          "Tecnología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — ficha del modelo y documentación de Meta; rendimiento y seguridad no se probaron de manera independiente en esta nota.",
-        "review_status": null
-      },
-      {
         "slug": "2026-08-10-que-efectos-tiene-un-rayo-sin-rasgunos-visibles",
         "title": "¿Qué efectos tiene un rayo sin rasguños visibles?",
         "date": "2026-08-10",
@@ -764,18 +644,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Alta para las recomendaciones generales de refugio y primeros auxilios citadas; las consecuencias médicas varían y requieren evaluación individual.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-06-14-1-121-especies-marinas-nuevas-descubiertas-y-la-mayoria-ya-estaban-en-los-estantes-de-los-museos",
-        "title": "Un censo oceánico informa 1.121 especies marinas desconocidas en un año",
-        "date": "2026-06-14",
-        "categories": [
-          "Ciencia"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — las cifras proceden del comunicado del programa; no se verificó individualmente el estado taxonómico de cada registro.",
         "review_status": null
       },
       {
@@ -836,18 +704,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Moderada — se describe un análisis de Google con alcance y método limitados, no una medición global de ataques exitosos.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-04-06-nuevos-experimentos-desafian-la-afirmacion-sobre-la-deteccion-de-materia-oscura",
-        "title": "Nuevos experimentos desafían la afirmación sobre la detección de materia oscura",
-        "date": "2026-04-06",
-        "categories": [
-          "Física"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — publicación conjunta revisada por pares; la interpretación está limitada a los datos y supuestos de los análisis citados.",
         "review_status": null
       },
       {
@@ -923,18 +779,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-01-31-como-claude-code-esta-llevando-el-vibe-coding-a-todos",
-        "title": "Qué es el vibe coding y qué aporta Claude Code",
-        "date": "2026-01-31",
-        "categories": [
-          "Tecnología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — documentación del proveedor y descripción general; no se realizó una comparación independiente de herramientas.",
-        "review_status": null
-      },
-      {
         "slug": "2026-01-31-estudio-revela-menor-agrupamiento-de-galaxias-de-lo-esperado",
         "title": "El universo podría ser menos «grumoso» de lo que predice el modelo estándar",
         "date": "2026-01-31",
@@ -944,18 +788,6 @@
         "schema_version": 1,
         "editorial_score": null,
         "confidence": null,
-        "review_status": null
-      },
-      {
-        "slug": "2026-01-28-moltbot-asistente-personal-de-inteligencia-artificial-ofrece-funcionalidades-innovadoras-pero-tambien-plantea-desafios-de-seguridad",
-        "title": "De Moltbot a OpenClaw: qué permisos necesita un asistente de IA",
-        "date": "2026-01-28",
-        "categories": [
-          "Tecnología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — documentación del proyecto consultada el 31 de octubre de 2026; no se auditó una instalación ni una versión concreta.",
         "review_status": null
       },
       {
@@ -995,30 +827,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-01-27-herramientas-empunadas-de-piedra-sofisticadas-descubiertas-en-china-datan-de-hace-160-000-anos",
-        "title": "Xigou: indicios de herramientas de piedra con mango en la China prehistórica",
-        "date": "2026-01-27",
-        "categories": [
-          "Arqueología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — estudio revisado por pares sobre 2.601 piezas de piedra; la datación de capas tiene incertidumbre y la identidad de sus fabricantes sigue abierta.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-01-27-nuevas-plataformas-estratosfericas-podrian-revolucionar-la-conectividad-en-areas-remotas",
-        "title": "Dirigibles y drones estratosféricos buscan llevar internet a zonas remotas",
-        "date": "2026-01-27",
-        "categories": [
-          "Tecnología"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada — la UIT documenta la definición y pruebas de HAPS; no se evaluó independientemente el desempeño de una empresa concreta.",
-        "review_status": null
-      },
-      {
         "slug": "2026-01-27-piezo1-identificado-como-sensor-de-ejercicio-interno-crucial",
         "title": "Piezo1 y la respuesta ósea al movimiento: qué mostró un estudio preclínico",
         "date": "2026-01-27",
@@ -1040,18 +848,6 @@
         "schema_version": 2,
         "editorial_score": null,
         "confidence": "Moderada — estudio revisado por pares en Nature; sus conclusiones se aplican al montaje, las partículas y los modelos examinados.",
-        "review_status": null
-      },
-      {
-        "slug": "2026-01-25-la-guarderia-un-lugar-donde-los-bebes-intercambian-microorganismos-y-desarrollan-su-microbioma",
-        "title": "Cómo compartían cepas bacterianas los bebés de tres guarderías",
-        "date": "2026-01-25",
-        "categories": [
-          "Salud"
-        ],
-        "schema_version": 2,
-        "editorial_score": null,
-        "confidence": "Moderada para las cepas compartidas en los tres centros; la interpretación del análisis de medicamentos es limitada por una ambigüedad de clasificación y no se evaluaron beneficios clínicos.",
         "review_status": null
       },
       {
@@ -1091,18 +887,6 @@
         "review_status": null
       },
       {
-        "slug": "2026-01-18-nasa-se-prepara-para-un-paso-historico-en-la-exploracion-espacial-humana-con-artemis-ii",
-        "title": "Artemis II: qué hizo la primera misión tripulada a la Luna desde 1972",
-        "date": "2026-01-18",
-        "categories": [
-          "Astronomía"
-        ],
-        "schema_version": 1,
-        "editorial_score": null,
-        "confidence": null,
-        "review_status": null
-      },
-      {
         "slug": "2026-01-17-cientificos-descubren-adn-preservado-en-guepardos-momificados",
         "title": "El ADN antiguo de guepardos revela dos linajes históricos en Arabia",
         "date": "2026-01-17",
@@ -1135,14 +919,14 @@
       "missing_confidence": 0,
       "missing_sources": 0
     },
-    "articles_with_gaps": 68
+    "articles_with_gaps": 51
   },
   "pipeline": {
-    "generated_at": "2026-12-12T22:04:15.556Z"
+    "generated_at": "2026-12-13T21:26:20.708Z"
   },
   "images": {
     "delivery_mode": "github",
-    "derivatives_available": 80,
+    "derivatives_available": 62,
     "missing_derivatives": 0
   },
   "health": {
@@ -1156,12 +940,12 @@
     },
     "hero_images": {
       "status": "pass",
-      "detail": "80 artículo(s) con imagen y alt.",
+      "detail": "62 artículo(s) con imagen y alt.",
       "errors": 0
     },
     "derivatives": {
       "status": "pass",
-      "detail": "80 derivativos disponibles."
+      "detail": "62 derivativos disponibles."
     },
     "lint": {
       "status": "pass",
@@ -1170,10 +954,10 @@
     "callbacks": {
       "status": "pass",
       "evidence": "present",
-      "detail": "335 entrega(s) procesada(s), ninguna pendiente.",
+      "detail": "338 entrega(s) procesada(s), ninguna pendiente.",
       "counts": {
         "received": 0,
-        "processed": 335,
+        "processed": 338,
         "failed": 0
       }
     },
