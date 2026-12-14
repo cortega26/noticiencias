@@ -4,6 +4,8 @@ import path from 'node:path';
 import { load } from 'cheerio';
 import { describe, expect, it } from 'vitest';
 
+import { getImageDeliveryMode } from '../src/utils/image-delivery-mode.js';
+
 const distDir = path.join(__dirname, '..', 'dist');
 
 function htmlFiles(dir: string, out: string[] = []): string[] {
@@ -41,11 +43,15 @@ describe('structured data uses absolute URLs', () => {
   });
 
   it('gives every NewsArticle at least one absolute https image', () => {
+    const expectedImagePattern =
+      getImageDeliveryMode() === 'r2'
+        ? /^https:\/\/(?:www\.cdn\.noticiencias\.com\/posts\/|noticiencias\.com\/_astro\/)/
+        : /^https:\/\/noticiencias\.com\/_astro\//;
     for (const { file, a } of articles) {
       const images = Array.isArray(a.image) ? (a.image as string[]) : [];
       expect(images.length, file).toBeGreaterThan(0);
       for (const image of images) {
-        expect(image, file).toMatch(/^https:\/\/noticiencias\.com\/_astro\//);
+        expect(image, file).toMatch(expectedImagePattern);
         expect(image, file).not.toContain('~/');
       }
     }
