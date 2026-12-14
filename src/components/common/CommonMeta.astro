@@ -1,5 +1,8 @@
 ---
 import { getAsset } from '~/utils/permalinks';
+import { shouldUsePublishedDerivativeUrls } from '~/utils/image-delivery-mode.js';
+
+const usesExternalImageCdn = shouldUsePublishedDerivativeUrls();
 ---
 
 <meta charset="UTF-8" />
@@ -9,10 +12,14 @@ import { getAsset } from '~/utils/permalinks';
 
 <meta
   http-equiv="Content-Security-Policy"
-  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.cdn.noticiencias.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self' https://buttondown.com;"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.cdn.noticiencias.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';"
 />
 
-<link rel="preconnect" href="https://www.cdn.noticiencias.com" />
-<link rel="dns-prefetch" href="https://www.cdn.noticiencias.com" />
+{usesExternalImageCdn && (
+  <>
+    <link rel="preconnect" href="https://www.cdn.noticiencias.com" />
+    <link rel="dns-prefetch" href="https://www.cdn.noticiencias.com" />
+  </>
+)}
 
 <link rel="sitemap" href={getAsset('/sitemap-index.xml')} />

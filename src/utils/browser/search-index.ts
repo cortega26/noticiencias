@@ -11,7 +11,7 @@ interface SearchIndex {
 }
 
 interface MiniSearchStatic {
-  loadJSON(serialized: string, options: typeof MINI_SEARCH_OPTIONS): SearchIndex;
+  loadJS(serialized: unknown, options: typeof MINI_SEARCH_OPTIONS): SearchIndex;
 }
 
 let index: SearchIndex | null = null;
@@ -42,7 +42,7 @@ async function fetchIndex(): Promise<SearchIndex> {
 
   const miniSearchModule = await import('minisearch');
   const MiniSearch = miniSearchModule.default as unknown as MiniSearchStatic;
-  return MiniSearch.loadJSON(JSON.stringify(artifact.index), MINI_SEARCH_OPTIONS);
+  return MiniSearch.loadJS(artifact.index, MINI_SEARCH_OPTIONS);
 }
 
 /** Loads the index; idempotent and cached across calls. */
