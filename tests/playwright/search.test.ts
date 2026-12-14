@@ -204,7 +204,7 @@ test.describe('header search', () => {
   const [latestQuery, latestResult] = SEARCH_REGRESSION_CASES[1];
 
   async function openHeaderSearch(page: Page) {
-    const trigger = page.locator('[data-search-trigger]');
+    const trigger = page.locator('[data-search-trigger]:visible').first();
     if (await trigger.isVisible()) await trigger.click();
     else await page.keyboard.press('/');
   }
@@ -245,7 +245,7 @@ test.describe('header search', () => {
 
   test('retries a failed index load when reopened', async ({ page }) => {
     await page.route(indexRequest, (route) => route.fulfill({ status: 503 }), { times: 1 });
-    const trigger = page.locator('[data-search-trigger]');
+    const trigger = page.locator('[data-search-trigger]:visible').first();
     const dialog = page.locator(dialogSelector);
     await openHeaderSearch(page);
     await expect(dialog.getByRole('status')).toHaveText('Error al cargar el buscador.');
