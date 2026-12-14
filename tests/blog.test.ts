@@ -154,8 +154,8 @@ describe('getNormalizedPost category/tag normalization (via fetchPosts)', () => 
     ] as never);
     const posts = await fetchPosts();
     expect(posts[0].tags).toEqual([
-      { slug: 'inteligencia-artificial', title: 'Inteligencia Artificial' },
-      { slug: 'salud', title: 'Salud' },
+      { slug: 'inteligencia-artificial', title: 'Inteligencia Artificial', hasPage: false },
+      { slug: 'salud', title: 'Salud', hasPage: false },
     ]);
   });
 
@@ -229,13 +229,16 @@ describe('getStaticPathsBlogCategory', () => {
     const [postsArg, optsArg] = paginate.mock.calls[0];
     expect((postsArg as Array<{ id: string }>).map((post) => post.id)).toEqual(['cat-ciencia.md']);
     expect(optsArg.params).toEqual({ category: 'ciencia' });
-    expect(optsArg.props).toEqual({ category: { slug: 'ciencia', title: 'Ciencia' } });
+    expect(optsArg.props).toMatchObject({ category: { slug: 'ciencia', title: 'Ciencia' } });
+    expect(
+      (optsArg.props as { categoryPosts: Array<{ id: string }> }).categoryPosts.map((p) => p.id)
+    ).toEqual(['cat-ciencia.md']);
     expect(paths).toContainEqual({ params: { category: 'ciencia', page: 1 } });
   });
 });
 
 describe('getStaticPathsBlogTag', () => {
-  it('paginates every tag with its posts and related topics', async () => {
+  it('paginates only tags meeting MIN_TOPIC_HUB_POSTS with their posts and related topics', async () => {
     const { getStaticPathsBlogTag, getCollectionMock } = await loadBlog();
     getCollectionMock.mockResolvedValue([
       entry({ id: 'tag-uno.md', tags: ['Salud', 'Salud', 'Inteligencia Artificial'] }),
@@ -255,12 +258,11 @@ describe('getStaticPathsBlogTag', () => {
 
     const paths = await getStaticPathsBlogTag({ paginate } as never);
 
-    expect(paginate).toHaveBeenCalledTimes(2);
+    expect(paginate).toHaveBeenCalledTimes(1);
     expect(paginate.mock.calls.map(([, opts]) => opts.params)).toEqual([
       { tag: 'salud', blog: 'temas' },
-      { tag: 'inteligencia-artificial', blog: 'temas' },
     ]);
-    expect(paginate.mock.calls.map(([posts]) => posts.length)).toEqual([2, 1]);
+    expect(paginate.mock.calls.map(([posts]) => posts.length)).toEqual([2]);
 
     const [saludPosts, saludOpts] = paginate.mock.calls[0];
     expect((saludPosts as Array<{ id: string }>).map((post) => post.id)).toEqual([
@@ -268,14 +270,11 @@ describe('getStaticPathsBlogTag', () => {
       'tag-uno.md',
     ]);
     expect(saludOpts.props).toMatchObject({
-      tag: { slug: 'salud', title: 'Salud' },
+      tag: { slug: 'salud', title: 'Salud', hasPage: true },
       tagPosts: saludPosts,
       relatedTopics: [],
     });
 
-    expect(paths).toEqual([
-      { params: { tag: 'salud', blog: 'temas', captured: 2 } },
-      { params: { tag: 'inteligencia-artificial', blog: 'temas', captured: 1 } },
-    ]);
+    expect(paths).toEqual([{ params: { tag: 'salud', blog: 'temas', captured: 2 } }]);
   });
 });

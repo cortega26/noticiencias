@@ -8,7 +8,7 @@ import type {
   FormConfig,
   AppConfig,
 } from '~/types/config';
-import merge from 'lodash.merge';
+import { deepMerge as merge } from '../../utils/merge';
 
 // Keep definition of input Config essentially as Partial<AppConfig> or similar
 export interface Config {
@@ -119,7 +119,7 @@ const getUI = (config: Config): UIConfig => {
     theme: 'system',
   };
 
-  return merge({}, _default, config.ui ?? {});
+  return merge({}, _default, (config.ui as Record<string, unknown>) ?? {}) as UIConfig;
 };
 
 const getAnalytics = (config: Config): AnalyticsConfig => {
@@ -140,7 +140,12 @@ const getAnalytics = (config: Config): AnalyticsConfig => {
   const idOverride = process.env.NOTICIENCIAS_GA_ID?.trim();
   const override = idOverride ? { vendors: { googleAnalytics: { id: idOverride } } } : {};
 
-  return merge({}, _default, config.analytics ?? {}, override) as AnalyticsConfig;
+  return merge(
+    {},
+    _default,
+    (config.analytics as Record<string, unknown>) ?? {},
+    override
+  ) as AnalyticsConfig;
 };
 
 const getFormConfig = (config: Config): FormConfig => {

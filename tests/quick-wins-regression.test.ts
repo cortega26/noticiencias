@@ -198,7 +198,7 @@ describe('quick wins regression coverage', () => {
       '/',
       '/blog/',
       '/categorias/ciencia/',
-      '/temas/agujero-negro/',
+      '/temas/coral/',
       '/ciencia/2026-05-15-un-asteroide-de-700-metros-rota-cada-1-88-minutos-desafiando-teorias-astronomicas/',
     ]) {
       const page = load(readDistHtml(route));

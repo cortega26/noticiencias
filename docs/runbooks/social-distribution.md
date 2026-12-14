@@ -6,9 +6,11 @@ Plan 112 closed the reconcile-dispatch gap and wrote this page.
 
 ## How it flows
 
-1. Deploy to GitHub Pages succeeds on `main` → `social-distribution.yml`
-   `publish` job runs `scripts/social/publish.js --execute` (only when
-   `vars.SOCIAL_PUBLISH_ENABLED == 'true'`).
+1. Trigger `social-distribution.yml` via manual `workflow_dispatch` (the
+   automatic `workflow_run` hook is removed while social publishing is dormant;
+   re-enable it when turning on unattended sends). The `publish` job runs
+   `scripts/social/publish.js --execute` only when `mode=publish` and
+   `vars.SOCIAL_PUBLISH_ENABLED == 'true'`.
 2. Publisher reads `/social-manifest.json`, sends once per opted-in
    article/platform (`social: {publish:true}` set at backend stamping),
    polls ACCEPTED states, persists proof, reconciles the `social-state`

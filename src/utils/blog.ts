@@ -12,6 +12,7 @@ import {
 } from './permalinks';
 import { getConfiguredCategoryTaxonomies } from './categorySections';
 import { getRelatedTopics } from './hub';
+import { MIN_TOPIC_HUB_POSTS } from './topics';
 import { getReadingStats } from './reading-stats';
 import { resolveSourcePublisher, resolveSourceTitle } from './source-publisher';
 import { evidenceLabels, publicationChipLabels } from './evidence-labels';
@@ -262,10 +263,28 @@ const load = async function (): Promise<Post[]> {
     normalizedPosts.push(...chunk);
   }
 
+  const tagPostCounts = new Map<string, number>();
+  for (const post of normalizedPosts) {
+    const seenSlugs = new Set<string>();
+    for (const tag of post.tags ?? []) {
+      if (seenSlugs.has(tag.slug)) continue;
+      seenSlugs.add(tag.slug);
+      tagPostCounts.set(tag.slug, (tagPostCounts.get(tag.slug) ?? 0) + 1);
+    }
+  }
+  for (const post of normalizedPosts) {
+    if (!post.tags) continue;
+    post.tags = post.tags.map((tag) => ({
+      ...tag,
+      hasPage: (tagPostCounts.get(tag.slug) ?? 0) >= MIN_TOPIC_HUB_POSTS,
+    }));
+  }
+
   return normalizedPosts.sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf());
 };
 
-let _posts: Array<Post>;
+let _posts: Array<Post> | undefined;
+let _postsPromise: Promise<Array<Post>> | null = null;
 
 /** */
 export const isBlogEnabled = APP_BLOG.isEnabled;
@@ -277,24 +296,33 @@ export const blogPostsPerPage = APP_BLOG?.postsPerPage;
 
 /** */
 export const fetchPosts = async (): Promise<Array<Post>> => {
-  if (!_posts) {
-    _posts = await load();
+  if (_posts) return _posts;
 
-    // B-04 / F-0021: Fail-closed on duplicate permalinks
-    const seen = new Map<string, string>();
-    for (const post of _posts) {
-      const existing = seen.get(post.permalink);
-      if (existing) {
-        throw new Error(
-          `CRITICAL: Duplicate permalink "${post.permalink}" detected between ` +
-            `post "${existing}" and post "${post.id}". Build aborted.`
-        );
-      }
-      seen.set(post.permalink, post.id);
-    }
+  if (!_postsPromise) {
+    _postsPromise = load()
+      .then((loaded) => {
+        // B-04 / F-0021: Fail-closed on duplicate permalinks
+        const seen = new Map<string, string>();
+        for (const post of loaded) {
+          const existing = seen.get(post.permalink);
+          if (existing) {
+            throw new Error(
+              `CRITICAL: Duplicate permalink "${post.permalink}" detected between ` +
+                `post "${existing}" and post "${post.id}". Build aborted.`
+            );
+          }
+          seen.set(post.permalink, post.id);
+        }
+        _posts = loaded;
+        return loaded;
+      })
+      .catch((error) => {
+        _postsPromise = null;
+        throw error;
+      });
   }
 
-  return _posts;
+  return _postsPromise;
 };
 
 /** */
@@ -339,6 +367,7 @@ export const getStaticPathsBlogCategory = async ({ paginate }: { paginate: Pagin
           props: {
             category: categories[categorySlug],
             page: emptyCategoryPage,
+            categoryPosts: [],
           },
         },
       ];
@@ -347,7 +376,7 @@ export const getStaticPathsBlogCategory = async ({ paginate }: { paginate: Pagin
     return paginate(categoryPosts, {
       params: { category: categorySlug },
       pageSize: blogPostsPerPage,
-      props: { category: categories[categorySlug] },
+      props: { category: categories[categorySlug], categoryPosts },
     });
   });
 };
@@ -374,6 +403,7 @@ export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFu
 
   return Array.from(tagsBySlug.entries()).flatMap(([tagSlug, tag]) => {
     const tagPosts = postsByTag.get(tagSlug) ?? [];
+    if (tagPosts.length < MIN_TOPIC_HUB_POSTS) return [];
     // Computed once per tag here so tag pages derive from props instead of
     // re-fetching the collection and re-scanning it per page (plan 013).
     const relatedTopics = getRelatedTopics(posts, tagSlug, 8);

@@ -1,5 +1,15 @@
 # Registro puntual de derechos de imagen
 
+## Hosts científicos con licencia abierta habilitados en el backend (`REMOTE_IMAGE_ALLOWLIST`) — 13 de diciembre de 2026
+
+El descargador automático del backend (`news_collector/logic/workflows/image_handler.py`) bloquea por defecto las imágenes de medios y terceros. Únicamente los cuatro hosts institucionales con política uniforme de dominio público o licencia abierta explícita están incluidos en `REMOTE_IMAGE_ALLOWLIST`, sujetos igualmente a atribución en `image_alt` y revisión editorial:
+
+- `images-assets.nasa.gov` y `photojournal.jpl.nasa.gov` — [NASA Image and Media Usage Guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/): obras del gobierno federal estadounidense generalmente libres de derechos para uso editorial informativo con crédito institucional y sin implicar respaldo.
+- `cdn.eso.org` — [European Southern Observatory Copyright](https://www.eso.org/public/outreach/copyright/): imágenes científicas y de prensa distribuidas por defecto bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) con atribución a ESO.
+- `www.noaa.gov` — [NOAA Image Credits & Public Domain Policy](https://www.noaa.gov/disclaimer): material producido por NOAA (agencia federal de EE. UU.) en dominio público salvo aviso expreso de terceros.
+
+No se habilitan hosts heterogéneos donde conviven licencias restrictivas o usos no comerciales (como medios comerciales, agregadores o repositorios mixtos); esas imágenes siguen bloqueándose y derivándose a brief editorial o generación conceptual.
+
 ## Términos públicos de Anthropic: alcance de la consulta — 1 de noviembre de 2026
 
 El [centro legal de Anthropic](https://www.anthropic.com/legal) distingue los términos para uso individual de Claude Free, Pro y Max de los aplicables a Claude API y Claude for Work; indica que Claude Code queda sujeto a los términos de la modalidad utilizada. En su [centro de transparencia](https://www.anthropic.com/transparency/voluntary-commitments), Anthropic señala que sus términos de consumo y comerciales reconocen al cliente derechos sobre sus outputs. Esto aporta contexto para los lotes de ilustraciones vectoriales documentados más abajo, pero **no identifica la cuenta, modalidad, contrato o términos aplicables cuando se generó cada archivo**. Tampoco acredita exclusividad, derechos de terceros o aprobación visual. Esos extremos continúan pendientes de comprobación antes de considerar cerrada la procedencia de cada lote.

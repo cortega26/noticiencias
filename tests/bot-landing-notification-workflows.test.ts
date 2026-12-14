@@ -21,7 +21,6 @@ function workflowSteps(name: string): Step[] {
 
 describe('bot landing diagnostics', () => {
   it.each([
-    ['generate-metrics', ['land']],
     ['sync-contract-snapshot', ['land']],
     ['image-delivery-quota', ['evaluate', 'commit_mode', 'create_pr']],
   ] as const)('%s reports only failures of earlier automation steps', (workflow, phases) => {

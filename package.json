@@ -45,7 +45,6 @@
     "check:tags": "node scripts/check-tags.js",
     "check:translation-residue": "node scripts/check-translation-residue.js",
     "check:search-budget": "node scripts/check-search-budget.js",
-    "generate:metrics": "node scripts/generate-metrics.js",
     "test:dist": "node scripts/dist-sanity.js",
     "test:visual": "node scripts/visual-smoke.mjs",
     "test:deploy": "node scripts/post-deploy-check.js",

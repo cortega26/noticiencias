@@ -12,7 +12,8 @@ interface Props {
 const { title, href, size = 'sm', class: className = '' } = Astro.props;
 
 const baseStyles =
-  'inline-flex items-center rounded-md border border-border-subtle bg-surface-paper font-medium lowercase text-text-muted transition-colors hover:border-primary hover:text-primary';
+  'inline-flex items-center rounded-md border border-border-subtle bg-surface-paper font-medium lowercase text-text-muted';
+const interactiveStyles = 'transition-colors hover:border-primary hover:text-primary';
 
 const sizes = {
   sm: 'text-xs px-2 py-0.5',
@@ -21,7 +22,7 @@ const sizes = {
 ---
 
 {href ? (
-  <a href={href} class:list={[baseStyles, sizes[size], className]}>
+  <a href={href} class:list={[baseStyles, interactiveStyles, sizes[size], className]}>
     {title}
   </a>
 ) : (

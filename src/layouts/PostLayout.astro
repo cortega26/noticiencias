@@ -7,6 +7,7 @@ import TopicBadge from '~/components/ds/atoms/TopicBadge.astro';
 import InvestigationBadge from '~/components/ds/atoms/InvestigationBadge.astro';
 import ArticleRail from '~/components/ds/molecules/ArticleRail.astro';
 import EvidenceSnapshot from '~/components/ds/molecules/EvidenceSnapshot.astro';
+import SeriesBanner from '~/components/ds/molecules/SeriesBanner.astro';
 import SourceLine from '~/components/ds/molecules/SourceLine.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Breadcrumbs from '~/components/ds/molecules/Breadcrumbs.astro';
@@ -16,16 +17,18 @@ import { getCanonical, getPermalink } from '~/utils/permalinks';
 import { getFormattedDate } from '~/utils/date';
 import { serializeJsonLd } from '~/utils/json-ld';
 import type { RelatedSelection } from '~/utils/related';
+import type { SeriesNavigation } from '~/utils/series';
 import type { MetaData, Post } from '~/types';
 import imageAttributions from '../../data/image-attributions.json';
 
 interface Props {
   post: Post;
   related?: RelatedSelection;
+  seriesNav?: SeriesNavigation;
   url: string | URL;
 }
 
-const { post, related, url } = Astro.props;
+const { post, related, seriesNav, url } = Astro.props;
 const image = (await findImage(post.image)) ?? post.image;
 const imageSrc = typeof post.image === 'string' ? post.image : post.image?.src;
 const imageAlt = post.image_alt ?? '';
@@ -40,13 +43,25 @@ const isNoticienciasAi = post.isNoticienciasAi;
 const institutionalAuthor = post.institutionalAuthor;
 const sourceFallback = post.sourceFallback;
 const evidenceChips = post.evidenceChips;
-const articleTopics = (post.tags ?? []).map((tag) => ({
-  slug: tag.slug,
-  title: tag.title,
-  count: 1,
-}));
+const articleTopics = (post.tags ?? [])
+  .filter((tag) => tag.hasPage !== false)
+  .map((tag) => ({
+    slug: tag.slug,
+    title: tag.title,
+    count: 1,
+  }));
 
 const canonical = String(getCanonical(typeof url === 'string' ? url : url.pathname));
+
+// Resolve Open Graph images once so JSON-LD and Metadata.astro reuse the exact
+// same adapted URLs without running Sharp/asset adaptation twice per article.
+const adaptedImages = await adaptOpenGraphImages(
+  { images: imageSrc ? [{ url: imageSrc }] : [] },
+  Astro.site
+);
+const schemaImages = (adaptedImages.images ?? [])
+  .map((adapted) => adapted.url)
+  .filter((adaptedUrl): adaptedUrl is string => Boolean(adaptedUrl));
 
 const metadata: MetaData = {
   title: post.title,
@@ -54,7 +69,7 @@ const metadata: MetaData = {
   canonical,
   openGraph: {
     type: 'article',
-    images: imageSrc ? [{ url: imageSrc }] : [],
+    images: [...(adaptedImages.images ?? [])],
     'article:published_time': post.publishDate.toISOString(),
     'article:modified_time': (post.updateDate ?? post.publishDate).toISOString(),
     'article:section': post.category?.title,
@@ -73,17 +88,6 @@ const publisherOrg = {
 };
 
 const wordCount = post.wordCount;
-
-// JSON-LD needs absolute image URLs. Reuse the Open Graph adaptation so the
-// structured data and og:image point at the same optimized file; the raw
-// frontmatter value is a `~/assets/...` build alias, not a URL.
-const adaptedImages = await adaptOpenGraphImages(
-  { images: imageSrc ? [{ url: imageSrc }] : [] },
-  Astro.site
-);
-const schemaImages = (adaptedImages.images ?? [])
-  .map((adapted) => adapted.url)
-  .filter((adaptedUrl): adaptedUrl is string => Boolean(adaptedUrl));
 
 const schema = serializeJsonLd({
   '@context': 'https://schema.org',
@@ -280,7 +284,14 @@ const breadcrumbItems = [
 
     <div class="mx-auto mt-10 grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
       <div class="min-w-0">
-        <ArticleRail post={post} variant="inline" sections={['summary']} class="mb-8 lg:hidden" />
+        {post.summary_points && post.summary_points.length > 0 && (
+          <details class="not-prose mb-8 rounded-md border border-border-subtle bg-surface-paper p-4 lg:hidden">
+            <summary class="cursor-pointer font-heading text-sm font-bold uppercase tracking-wider text-primary">
+              Lo esencial ({post.summary_points.length} puntos clave)
+            </summary>
+            <ArticleRail post={post} variant="inline" sections={['summary']} class="mt-3" />
+          </details>
+        )}
 
         <div
           data-analytics-article
@@ -288,6 +299,8 @@ const breadcrumbItems = [
         >
           <slot />
         </div>
+
+        {seriesNav && <SeriesBanner seriesNav={seriesNav} class="mt-10" />}
 
         <ArticleRail post={post} variant="inline" sections={['glossary']} class="mt-10 lg:hidden" />
 
@@ -323,6 +336,30 @@ const breadcrumbItems = [
         />
 
         {related && <RelatedReading selection={related} />}
+
+        <aside
+          aria-label="Seguir Noticiencias"
+          class="not-prose mt-10 rounded-md border border-border-subtle bg-surface-paper p-5 sm:p-6"
+        >
+          <h2 class="font-heading text-base font-bold text-text-body">
+            Sigue Noticiencias sin algoritmos
+          </h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-text-muted">
+            Publicamos ciencia en español claro con fuentes primarias y límites a la vista. Recibe
+            las nuevas piezas en tu lector RSS o explora nuestras series temáticas.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-4 text-sm font-semibold">
+            <a href="/rss.xml" class="text-primary underline underline-offset-4 hover:no-underline">
+              Seguir por RSS
+            </a>
+            <a
+              href={getPermalink('/series/')}
+              class="text-primary underline underline-offset-4 hover:no-underline"
+            >
+              Explorar series
+            </a>
+          </div>
+        </aside>
       </div>
 
       {/*

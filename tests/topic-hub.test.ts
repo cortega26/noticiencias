@@ -34,11 +34,11 @@ describe('topic hubs (P2-06)', () => {
     expect(header.find('nav[aria-label="Áreas del tema"] a').length).toBeGreaterThan(0);
   });
 
-  it('keeps singleton tags as simple listings without inventing a description', () => {
-    const page = load(readDistHtml('/temas/agujero-negro/'));
-    const header = page('h1').closest('header');
+  it('omits singleton tag pages and feeds below MIN_TOPIC_HUB_POSTS', () => {
+    const singletonHtml = path.join(distDir, 'temas', 'agujero-negro', 'index.html');
+    const singletonFeed = path.join(distDir, 'temas', 'agujero-negro', 'rss.xml');
 
-    expect(header.text()).toContain('1 historia publicada sobre este hilo');
-    expect(header.text()).not.toContain('Actualizada el');
+    expect(fs.existsSync(singletonHtml)).toBe(false);
+    expect(fs.existsSync(singletonFeed)).toBe(false);
   });
 });

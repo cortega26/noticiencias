@@ -54,8 +54,6 @@ jobs:
             const body = [
               `**${stale} de ${total} artículos (${pct}%)** no se han actualizado en más de 180 días.`,
               '',
-              'Revisa el dashboard para más detalles: https://noticiencias.com/admin/dashboard',
-              '',
               'Ejecuta `node scripts/check-content-staleness.js` localmente para ver la lista completa.',
             ].join('\n');
 
