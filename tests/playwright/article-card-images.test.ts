@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { getImageDeliveryMode } from '../../src/utils/image-delivery-mode.js';
+
+const isR2Mode = getImageDeliveryMode() === 'r2';
 
 for (const [width, scale, slot] of [
   [375, 2, 96],
@@ -26,7 +29,14 @@ for (const [width, scale, slot] of [
           .map((candidate) => candidate.trim().split(/\s+/))
           .find(([url]) => new URL(url, document.baseURI).href === img.currentSrc)?.[1];
       });
-      expect(selectedWidth).toBe(scale === 3 ? '640w' : '320w');
+      const expectedWidth = isR2Mode
+        ? scale === 3
+          ? '900w'
+          : '400w'
+        : scale === 3
+          ? '640w'
+          : '320w';
+      expect(selectedWidth).toBe(expectedWidth);
     });
   });
 }
