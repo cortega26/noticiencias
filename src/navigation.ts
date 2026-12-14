@@ -32,6 +32,7 @@ const primaryHeaderLinks = primarySections.map((section) =>
 export const headerData = {
   links: [
     ...primaryHeaderLinks,
+    { text: 'Series', href: getPermalink('/series/') },
     ...(overflowSections.length
       ? [
           {
@@ -39,7 +40,6 @@ export const headerData = {
             ariaLabel: 'Más secciones',
             links: [
               ...overflowSections.map(categoryLink),
-              { text: 'Series', href: getPermalink('/series/') },
               {
                 text: 'Detector de hype',
                 href: getPermalink('/recursos/detector-de-hype/'),
@@ -49,7 +49,7 @@ export const headerData = {
         ]
       : []),
   ],
-  actions: [{ text: 'Buscar', href: '/buscar/', icon: 'tabler:search' }],
+  actions: [],
 };
 
 export const footerData = {

@@ -3,28 +3,27 @@ main = "src/index.ts"
 compatibility_date = "2026-06-01"
 workers_dev = false
 
-# Account ID is passed via CLOUDFLARE_ACCOUNT_ID env var in CI.
-# For local dev, set it in a .dev.vars file or pass via --account-id.
-
-# Route pattern: the whole zone. Needed because article permalinks have
-# no fixed prefix (see docs/adr/0008-markdown-for-agents.md) — some
-# resolve to bare root-level slugs, so /api/*-only routing can't reach
-# every article for Accept: text/markdown negotiation. The fetch handler
-# still passes through unchanged to GitHub Pages for every request that
-# isn't /api/* or an explicit Markdown-negotiation match.
-routes = [
-  { pattern = "noticiencias.com/*", zone_name = "noticiencias.com" }
-]
-
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+# Account ID is passed via CLOUDFLARE_ACCOUNT_ID env var in CI.
+# For local dev, set it in a .dev.vars file or pass via --account-id.
 
 # ---------------------------------------------------------------------------
 # Production environment
 # ---------------------------------------------------------------------------
 [env.production]
 vars = { ENVIRONMENT = "production" }
+# Route pattern: the whole zone. Needed because article permalinks have
+# no fixed prefix (see docs/adr/0008-markdown-for-agents.md) — some
+# resolve to bare root-level slugs, so /api/*-only routing can't reach
+# every article for Accept: text/markdown negotiation. Kept strictly inside
+# [env.production] so an unflagged `wrangler deploy` cannot overwrite the
+# live zone without ENVIRONMENT="production" and KV/R2 bindings.
+routes = [
+  { pattern = "noticiencias.com/*", zone_name = "noticiencias.com" }
+]
 
 # R2 bucket for storing form submissions (optional — create the bucket first)
 [[env.production.r2_buckets]]

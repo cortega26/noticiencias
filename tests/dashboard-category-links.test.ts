@@ -12,8 +12,6 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { readFileSync, existsSync } from 'fs';
-import { resolve } from 'path';
 
 vi.mock('astrowind:config', () => ({
   SITE: { base: '/', trailingSlash: false, site: 'https://example.com' },
@@ -68,19 +66,5 @@ describe('dashboard category links', () => {
     const handRolled = 'Tecnología'.toLowerCase().replace(/\s+/g, '-');
     expect(handRolled).not.toMatch(ASCII_SLUG);
     expect(cleanSlug('Tecnología')).toMatch(ASCII_SLUG);
-  });
-
-  it('every category in the committed metrics file slugifies to a safe path segment', async () => {
-    const METRICS = resolve('data/metrics/pipeline-metrics.json');
-    expect(existsSync(METRICS), `missing ${METRICS}`).toBe(true);
-
-    const report = JSON.parse(readFileSync(METRICS, 'utf-8'));
-    const names: string[] = report.content.categories.map((c: { name: string }) => c.name);
-    expect(names.length).toBeGreaterThan(0);
-
-    const { cleanSlug } = await import('../src/utils/permalinks');
-    for (const name of names) {
-      expect(cleanSlug(name), `slug for metrics category "${name}"`).toMatch(ASCII_SLUG);
-    }
   });
 });

@@ -53,6 +53,16 @@ sources:
     doi: 10.64898/2026.11.08.759712
 requires_uncertainty_note: true
 uncertainty_note: Se trata de un estudio preliminar en ratones publicado como preprint, por lo que aún no ha sido revisado por pares ni probado en personas.
+evidence_subject_type: animals
+evidence_detail: Ratones con obesidad inducida por dieta evaluados durante 21 días tras cribado en células humanas cultivadas; sin pruebas en personas.
+publication_status: preprint
+institution: Neurocrine Biosciences
+known_points:
+  - Una dosis única con vectores AAV basados en exendina-4 redujo hasta un 22,6 % el peso en ratones obesos durante 21 días.
+  - La eficacia in vivo dependió de la estabilidad de la secuencia del péptido y coincidió con el orden observado en cultivos celulares.
+open_questions:
+  - Duración real del efecto más allá de tres semanas y seguridad a largo plazo en mamíferos mayores y personas.
+  - Cómo regular o detener la producción continua del péptido si aparecen efectos adversos.
 social:
   publish: true
   id: 384debdc5e61b07bd5e42e3612d44a6c8c5615cf2bc69abbb448a15b3c1d9bd4

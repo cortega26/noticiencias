@@ -61,8 +61,20 @@ sources:
     url: https://biorxiv.org/content/10.64898/2026.11.05.764518v1?rss=1
     publisher: bioRxiv
     date: '2026-11-06'
+    role: primary
+    doi: 10.64898/2026.11.05.764518
 requires_uncertainty_note: true
 uncertainty_note: El hallazgo proviene de un preprint sin revisión por pares en ratones y una cohorte humana pequeña y transversal; no demuestra causalidad en humanos ni valida intervenciones.
+evidence_subject_type: mixed
+evidence_detail: Experimentos principales en ratones modelo de Alzheimer (APP NL-F) complementados con correlación transversal en dos cohortes humanas pequeñas.
+publication_status: preprint
+institution: CNIC y Universidad Complutense de Madrid
+known_points:
+  - En ratones modelo de Alzheimer, eliminar el receptor AhR en la microglía redujo la carga amiloide y mejoró la fagocitosis con mayor efecto en hembras.
+  - En dos cohortes humanas pequeñas, la actividad AhR sérica correlacionó con positividad amiloide cerebral.
+open_questions:
+  - Si esta vía explica causalmente diferencias por sexo en la enfermedad de Alzheimer en personas.
+  - Si modular la microbiota o el receptor AhR resulta seguro o eficaz como intervención clínica.
 social:
   publish: true
   id: ba4e69293f171d2d7256258f6308df280e92997fb63a8f8177c36df5156c29c5

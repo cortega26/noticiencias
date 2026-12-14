@@ -9,6 +9,7 @@ describe('fact-check editorial verdicts', () => {
     ['unsupported', 'Sin respaldo en las fuentes', 'warning', 'tabler:alert-triangle'],
     ['debunked', 'Contradicho por las fuentes', 'error', 'tabler:x'],
     ['contradicted', 'Contradicho por las fuentes', 'error', 'tabler:x'],
+    ['uncertain', 'Incierto / Abierto', 'info', 'tabler:help-circle'],
     ['unverified', 'Sin verificar', 'info', 'tabler:info-circle'],
     ['future_status', 'Sin verificar', 'info', 'tabler:info-circle'],
   ])('renders %s as %s', (status, label, variant, icon) => {

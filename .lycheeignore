@@ -7,6 +7,7 @@
 
 # Rate-limits or blocks runner IPs (429/403) although the pages are public.
 scientificamerican\.com
+sciencenews\.org
 techxplore\.com
 nasa\.gov
 security\.googleblog\.com

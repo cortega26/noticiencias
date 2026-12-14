@@ -57,6 +57,17 @@ sources:
     role: primary
 requires_uncertainty_note: true
 uncertainty_note: El episodio sigue activo y aún no se puede calcular cuánto carbono adicional se acumulará ni qué porcentaje logrará ser reabsorbido por la vegetación.
+evidence_subject_type: observational
+evidence_detail: Mediciones satelitales en curso (OCO-2, GOSAT, GRACE-FO y Sentinel-5P TROPOMI) sobre ecosistemas tropicales durante El Niño 2026.
+institution: NASA JPL / Caltech
+known_points:
+  - El CO2 atmosférico creció casi al doble del promedio de la última década en septiembre y octubre de 2026.
+  - Sensores orbitales confirmaron sequía tropical, caída de fotosíntesis y columnas de monóxido de carbono por incendios en Indonesia.
+open_questions:
+  - Cuánto carbono adicional se acumulará al concluir el episodio de El Niño 2026-2027.
+  - Qué fracción del exceso emitido logrará ser reabsorbida por la vegetación cuando vuelvan las lluvias.
+featured: true
+featured_rank: 1
 social:
   publish: true
   id: 0e9b1fea2ef12c72a6ae9976aeddc4ec993d292626a2c581fe9a72167e4a57b7

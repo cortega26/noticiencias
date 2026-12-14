@@ -3,6 +3,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { fetchPosts } from '~/utils/blog';
 import type { Post } from '~/types';
 import { buildFeed } from '~/utils/rss';
+import { MIN_TOPIC_HUB_POSTS } from '~/utils/topics';
 
 interface TagFeedProps {
   [key: string]: unknown;
@@ -28,7 +29,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
     }
   }
 
-  return [...postsByTag].map(([slug, props]) => ({ params: { tag: slug }, props }));
+  return [...postsByTag]
+    .filter(([, props]) => props.tagged.length >= MIN_TOPIC_HUB_POSTS)
+    .map(([slug, props]) => ({ params: { tag: slug }, props }));
 };
 
 export const GET: APIRoute<TagFeedProps> = async (context) => {

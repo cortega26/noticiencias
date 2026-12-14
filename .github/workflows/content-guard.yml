@@ -58,8 +58,9 @@ jobs:
         # peer-dependency audit. Investigate separately with --omit=dev --all.
         run: npm ls --omit=dev
 
-      - name: 🔍 Frontmatter & Type Validation
-        run: npm run validate:content
+      - name: 🔍 Astro Sync & Type Validation
+        # `npm run lint` above already executed `npm run check:content`.
+        run: npx astro sync && npm run typecheck
 
       - name: Checkout back-end schema (sparse)
         id: backend_checkout

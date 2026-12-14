@@ -33,8 +33,7 @@ async function eventNames(page: Page): Promise<string[]> {
   return page.evaluate(() => window.__gaEvents.map((event) => event.name));
 }
 
-const ARTICLE =
-  '/arqueologia/2026-09-20-el-plomo-en-la-tinta-lee-los-rollos-del-vesubio-sin-abrirlos/';
+const ARTICLE = '/ciencia/2026-08-27-los-corales-de-galapagos-ocultan-un-secreto-de-el-nino/';
 
 test('article view and read depth fire on an article page', async ({ page }) => {
   await page.addInitScript(captureDataLayer);
@@ -104,7 +103,7 @@ test('category and share clicks are attributed on an article', async ({ page }) 
 
   const events = await page.evaluate(() => window.__gaEvents);
   const category = events.find((event) => event.name === 'category_click');
-  expect(category?.params).toMatchObject({ category_slug: 'arqueologia' });
+  expect(category?.params).toMatchObject({ category_slug: 'ciencia' });
 
   const share = events.find((event) => event.name === 'share_click');
   expect(share?.params).toMatchObject({ network: 'twitter', article_path: ARTICLE });

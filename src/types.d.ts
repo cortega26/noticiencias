@@ -111,6 +111,7 @@ export interface Post {
 export interface Taxonomy {
   slug: string;
   title: string;
+  hasPage?: boolean;
 }
 
 export interface MetaData {

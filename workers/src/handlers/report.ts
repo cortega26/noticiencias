@@ -77,8 +77,30 @@ export async function handleReport(request: Request, env: Env): Promise<Response
     return errorResponse(`Datos inválidos: ${validation.errors.join('; ')}`, 422);
   }
 
+  const data = body as Record<string, unknown>;
   let idempotencyKey: string | undefined;
   if (env.RATE_LIMIT_KV) {
+    // Check idempotency BEFORE spending a rate-limit KV write so benign
+    // double-submits/retries return the original receipt without burning
+    // free-tier KV writes or tripping the 5/min limiter.
+    const canonicalPayload = JSON.stringify({
+      problem_type: data.problem_type ?? null,
+      article_url: data.article_url || null,
+      description: data.description || null,
+      content_snippet: data.content_snippet || null,
+      evidence_url: data.evidence_url || null,
+      tech_browser: data.tech_browser || null,
+      tech_os: data.tech_os || null,
+      reporter_email: data.reporter_email || null,
+    });
+    idempotencyKey = `idempotency:${await sha256Hex(canonicalPayload)}`;
+    try {
+      const existingId = await env.RATE_LIMIT_KV.get(idempotencyKey);
+      if (existingId) return reportReceipt(existingId);
+    } catch {
+      return reportUnavailable('idempotency_read');
+    }
+
     try {
       const rateLimit = await checkRateLimit(env.RATE_LIMIT_KV, clientIp);
       if (!rateLimit.allowed) {
@@ -87,17 +109,8 @@ export async function handleReport(request: Request, env: Env): Promise<Response
     } catch {
       return reportUnavailable('rate_limit');
     }
-
-    idempotencyKey = `idempotency:${await sha256Hex(bodyText)}`;
-    try {
-      const existingId = await env.RATE_LIMIT_KV.get(idempotencyKey);
-      if (existingId) return reportReceipt(existingId);
-    } catch {
-      return reportUnavailable('idempotency_read');
-    }
   }
 
-  const data = body as Record<string, unknown>;
   const timestamp = new Date().toISOString();
 
   const record = {

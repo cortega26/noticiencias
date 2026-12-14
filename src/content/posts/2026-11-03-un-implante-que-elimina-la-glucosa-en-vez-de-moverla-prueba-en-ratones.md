@@ -61,10 +61,22 @@ sources:
     publisher: Science News
   - title: Wireless electrocatalytic closed-loop system for drug-free management of diabesity
     url: https://pubmed.ncbi.nlm.nih.gov/42912137/
-    publisher: Science, doi 10.1126/science.ady8560
+    publisher: Science
     date: '2026-10-22'
+    role: primary
+    doi: 10.1126/science.ady8560
 requires_uncertainty_note: true
 uncertainty_note: El hallazgo es solo en ratones; no se sabe si los riñones humanos pueden excretar gluconato lo bastante rápido ni si el dispositivo escala a la carga glucémica humana.
+evidence_subject_type: animals
+evidence_detail: Estudio en ratones con diabetes tipo 2 y obesidad (8 animales en el ensayo automatizado de dos semanas); aún sin pruebas en animales grandes ni en personas.
+publication_status: peer_reviewed
+institution: ETH Zúrich
+known_points:
+  - El implante electroquímico normalizó la glucosa en sangre en 60 a 90 minutos y redujo hasta un 10 % el peso en ratones tratados tras seis semanas.
+  - El catalizador mantuvo su actividad hasta tres meses bajo la piel de los ratones.
+open_questions:
+  - Si los riñones humanos pueden eliminar la carga de gluconato sin alterar el equilibrio ácido-base ni electrolitos.
+  - Tamaño necesario, durabilidad del dispositivo completo y rendimiento en animales grandes y humanos.
 social:
   publish: true
   id: 8e4a42deca53dba53a3c73c96620ae60b8557499a4aff1be72b564200627b3d9

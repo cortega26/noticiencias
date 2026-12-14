@@ -172,7 +172,11 @@ const cardEvidenceChips =
       {showTags && post.tags && post.tags.length > 0 && (
         <div class="mt-4 flex flex-wrap gap-2">
           {post.tags.slice(0, 3).map((tag) => (
-            <TagPill title={tag.title} href={getPermalink(tag.slug, 'tag')} size="sm" />
+            <TagPill
+              title={tag.title}
+              href={tag.hasPage === false ? undefined : getPermalink(tag.slug, 'tag')}
+              size="sm"
+            />
           ))}
         </div>
       )}

@@ -56,6 +56,16 @@ sources:
     doi: 10.64898/2026.11.12.766166
 requires_uncertainty_note: true
 uncertainty_note: El hallazgo proviene de un preprint preliminar no revisado por pares y se probó solo en células cultivadas con una proteína viral aislada, sin ensayos en animales ni en personas.
+evidence_subject_type: in_vitro
+evidence_detail: Cribado computacional y cultivos de células endoteliales humanas (HMEC-1) frente a proteína NS1 aislada, sin virus completo ni pruebas en animales o personas.
+publication_status: preprint
+institution: Universidad Mahidol (Tailandia)
+known_points:
+  - El astragalósido II mantuvo la resistencia eléctrica de células endoteliales humanas expuestas a la proteína NS1 sin toxicidad observada en el rango evaluado.
+  - El compuesto no bloqueó de forma sustancial la entrada de NS1 en las células, apuntando a un mecanismo alternativo.
+open_questions:
+  - Cuál es el mecanismo exacto mediante el cual el compuesto protege la barrera endotelial.
+  - Si el efecto se mantiene ante una infección con el virus completo del dengue, en modelos animales y en ensayos clínicos.
 social:
   publish: true
   id: 7fc645aa86a28a0368b045d3b41300867cd8e3e6a8aeac7a6117c00f431a53df
