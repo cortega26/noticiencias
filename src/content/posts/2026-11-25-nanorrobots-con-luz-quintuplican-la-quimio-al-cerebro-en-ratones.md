@@ -50,6 +50,18 @@ sources:
     role: primary
 requires_uncertainty_note: true
 uncertainty_note: El estudio se realizó exclusivamente en ratones y aún debe probarse si la luz puede atravesar el cráneo humano y si el método es seguro a largo plazo.
+evidence_subject_type: animals
+evidence_detail: Ensayos preclínicos exclusivamente en ratones con glioblastoma; sin pruebas en personas ni datos de seguridad a largo plazo.
+publication_status: peer_reviewed
+institution: Instituto de Tecnología de California (Caltech)
+known_points:
+  - Los nanorrobots activados por luz infrarroja cercana entregaron cerca de cinco veces más doxorrubicina al cerebro en ratones con glioblastoma.
+  - El cruce ocurrió sin daños detectables en la barrera hematoencefálica en el modelo animal.
+open_questions:
+  - Si la luz infrarroja cercana puede atravesar eficazmente el cráneo humano, mucho más grueso que el de un ratón.
+  - Seguridad a largo plazo y efecto de la acumulación de cápsulas en el hígado y el bazo.
+featured: true
+featured_rank: 3
 social:
   publish: true
   id: b5b7196f9fe278e44cd379dfa89d2c77dc57ca01ea3517cf5a2cecc3efe1fbde

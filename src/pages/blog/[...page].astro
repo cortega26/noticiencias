@@ -10,14 +10,15 @@ import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const allPosts = await fetchPosts();
+  const topics = getTopicFrequency(allPosts, 10);
 
   return paginate(allPosts, {
     pageSize: blogPostsPerPage,
+    props: { topics },
   });
 }) satisfies GetStaticPaths;
 
-const { page } = Astro.props;
-const topics = getTopicFrequency(page.data, 10);
+const { page, topics } = Astro.props;
 const metadata = {
   title:
     page.currentPage > 1

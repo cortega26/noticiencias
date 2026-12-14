@@ -9,9 +9,13 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
 export const getStaticPaths = getStaticPathsBlogCategory satisfies GetStaticPaths;
 
-const { page, category } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+const {
+  page,
+  category,
+  categoryPosts = [],
+} = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
 const configuredCategory = configuredCategorySections.find((item) => item.slug === category?.slug);
-const topics = getTopicFrequency(page.data, 8);
+const topics = getTopicFrequency(categoryPosts.length ? categoryPosts : page.data, 8);
 
 const baseDesc =
   configuredCategory?.description ||

@@ -29,6 +29,7 @@ export function buildFeed(context: { site?: URL }, { title, description, posts }
     description,
     site: context.site ?? SITE.site,
     items,
+    stylesheet: '/rss.xsl',
     customData: `<language>es-es</language><copyright>Copyright ${new Date().getFullYear()} Noticiencias</copyright>`,
   });
 }

@@ -21,13 +21,13 @@ interface MenuEntry {
 }
 
 describe('navigation data', () => {
-  it('keeps the primary header at six content entries', () => {
+  it('keeps the primary header at six content entries with Series promoted', () => {
     expect(headerData.links.map((link) => link.text)).toEqual([
       'Ciencia',
       'Astronomía',
       'Salud',
       'Tecnología',
-      'Editorial',
+      'Series',
       'Más',
     ]);
   });
@@ -50,12 +50,12 @@ describe('navigation data', () => {
     expect(topLevelTexts).not.toContain('Biología');
   });
 
-  it('keeps Arqueología and Series under the overflow menu', () => {
+  it('keeps Editorial, Arqueología and Detector de hype under the overflow menu', () => {
     const overflow = headerData.links.find((link) => link.text === 'Más') as MenuEntry;
 
     expect(overflow.links?.map((link) => link.text)).toEqual([
+      'Editorial',
       'Arqueología',
-      'Series',
       'Detector de hype',
     ]);
     expect(overflow.links?.map((link) => link.href)).not.toContain(
@@ -66,10 +66,8 @@ describe('navigation data', () => {
     );
   });
 
-  it('always exposes a Buscar action', () => {
-    expect(headerData.actions).toEqual([
-      { text: 'Buscar', href: '/buscar/', icon: 'tabler:search' },
-    ]);
+  it('does not duplicate the HeaderSearch trigger with a separate Buscar action button', () => {
+    expect(headerData.actions).toEqual([]);
   });
 
   it('lists every configured category section in the footer', () => {

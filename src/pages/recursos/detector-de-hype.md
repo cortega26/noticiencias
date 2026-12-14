@@ -81,7 +81,7 @@ Por eso intentamos deshacer el camino en lugar de alargarlo:
 - **Volvemos hacia la fuente original.** Buscamos el estudio o el informe que hay detrás de la nota y lo enlazamos al final del artículo, con su DOI cuando lo tiene.
 - **Decimos en qué punto está la evidencia.** Cada artículo lleva una valoración en lenguaje llano: un resultado sólido, algo preliminar o una hipótesis todavía en discusión.
 - **Avisamos de lo que aún no se sabe.** Si el hallazgo es provisional o hay resultados que se contradicen, lo marcamos con una nota de incertidumbre.
-- **Quitamos los adjetivos de más.** Antes de publicar, el borrador pasa por varios controles automáticos —puntuación editorial, legibilidad y políticas de contenido— y luego una persona lo revisa y lo aprueba. Lo que no llega al listón se corrige o se descarta.
+- **Quitamos los adjetivos de más.** Antes de publicar, el borrador pasa por controles automáticos —puntuación editorial, legibilidad, respaldo contra la fuente y políticas de contenido— y una decisión editorial humana antes de su publicación. Cuando existe una revisión humana independiente de afirmaciones, se acredita explícitamente en la ficha. Lo que no llega al listón se corrige o se descarta.
 
 Todo esto queda a la vista en el recuadro «Fuentes y límites» que acompaña a cada artículo. El detalle completo está en nuestra [metodología](/metodologia/).
 

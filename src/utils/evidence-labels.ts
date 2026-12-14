@@ -53,6 +53,8 @@ export function getFactCheckVerdict(status: string): {
     case 'debunked':
     case 'contradicted':
       return { label: 'Contradicho por las fuentes', variant: 'error', icon: 'tabler:x' };
+    case 'uncertain':
+      return { label: 'Incierto / Abierto', variant: 'info', icon: 'tabler:help-circle' };
     default:
       return { label: 'Sin verificar', variant: 'info', icon: 'tabler:info-circle' };
   }

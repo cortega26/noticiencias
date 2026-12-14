@@ -22,6 +22,35 @@ function byOldest(a: Post, b: Post): number {
   return a.publishDate.valueOf() - b.publishDate.valueOf();
 }
 
+export interface SeriesNavigation {
+  name: string;
+  slug: string;
+  part: number;
+  total: number;
+  prev?: Pick<Post, 'title' | 'permalink'>;
+  next?: Pick<Post, 'title' | 'permalink'>;
+}
+
+export function buildSeriesNavMap(posts: Post[]): Map<string, SeriesNavigation> {
+  const navById = new Map<string, SeriesNavigation>();
+  for (const dossier of buildSeriesDossiers(posts)) {
+    const total = dossier.posts.length;
+    dossier.posts.forEach((post, index) => {
+      const prevPost = index > 0 ? dossier.posts[index - 1] : undefined;
+      const nextPost = index < total - 1 ? dossier.posts[index + 1] : undefined;
+      navById.set(post.id, {
+        name: dossier.name,
+        slug: dossier.slug,
+        part: index + 1,
+        total,
+        prev: prevPost ? { title: prevPost.title, permalink: prevPost.permalink } : undefined,
+        next: nextPost ? { title: nextPost.title, permalink: nextPost.permalink } : undefined,
+      });
+    });
+  }
+  return navById;
+}
+
 export function buildSeriesDossiers(posts: Post[]): SeriesDossier[] {
   const grouped = new Map<string, Post[]>();
 

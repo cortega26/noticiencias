@@ -112,7 +112,7 @@ export const configuredCategorySections: CategorySection[] = [
     title: 'Editorial',
     description: 'Piezas propias de Noticiencias sobre criterio, enfoque y contexto.',
     icon: 'tabler:news',
-    navGroup: 'primary',
+    navGroup: 'mas',
 
     color:
       'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700',

@@ -10,7 +10,7 @@ const { part } = Astro.props;
   <button
     type="button"
     data-search-trigger
-    class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-3 inline-flex items-center"
+    class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 lg:px-3 inline-flex items-center gap-1.5"
     aria-label="Buscar en el archivo (pulsa /)"
     title="Buscar (⌘K / Ctrl+K)"
   >
@@ -29,6 +29,7 @@ const { part } = Astro.props;
         d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"
       ></path>
     </svg>
+    <span class="hidden lg:inline font-medium">Buscar</span>
   </button>
 ) : (
   <dialog
@@ -262,12 +263,12 @@ const { part } = Astro.props;
 
   const initDialog = (): void => {
     const refs = getRefs();
-    if (!refs || refs.trigger.dataset.searchBound === 'true') return;
-    refs.trigger.dataset.searchBound = 'true';
+    if (!refs || refs.dialog.dataset.searchBound === 'true') return;
+    refs.dialog.dataset.searchBound = 'true';
 
     const { dialog, form, input, resultsList, status, allLink } = refs;
     let opening = 0;
-    refs.trigger.addEventListener('click', async () => {
+    const openSearchDialog = async () => {
       if (dialog.open) return;
       const currentOpening = ++opening;
       const isCurrent = () => dialog.isConnected && dialog.open && opening === currentOpening;
@@ -289,6 +290,12 @@ const { part } = Astro.props;
         }
       }
       if (isCurrent()) renderQuery(refs);
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-search-trigger]').forEach((btn) => {
+      if (btn.dataset.searchBound === 'true') return;
+      btn.dataset.searchBound = 'true';
+      btn.addEventListener('click', openSearchDialog);
     });
 
     refs.close.addEventListener('click', () => dialog.close());

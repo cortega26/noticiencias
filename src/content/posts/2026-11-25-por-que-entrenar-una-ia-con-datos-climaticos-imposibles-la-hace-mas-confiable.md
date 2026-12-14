@@ -57,6 +57,18 @@ sources:
     role: secondary
 requires_uncertainty_note: true
 uncertainty_note: Aún queda por comprobar si estas sacudidas extremas logran capturar todas las sutilezas de los puntos de inflexión climáticos reales.
+evidence_subject_type: computational
+evidence_detail: Validado con un modelo climático rápido como proxy; aún pendiente de prueba con un modelo completo del sistema terrestre (ESM).
+publication_status: peer_reviewed
+institution: MIT, ETH Zúrich e Imperial College London
+known_points:
+  - Entrenar emuladores climáticos con escenarios sintéticos extremos permitió superar en precisión al método clásico usando una sola ejecución del modelo físico.
+  - El emulador capturó políticas locales selectivas de contaminantes donde los métodos convencionales fallaban.
+open_questions:
+  - Si la técnica mantiene su ventaja al entrenarse con salidas de un modelo completo del sistema terrestre.
+  - Si los escenarios sintéticos extremos capturan puntos de inflexión climáticos reales no lineales.
+featured: true
+featured_rank: 2
 social:
   publish: true
   id: 38e39d623fe46510d2feda8d632e4d64f49399acd155424bcbcaa15ec2adbc6a

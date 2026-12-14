@@ -80,14 +80,15 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
       <a class="flex items-center" href={getHomePermalink()}>
         <Logo />
       </a>
-      <div class="flex items-center lg:hidden">
+      <div class="flex items-center gap-1 lg:hidden">
+        <HeaderSearch part="trigger" />
         <ToggleMenu />
       </div>
     </div>
     <nav
       id="main-navigation"
       class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
-      aria-label="Main navigation"
+      aria-label="Navegación principal"
     >
       <ul class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center">
         {links.map(({ text, href, links }) => (
@@ -152,7 +153,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
           {showRssFeed && (
             <a
               class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-3 inline-flex items-center"
-              aria-label="RSS Feed"
+              aria-label="Fuente RSS"
               href={getAsset('/rss.xml')}
             >
               <Icon name="tabler:rss" class="w-5 h-5" />

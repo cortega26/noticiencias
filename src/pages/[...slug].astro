@@ -1,24 +1,31 @@
 ---
 import { fetchPosts } from '~/utils/blog';
 import { rankAllRelatedPosts, type RelatedSelection } from '~/utils/related';
+import { buildSeriesNavMap, type SeriesNavigation } from '~/utils/series';
 import PostLayout from '~/layouts/PostLayout.astro';
 import type { Post } from '~/types';
 
 export async function getStaticPaths() {
   const posts = await fetchPosts();
   const relatedById = rankAllRelatedPosts(posts, 4);
+  const seriesNavById = buildSeriesNavMap(posts);
   return posts.map((post) => ({
     params: { slug: post.permalink?.replace(/^\/|\/$/g, '') },
-    props: { post, related: relatedById.get(post.id) },
+    props: {
+      post,
+      related: relatedById.get(post.id),
+      seriesNav: seriesNavById.get(post.id),
+    },
   }));
 }
 
 interface Props {
   post: Post;
   related?: RelatedSelection;
+  seriesNav?: SeriesNavigation;
 }
 
-const { post, related } = Astro.props;
+const { post, related, seriesNav } = Astro.props;
 // Plan 017 step 3: permalink is always resolved in getNormalizedPost and
 // duplicates abort the build fail-closed in fetchPosts — no route fallback.
 const url = post.permalink;
@@ -30,6 +37,6 @@ if (!Content) {
 }
 ---
 
-<PostLayout post={post} url={url} related={related}>
+<PostLayout post={post} url={url} related={related} seriesNav={seriesNav}>
   <Content />
 </PostLayout>

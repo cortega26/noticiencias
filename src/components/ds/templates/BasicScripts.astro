@@ -86,9 +86,14 @@
             break;
           case 'copy': {
             const raw = elem.getAttribute('data-aw-url') || window.location.href;
+            const statusEl = elem.parentElement?.querySelector('[data-aw-copy-status]');
             const done = () => {
               elem.setAttribute('title', '¡Enlace copiado!');
-              window.setTimeout(() => elem.setAttribute('title', 'Copiar enlace'), 2000);
+              if (statusEl) statusEl.classList.remove('hidden');
+              window.setTimeout(() => {
+                elem.setAttribute('title', 'Copiar enlace');
+                if (statusEl) statusEl.classList.add('hidden');
+              }, 2000);
             };
             if (navigator.clipboard?.writeText) {
               navigator.clipboard

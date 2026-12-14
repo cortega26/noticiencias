@@ -13,8 +13,10 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
 <div class={className}>
   <span class="align-super font-bold text-slate-500 dark:text-slate-400">Compartir:</span>
   <button
+    type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
-    title="Compartir en Twitter"
+    title="Compartir en X"
+    aria-label="Compartir en X"
     data-aw-social-share="twitter"
     data-aw-url={url}
     data-aw-text={text}
@@ -25,8 +27,10 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
     />
   </button>
   <button
+    type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
     title="Compartir en Facebook"
+    aria-label="Compartir en Facebook"
     data-aw-social-share="facebook"
     data-aw-url={url}
   >
@@ -36,8 +40,10 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
     />
   </button>
   <button
+    type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
-    title="Linkedin Share"
+    title="Compartir en LinkedIn"
+    aria-label="Compartir en LinkedIn"
     data-aw-social-share="linkedin"
     data-aw-url={url}
     data-aw-text={text}
@@ -48,8 +54,10 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
     />
   </button>
   <button
+    type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
-    title="Whatsapp Share"
+    title="Compartir en WhatsApp"
+    aria-label="Compartir en WhatsApp"
     data-aw-social-share="whatsapp"
     data-aw-url={url}
     data-aw-text={text}
@@ -60,8 +68,10 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
     />
   </button>
   <button
+    type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
-    title="Email Share"
+    title="Compartir por correo"
+    aria-label="Compartir por correo"
     data-aw-social-share="mail"
     data-aw-url={url}
     data-aw-text={text}
@@ -72,8 +82,10 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
     />
   </button>
   <button
+    type="button"
     class="ml-2 rtl:ml-0 rtl:mr-2"
     title="Copiar enlace"
+    aria-label="Copiar enlace"
     data-aw-social-share="copy"
     data-aw-url={url}
   >
@@ -82,4 +94,12 @@ const { text, url, class: className = 'inline-block' } = Astro.props;
       class="w-6 h-6 text-gray-400 dark:text-slate-500 hover:text-black dark:hover:text-slate-300"
     />
   </button>
+  <span
+    data-aw-copy-status
+    role="status"
+    aria-live="polite"
+    class="ml-2 align-super text-xs font-medium text-primary hidden"
+  >
+    ¡Enlace copiado!
+  </span>
 </div>
