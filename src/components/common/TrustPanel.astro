@@ -1,54 +1,17 @@
 ---
 import { Icon } from 'astro-icon/components';
-import type { Post } from '~/types';
-import { evidenceLabels, getFactCheckVerdict, publicationLabels } from '~/utils/evidence-labels';
+import TrustFactCheckList from '~/components/common/TrustFactCheckList.astro';
+import TrustSourcesSection from '~/components/common/TrustSourcesSection.astro';
+import { resolveTrustPanelModel, type TrustPanelInput } from '~/utils/trust-panel';
 
-interface Source {
-  title: string;
-  url: string;
-  publisher?: string;
-  date?: string;
-  role?: 'primary' | 'secondary';
-  doi?: string;
-}
-
-interface Props {
-  confidence?: string;
-  factCheck?: { label: string; status: string }[];
-  sources?: Source[];
-  uncertaintyNote?: string;
-  requiresUncertaintyNote?: boolean;
-  translationMethod?: string;
-  reviewStatus?: string;
-  evidenceSubjectType?: Post['evidence_subject_type'];
-  evidenceDetail?: string;
-  isHealthCategory?: boolean;
-  institution?: string;
-  publicationStatus?: Post['publication_status'];
-  reviewerName?: string;
-  reviewerRole?: string;
-  reviewerProfileUrl?: string;
-  reviewDate?: string;
-  knownPoints?: string[];
-  openQuestions?: string[];
-  correctedAt?: string;
-  correctionSummary?: string;
-  isAiAssisted?: boolean;
-}
+type Props = TrustPanelInput;
 
 const {
-  confidence,
-  factCheck,
-  sources,
   uncertaintyNote,
   requiresUncertaintyNote,
   translationMethod,
   reviewStatus,
-  evidenceSubjectType,
-  evidenceDetail,
-  isHealthCategory = false,
   institution,
-  publicationStatus,
   reviewerName,
   reviewerRole,
   reviewerProfileUrl,
@@ -60,43 +23,7 @@ const {
   isAiAssisted = false,
 } = Astro.props;
 
-const confidenceLabel: Record<string, string> = {
-  alta: 'alta',
-  media: 'media',
-  baja: 'baja',
-};
-
-// P0-01: primary sources (verified paper/DOI) outrank secondary coverage.
-// Entries without an explicit role are legacy and render as secondary,
-// so legacy posts render exactly as before.
-const primarySources = (sources ?? []).filter((s) => s.role === 'primary');
-const secondarySources = (sources ?? []).filter((s) => s.role !== 'primary');
-const annotatedFactChecks = (factCheck ?? []).map((check) => ({
-  ...check,
-  verdict: getFactCheckVerdict(check.status),
-}));
-
-const hasContent =
-  Boolean(confidence) ||
-  Boolean(uncertaintyNote) ||
-  Boolean(translationMethod) ||
-  Boolean(reviewStatus) ||
-  Boolean(evidenceSubjectType) ||
-  Boolean(institution) ||
-  Boolean(publicationStatus) ||
-  Boolean(isAiAssisted) ||
-  (knownPoints?.length ?? 0) > 0 ||
-  (openQuestions?.length ?? 0) > 0 ||
-  (Boolean(correctedAt) && Boolean(correctionSummary)) ||
-  (factCheck?.length ?? 0) > 0 ||
-  (sources?.length ?? 0) > 0;
-
-// P0-02: human-readable evidence labels (shared map). `unknown`/absent is
-// never upgraded: Salud posts without human evidence get a strong guardrail.
-
-const showHealthGuardrail = isHealthCategory && evidenceSubjectType !== 'humans';
-
-// P0-03: publication record labels (shared map). Rendered only when data exists.
+const model = resolveTrustPanelModel(Astro.props);
 ---
 
 <aside
@@ -112,27 +39,23 @@ const showHealthGuardrail = isHealthCategory && evidenceSubjectType !== 'humans'
     El respaldo indica coincidencia con las fuentes consultadas; no equivale a una confirmación
     científica independiente ni a una revisión humana de cada afirmación.
   </p>
-  {!hasContent && (
+  {!model.hasContent && (
     <p class="mt-4 text-sm leading-relaxed text-text-muted">
       Esta pieza no tiene fuentes ni controles adicionales registrados en su ficha. No presentamos
       esa ausencia como una verificación.
     </p>
   )}
   <div class="mt-4 grid gap-4 text-sm leading-relaxed text-text-muted">
-    {
-      // P2-07: substantive corrections are visible first, with date.
-      correctedAt && correctionSummary && (
-        <div class="my-2 rounded-md border-l-4 border-sky-500 bg-sky-50/50 dark:bg-sky-950/20 p-4 text-sky-950 dark:text-sky-200">
-          <p class="text-sm leading-relaxed">
-            <strong>Corrección ({correctedAt}):</strong> {correctionSummary}
-          </p>
-        </div>
-      )
-    }
-    {confidence && (
+    {correctedAt && correctionSummary && (
+      <div class="my-2 rounded-md border-l-4 border-sky-500 bg-sky-50/50 dark:bg-sky-950/20 p-4 text-sky-950 dark:text-sky-200">
+        <p class="text-sm leading-relaxed">
+          <strong>Corrección ({correctedAt}):</strong> {correctionSummary}
+        </p>
+      </div>
+    )}
+    {model.confidenceText && (
       <p>
-        <strong class="text-text-body">Valoración registrada:</strong>{' '}
-        {confidenceLabel[confidence.toLowerCase()] ?? confidence}
+        <strong class="text-text-body">Valoración registrada:</strong> {model.confidenceText}
       </p>
     )}
     {uncertaintyNote &&
@@ -154,51 +77,30 @@ const showHealthGuardrail = isHealthCategory && evidenceSubjectType !== 'humans'
           <strong class="text-text-body">Qué falta saber:</strong> {uncertaintyNote}
         </p>
       ))}
-    {evidenceSubjectType && (
+    {model.studyCharacteristicsText && (
       <p>
         <strong class="text-text-body">Características del estudio:</strong>{' '}
-        {evidenceLabels[evidenceSubjectType]}
-        {evidenceDetail ? ` — ${evidenceDetail}` : ''}
-        {!evidenceDetail || !/[.!?…]$/.test(evidenceDetail.trim()) ? '.' : ''}
+        {model.studyCharacteristicsText}
       </p>
     )}
-    {
-      // P0-03: publication record, rendered only when verified data exists.
-      (publicationStatus || institution) && (
-        <p>
-          {publicationStatus && (
-            <>
-              <strong class="text-text-body">Publicación:</strong>{' '}
-              {publicationLabels[publicationStatus]}.{' '}
-            </>
-          )}
-          {institution && (
-            <>
-              <strong class="text-text-body">Institución:</strong> {institution}.
-            </>
-          )}
-        </p>
-      )
-    }
-    {showHealthGuardrail && (
+    {(model.publicationStatusText || institution) && (
+      <p>
+        {model.publicationStatusText && (
+          <>
+            <strong class="text-text-body">Publicación:</strong> {model.publicationStatusText}.{' '}
+          </>
+        )}
+        {institution && (
+          <>
+            <strong class="text-text-body">Institución:</strong> {institution}.
+          </>
+        )}
+      </p>
+    )}
+    {model.healthGuardrail && (
       <div class="my-2 rounded-md border-l-4 border-amber-500 bg-amber-50/50 dark:bg-amber-950/20 p-4 text-amber-950 dark:text-amber-200">
         <p class="text-sm leading-relaxed">
-          {!evidenceSubjectType || evidenceSubjectType === 'unknown' ? (
-            <>
-              <strong>Modelo no documentado:</strong> la ficha no permite establecer si estos
-              resultados se probaron en personas. No son una recomendación médica.
-            </>
-          ) : evidenceSubjectType === 'mixed' ? (
-            <>
-              <strong>Evidencia mixta:</strong> parte de estos resultados no se probó en personas.
-              Verifica qué fase aplica antes de sacar conclusiones médicas.
-            </>
-          ) : (
-            <>
-              <strong>Estudio preclínico:</strong> estos resultados no se probaron en personas. No
-              es un tratamiento disponible ni una recomendación médica.
-            </>
-          )}
+          <strong>{model.healthGuardrail.title}</strong> {model.healthGuardrail.body}
         </p>
       </div>
     )}
@@ -216,153 +118,52 @@ const showHealthGuardrail = isHealthCategory && evidenceSubjectType !== 'humans'
         )}
       </p>
     )}
-    {
-      // P0-09: name a reviewer only when metadata records a real review.
-      // Explain assistance in the linked policy instead of repeating process
-      // boilerplate. Keep a recorded reviewer distinct from the site byline.
-      (isAiAssisted || reviewerName) && (
-        <p>
-          {isAiAssisted && (
-            <>
-              <a href="/uso-de-ia/" class="underline-offset-4 hover:underline">
-                Cómo elaboramos el contenido
-              </a>
-              {reviewerName ? ' · ' : ''}
-            </>
-          )}
-          {reviewerName && (
-            <>
-              <strong class="text-text-body">Revisión editorial:</strong>{' '}
-              {reviewerProfileUrl ? (
-                <a
-                  href={reviewerProfileUrl}
-                  class="underline-offset-4 hover:underline"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {reviewerName}
-                </a>
-              ) : (
-                reviewerName
-              )}
-              {reviewerRole ? ` (${reviewerRole})` : ''}
-              {reviewDate ? ` · ${reviewDate}` : ''}.
-            </>
-          )}
-        </p>
-      )
-    }
-    {annotatedFactChecks.length > 0 && (
-      <ul
-        class="grid gap-3"
-        aria-label="Respaldo de afirmaciones en las fuentes"
-        data-fact-check-verdicts
-      >
-        {annotatedFactChecks.map((check) => (
-          <li class="flex gap-2" data-fact-check-status={check.status}>
-            <Icon
-              name={check.verdict.icon}
-              class="mt-0.5 h-4 w-4 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <span>
-              <strong class="font-semibold text-text-body">{check.verdict.label}:</strong>{' '}
-              {check.label}
-            </span>
-          </li>
-        ))}
-      </ul>
-    )}
-    {primarySources.length > 0 && (
-      <div>
-        <h3 class="mb-2 font-semibold text-text-body">Fuente primaria</h3>
-        <ul class="grid gap-2">
-          {primarySources.map((source) => (
-            <li>
+    {(isAiAssisted || reviewerName) && (
+      <p>
+        {isAiAssisted && (
+          <>
+            <a href="/uso-de-ia/" class="underline-offset-4 hover:underline">
+              Cómo elaboramos el contenido
+            </a>
+            {reviewerName ? ' · ' : ''}
+          </>
+        )}
+        {reviewerName && (
+          <>
+            <strong class="text-text-body">Revisión editorial:</strong>{' '}
+            {reviewerProfileUrl ? (
               <a
-                href={source.url}
-                data-analytics-primary-source
-                class="font-medium text-primary underline-offset-4 hover:underline"
-                rel="nofollow noopener noreferrer"
+                href={reviewerProfileUrl}
+                class="underline-offset-4 hover:underline"
+                rel="noopener noreferrer"
                 target="_blank"
-                aria-label={`${source.title} (se abre en una pestaña nueva)`}
               >
-                {source.title}
+                {reviewerName}
               </a>
-              {(source.publisher || source.date) && (
-                <span class="block text-xs">
-                  {source.publisher}
-                  {source.publisher && source.date ? ' · ' : ''}
-                  {source.date}
-                </span>
-              )}
-              {source.doi &&
-                (source.url === `https://doi.org/${source.doi}` ? (
-                  <span class="block text-xs">DOI: {source.doi}</span>
-                ) : (
-                  <span class="block text-xs">
-                    DOI:{' '}
-                    <a
-                      href={`https://doi.org/${source.doi}`}
-                      data-analytics-primary-source
-                      class="underline-offset-4 hover:underline"
-                      rel="nofollow noopener noreferrer"
-                      target="_blank"
-                      aria-label={`DOI ${source.doi} (se abre en una pestaña nueva)`}
-                    >
-                      {source.doi}
-                    </a>
-                  </span>
-                ))}
-            </li>
+            ) : (
+              reviewerName
+            )}
+            {reviewerRole ? ` (${reviewerRole})` : ''}
+            {reviewDate ? ` · ${reviewDate}` : ''}.
+          </>
+        )}
+      </p>
+    )}
+    <TrustFactCheckList annotatedFactChecks={model.annotatedFactChecks} />
+    <TrustSourcesSection
+      primarySources={model.primarySources}
+      secondarySources={model.secondarySources}
+    />
+    {knownPoints && knownPoints.length > 0 && (
+      <div>
+        <h3 class="mb-2 font-semibold text-text-body">Qué sabemos</h3>
+        <ul class="grid list-disc gap-2 pl-5">
+          {knownPoints.map((point) => (
+            <li>{point}</li>
           ))}
         </ul>
       </div>
     )}
-    {secondarySources.length > 0 && (
-      <div>
-        <h3 class="mb-2 font-semibold text-text-body">
-          {primarySources.length > 0 ? 'Cobertura' : 'Fuentes'}
-        </h3>
-        <ul class="grid gap-2">
-          {secondarySources.map((source) => (
-            <li>
-              <a
-                href={source.url}
-                data-analytics-source
-                class="font-medium text-primary underline-offset-4 hover:underline"
-                rel="nofollow noopener noreferrer"
-                target="_blank"
-                aria-label={`${source.title} (se abre en una pestaña nueva)`}
-              >
-                {source.title}
-              </a>
-              {(source.publisher || source.date) && (
-                <span class="block text-xs">
-                  {source.publisher}
-                  {source.publisher && source.date ? ' · ' : ''}
-                  {source.date}
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
-    {
-      // P2-02: knowns and open questions render only when the metadata
-      // carries them; both lists are omissible, never padded.
-      knownPoints && knownPoints.length > 0 && (
-        <div>
-          <h3 class="mb-2 font-semibold text-text-body">Qué sabemos</h3>
-          <ul class="grid list-disc gap-2 pl-5">
-            {knownPoints.map((point) => (
-              <li>{point}</li>
-            ))}
-          </ul>
-        </div>
-      )
-    }
     {openQuestions && openQuestions.length > 0 && (
       <div>
         <h3 class="mb-2 font-semibold text-text-body">Qué no sabemos</h3>

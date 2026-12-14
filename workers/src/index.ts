@@ -3,6 +3,7 @@
  *
  * Handles interactive endpoints under /api/*:
  *   POST /api/report  — form submission from reportar-problema page
+ *   GET  /api/search  — edge full-text search over prebuilt /search.json
  *   GET  /api/health  — health check
  *
  * Every /api/* handler runs inside a try/catch (plan 035): an unexpected
@@ -19,6 +20,7 @@
  */
 
 import { handleReport } from './handlers/report';
+import { handleSearch } from './handlers/search';
 import { handleHealth } from './handlers/status';
 import { prefersMarkdown } from './utils/accept';
 
@@ -112,6 +114,7 @@ type ApiHandler = (request: Request, env: Env) => Promise<Response>;
 
 const API_ROUTES: Record<string, Partial<Record<string, ApiHandler>>> = {
   '/api/report': { POST: handleReport },
+  '/api/search': { GET: (request) => handleSearch(request) },
   '/api/health': { GET: (_request, env) => handleHealth(env) },
 };
 
