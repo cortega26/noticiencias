@@ -1,0 +1,31 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { AnnotatedFactCheck } from '~/utils/trust-panel';
+
+interface Props {
+  annotatedFactChecks: AnnotatedFactCheck[];
+}
+
+const { annotatedFactChecks } = Astro.props;
+---
+
+{annotatedFactChecks.length > 0 && (
+  <ul
+    class="grid gap-3"
+    aria-label="Respaldo de afirmaciones en las fuentes"
+    data-fact-check-verdicts
+  >
+    {annotatedFactChecks.map((check) => (
+      <li class="flex gap-2" data-fact-check-status={check.status}>
+        <Icon
+          name={check.verdict.icon}
+          class="mt-0.5 h-4 w-4 shrink-0 text-primary"
+          aria-hidden="true"
+        />
+        <span>
+          <strong class="font-semibold text-text-body">{check.verdict.label}:</strong> {check.label}
+        </span>
+      </li>
+    ))}
+  </ul>
+)}
