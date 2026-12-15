@@ -15,6 +15,7 @@ const SCRIPT = resolve('scripts/check-translation-residue.js');
 const MIXED = resolve('tests/fixtures/translation-residue/mixed');
 const CLEAN = resolve('tests/fixtures/translation-residue/clean');
 const SPANISH_GENTE = resolve('tests/fixtures/translation-residue/spanish-gente');
+const SPANISH_DAS = resolve('tests/fixtures/translation-residue/spanish-das');
 const PORTUGUESE_A_GENTE = resolve('tests/fixtures/translation-residue/portuguese-a-gente');
 
 function runCheck(dir: string): { combined: string; exitCode: number } {
@@ -66,5 +67,11 @@ describe('check-translation-residue', () => {
     const result = runCheck(PORTUGUESE_A_GENTE);
     expect(result.exitCode).toBe(1);
     expect(result.combined).toContain('Portuguese residue phrase "a gente"');
+  });
+
+  it('accepts surname Das, Spanish verb das, and all-caps scientific acronyms', () => {
+    const result = runCheck(SPANISH_DAS);
+    expect(result.exitCode).toBe(0);
+    expect(result.combined).toContain('no residue');
   });
 });
