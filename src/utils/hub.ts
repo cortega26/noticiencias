@@ -6,13 +6,18 @@ export interface TopicFrequency {
   count: number;
 }
 
-const byNewest = (a: Post, b: Post) => b.publishDate.valueOf() - a.publishDate.valueOf();
+const effectiveDate = (post: Post) => post.effectivePublishDate ?? post.publishDate;
+
+const byNewest = (a: Post, b: Post) =>
+  effectiveDate(b).valueOf() - effectiveDate(a).valueOf() ||
+  b.publishDate.valueOf() - a.publishDate.valueOf();
 
 export function getEditionDate(posts: Post[]): Date {
   if (posts.length === 0) return new Date();
   return posts.reduce(
-    (latest, post) => (post.publishDate.valueOf() > latest.valueOf() ? post.publishDate : latest),
-    posts[0].publishDate
+    (latest, post) =>
+      effectiveDate(post).valueOf() > latest.valueOf() ? effectiveDate(post) : latest,
+    effectiveDate(posts[0])
   );
 }
 
