@@ -16,6 +16,7 @@ import { MIN_TOPIC_HUB_POSTS } from './topics';
 import { getReadingStats } from './reading-stats';
 import { resolveSourcePublisher, resolveSourceTitle } from './source-publisher';
 import { evidenceLabels, publicationChipLabels } from './evidence-labels';
+import { loadPostGitAddedDates, resolveFeedPubDate } from './rss-dates';
 
 const generatePermalink = async ({
   id,
@@ -253,6 +254,11 @@ const getNormalizedPost = async (post: CollectionEntry<'posts'>): Promise<Post> 
  *  flat while preserving input order exactly (concat order == map order). */
 const NORMALIZE_CHUNK_SIZE = 16;
 
+/** Posts sharing this many identical git-add timestamps come from one
+ *  bulk-import commit (e.g. the 2026-05-24 migration), not individual
+ *  publications. */
+const BULK_IMPORT_MIN_POSTS = 5;
+
 const load = async function (): Promise<Post[]> {
   const posts = await getCollection('posts');
   const normalizedPosts: Post[] = [];
@@ -280,7 +286,40 @@ const load = async function (): Promise<Post[]> {
     }));
   }
 
-  return normalizedPosts.sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf());
+  // Order by site publication (frontmatter vs git-add, as RSS does), not by
+  // frontmatter alone: for legacy posts that date is the source's, so newly
+  // published articles sank below older ones. Bulk-import timestamps are
+  // ignored (see BULK_IMPORT_MIN_POSTS). `publishDate` stays untouched, so
+  // display, JSON-LD and permalinks are unaffected; shallow clones without
+  // git history fall back to frontmatter order.
+  const gitAddedDates = loadPostGitAddedDates();
+  const gitKey = (id: string) =>
+    id
+      .split('/')
+      .pop()
+      ?.replace(/\.(md|mdx)$/i, '') ?? id;
+  const gitAddedCounts = new Map<number, number>();
+  for (const post of normalizedPosts) {
+    const added = gitAddedDates.get(gitKey(post.id));
+    if (added) {
+      gitAddedCounts.set(added.valueOf(), (gitAddedCounts.get(added.valueOf()) ?? 0) + 1);
+    }
+  }
+  for (const post of normalizedPosts) {
+    const added = gitAddedDates.get(gitKey(post.id));
+    post.effectivePublishDate =
+      added && (gitAddedCounts.get(added.valueOf()) ?? 0) >= BULK_IMPORT_MIN_POSTS
+        ? post.publishDate
+        : resolveFeedPubDate(post, gitAddedDates);
+  }
+
+  return normalizedPosts.sort(
+    (a, b) =>
+      (b.effectivePublishDate ?? b.publishDate).valueOf() -
+        (a.effectivePublishDate ?? a.publishDate).valueOf() ||
+      b.publishDate.valueOf() - a.publishDate.valueOf() ||
+      a.id.localeCompare(b.id)
+  );
 };
 
 let _posts: Array<Post> | undefined;
