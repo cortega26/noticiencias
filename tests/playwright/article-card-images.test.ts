@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { getImageDeliveryMode } from '../../src/utils/image-delivery-mode.js';
 
 const isR2Mode = getImageDeliveryMode() === 'r2';

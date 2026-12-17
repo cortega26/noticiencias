@@ -60,13 +60,21 @@ function isProperName(token) {
   return token.length > 0 && token[0] !== token[0].toLowerCase();
 }
 
+// All-uppercase scientific or institutional acronyms (e.g. NAO = North
+// Atlantic Oscillation, UMA = Universidad de Málaga, BEM = Boundary Element
+// Method, DAS = Distributed Acoustic Sensing) are never Portuguese prose leaks.
+function isAcronym(token) {
+  return token.length >= 2 && token === token.toUpperCase() && token !== token.toLowerCase();
+}
+
 // Portuguese-exclusive tokens (no Spanish overlap by construction).
 // Cognates or near-miss Spanish words are deliberately ABSENT, even when
 // they look Portuguese: `para`, `como`, `porque`, `sobre`, `entre`,
-// `dos` (number), `nos` (pronoun), `una` (article), `mais` (accentless
-// typo of `más`), `são`/`sao` (proper-name São Paulo: lowercase `são`
-// is already caught by the diacritic test). When in doubt the word
-// stays out — precision over recall; the human checklist covers the rest.
+// `dos` (number), `das` (verb `dar` and common surname `Das`), `nos`
+// (pronoun), `una` (article), `mais` (accentless typo of `más`),
+// `são`/`sao` (proper-name São Paulo: lowercase `são` is already caught
+// by the diacritic test). When in doubt the word stays out — precision
+// over recall; the human checklist covers the rest.
 const PT_WORDS = new Set(
   [
     'descoberta',
@@ -97,7 +105,6 @@ const PT_WORDS = new Set(
     'dizer',
     'ainda',
     'porquê',
-    'das',
     'nós',
     'uma',
     'umas',
@@ -184,7 +191,7 @@ function checkText(text, errors, warnings) {
       errors.push(`foreign diacritic (non-Spanish) in "${raw}"`);
       continue;
     }
-    if (PT_WORDS.has(token)) {
+    if (!isAcronym(raw) && PT_WORDS.has(token)) {
       errors.push(`Portuguese residue "${token}"`);
     } else if (EN_SUSPECTS.has(token)) {
       warnings.push(`possible English residue "${token}" (triage manually)`);
