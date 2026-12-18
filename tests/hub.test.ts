@@ -13,7 +13,7 @@ import {
 import { makePost as post } from './helpers/post-factory';
 
 describe('hub curation helpers', () => {
-  it('selects featured posts by rank before falling back to date', () => {
+  it('selects the newest posts regardless of featured rank', () => {
     const posts = [
       post({ id: 'latest', publishDate: new Date('2026-03-01T00:00:00Z') }),
       post({
@@ -30,10 +30,7 @@ describe('hub curation helpers', () => {
       }),
     ];
 
-    expect(selectFeaturedPosts(posts, 2).map((item) => item.id)).toEqual([
-      'featured-1',
-      'featured-2',
-    ]);
+    expect(selectFeaturedPosts(posts, 2).map((item) => item.id)).toEqual(['latest', 'featured-2']);
   });
 
   it('falls back to latest posts when no featured posts exist', () => {
@@ -45,7 +42,7 @@ describe('hub curation helpers', () => {
     expect(selectFeaturedPosts(posts, 1).map((item) => item.id)).toEqual(['newer']);
   });
 
-  it('prefers investigation posts as tiebreaker when featured ranks match', () => {
+  it('prefers investigation posts over newer non-investigation posts', () => {
     const posts = [
       post({
         id: 'featured-no-investigation',
