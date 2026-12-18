@@ -22,28 +22,17 @@ export function getEditionDate(posts: Post[]): Date {
 }
 
 export function selectFeaturedPosts(posts: Post[], count = 3): Post[] {
-  const featured = posts
-    .filter((post) => post.featured === true && typeof post.featured_rank === 'number')
+  // The lead is the newest stories by effective (site-publication) date,
+  // investigation first; featured/featured_rank no longer pin older posts
+  // to the top of the homepage.
+  return [...posts]
     .sort((a, b) => {
-      const rankDiff =
-        (a.featured_rank ?? Number.MAX_SAFE_INTEGER) - (b.featured_rank ?? Number.MAX_SAFE_INTEGER);
-      if (rankDiff !== 0) return rankDiff;
       if (a.investigation !== b.investigation) {
         return a.investigation ? -1 : 1;
       }
       return byNewest(a, b);
-    });
-
-  const selected =
-    featured.length > 0
-      ? featured
-      : [...posts].sort((a, b) => {
-          if (a.investigation !== b.investigation) {
-            return a.investigation ? -1 : 1;
-          }
-          return byNewest(a, b);
-        });
-  return selected.slice(0, count);
+    })
+    .slice(0, count);
 }
 
 /** Stories shown in the home "De esta edición" block: always six when the archive has them. */
