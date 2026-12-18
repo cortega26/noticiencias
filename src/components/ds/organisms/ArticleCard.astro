@@ -65,6 +65,9 @@ const styles = {
   },
 }[variant];
 
+// Cards show the site-publication date (as listings order by it); the
+// article page and JSON-LD keep using frontmatter `publishDate`.
+const displayDate = post.effectivePublishDate ?? post.publishDate;
 const kicker = post.category?.title || 'ÁMBITO';
 const consequenceHeadline = post.why_it_matters?.[0] || post.title;
 const cardEvidenceChips =
@@ -134,9 +137,7 @@ const cardEvidenceChips =
             size="sm"
           />
         )}
-        <time datetime={post.publishDate.toISOString()}>
-          {getFormattedDate(post.publishDate, 'compact')}
-        </time>
+        <time datetime={displayDate.toISOString()}>{getFormattedDate(displayDate, 'compact')}</time>
         {post.readingTime && <span>{post.readingTime} min lectura</span>}
       </div>
 
