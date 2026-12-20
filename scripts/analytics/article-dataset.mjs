@@ -7,10 +7,12 @@
  * Search Console credentials are available, it adds per-article Discover and
  * Web performance at 1, 7 and 28 days after publication.
  *
- * "Publication" is the date the article appeared on the site (the git commit
- * that added it), not the frontmatter `date`, which is the source/paper date
- * and often precedes publication by weeks. The frontmatter date is kept as
- * `source_date`; the difference is `publication_lag_days`.
+ * "Publication" is the date the article appeared on the site (the later of the
+ * frontmatter `date` and the git commit that added it, matching the RSS feed).
+ * For Plan-267+ posts, frontmatter `date` is Noticiencias' UTC publication date
+ * and the base source's date lives in `sources[].date`; legacy posts carry the
+ * source date in frontmatter `date`. `resolveSourceDate` handles both so
+ * `source_date` and `publication_lag_days` stay accurate across the archive.
  *
  * No personal data: only page-level aggregates.
  *
@@ -140,9 +142,61 @@ function loadSiteAddedDates() {
   }
 }
 
+function normalizeUrlKey(url) {
+  try {
+    const parsed = new URL(String(url).trim());
+    return `${parsed.hostname.replace(/^www\./i, '').toLowerCase()}${parsed.pathname.replace(/\/+$/, '').toLowerCase()}`;
+  } catch {
+    return '';
+  }
+}
+
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}(?:[T\s].*)?$/;
+
+function parseIsoDate(value) {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+  if (typeof value !== 'string') return null;
+  const text = value.trim();
+  if (!ISO_DATE_RE.test(text)) return null;
+  const normalized = text.length === 10 ? `${text}T00:00:00Z` : text;
+  const parsed = new Date(normalized);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+/**
+ * Resolve the base source's publication date for lag analysis.
+ * Prefers the `sources[]` entry matching `source_url` for Plan-267+ posts
+ * where frontmatter `date` is Noticiencias' own publication date. If the
+ * matching entry omits `date`, falls back directly to frontmatter `date`
+ * instead of scanning unrelated older/newer reference entries. Only when no
+ * entry matches `source_url` does it consider the first dated source that is
+ * not after frontmatter `date`, falling back to frontmatter `date` for legacy
+ * posts.
+ */
+export function resolveSourceDate(data) {
+  const frontmatterDate = parseIsoDate(data?.date);
+  const notAfterFrontmatter = (candidate) =>
+    candidate !== null &&
+    (frontmatterDate === null || candidate.getTime() <= frontmatterDate.getTime());
+
+  const sources = Array.isArray(data?.sources) ? data.sources : [];
+  const primaryKey = data?.source_url ? normalizeUrlKey(data.source_url) : '';
+  if (primaryKey) {
+    const matching = sources.find((s) => s?.url && normalizeUrlKey(s.url) === primaryKey);
+    if (matching) {
+      const matchedDate = parseIsoDate(matching.date);
+      return notAfterFrontmatter(matchedDate) ? matchedDate : frontmatterDate;
+    }
+  }
+  const firstDated = sources.map((s) => parseIsoDate(s?.date)).find((d) => notAfterFrontmatter(d));
+  return firstDated ?? frontmatterDate;
+}
+
 /**
  * Site publication = later of the frontmatter date and the git add date (the same rule the RSS
- * feed uses), so backdated source dates don't shift the measurement windows.
+ * feed uses), so legacy backdated source dates don't shift the measurement windows.
  */
 export function loadPosts(addedDates = loadSiteAddedDates()) {
   return readdirSync(POSTS_DIR)
@@ -150,9 +204,10 @@ export function loadPosts(addedDates = loadSiteAddedDates()) {
     .map((file) => {
       const { data, content } = matter(readFileSync(resolve(POSTS_DIR, file), 'utf8'));
       const slug = basename(file, '.md');
-      const sourceDate = new Date(data.date);
+      const frontmatterDate = new Date(data.date);
+      const sourceDate = resolveSourceDate(data) ?? frontmatterDate;
       const published = resolveFeedPubDate(
-        { id: slug, publishDate: sourceDate },
+        { id: slug, publishDate: frontmatterDate },
         addedDates ?? NONE
       );
       return { slug, data, content, sourceDate, published };
@@ -275,7 +330,7 @@ async function main() {
   if (!addedDates) {
     notes.push(
       'WARNING: git history unavailable (shallow clone?); published_at falls back to the ' +
-        'frontmatter source date and the windows may predate publication'
+        'frontmatter date and the windows may predate publication'
     );
   }
 
