@@ -202,7 +202,17 @@ Canonical URLs should resolve through `getCanonical()` in `src/utils/permalinks.
   permalink. It is not a second canonical URL: excluded from the sitemap
   (`astro.config.mjs`'s `sitemap.filter`) and disallowed in
   `public/robots.txt`. The Cloudflare Worker in `workers/` fetches it
-  internally when a request's `Accept` header prefers `text/markdown`.
+  internally when a request's `Accept` header prefers `text/markdown` (and
+  serves `/llms.txt` with Search-for-Agents YAML frontmatter for `/`).
+- Agent and API discovery endpoints (`/.well-known/api-catalog`,
+  `/openapi.json`, `/.well-known/ai-catalog.json`,
+  `/.well-known/agent-skills/index.json`, its research skill artifact,
+  and `/.well-known/search`) are served at the edge by
+  `workers/src/handlers/agentDiscovery.ts` and `workers/src/handlers/search.ts`
+  so they carry exact RFC media types, CORS headers, and `Accept-Query` headers
+  that GitHub Pages cannot emit. `workers/src/index.ts` advertises them via
+  RFC 8288 `Link` headers on `/`, and `src/components/common/CommonMeta.astro`
+  emits the matching `agent:*` search discovery meta tags.
 - `/social-manifest.json` (`src/pages/social-manifest.json.ts`) is a
   build-time operational snapshot of every article route with its normalized
   `social` opt-in and canonical URL, plus build provenance (non-null only
