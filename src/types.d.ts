@@ -13,6 +13,10 @@ export interface Post {
 
   /**  */
   publishDate: Date;
+  /** Site-publication date used only for ordering: max of frontmatter and git
+   *  add date (bulk-import commits excluded), as in RSS. `publishDate` above
+   *  stays the frontmatter date for display/JSON-LD/permalinks. */
+  effectivePublishDate?: Date;
   /**  */
   updateDate?: Date;
 

@@ -6,39 +6,33 @@ export interface TopicFrequency {
   count: number;
 }
 
-const byNewest = (a: Post, b: Post) => b.publishDate.valueOf() - a.publishDate.valueOf();
+const effectiveDate = (post: Post) => post.effectivePublishDate ?? post.publishDate;
+
+const byNewest = (a: Post, b: Post) =>
+  effectiveDate(b).valueOf() - effectiveDate(a).valueOf() ||
+  b.publishDate.valueOf() - a.publishDate.valueOf();
 
 export function getEditionDate(posts: Post[]): Date {
   if (posts.length === 0) return new Date();
   return posts.reduce(
-    (latest, post) => (post.publishDate.valueOf() > latest.valueOf() ? post.publishDate : latest),
-    posts[0].publishDate
+    (latest, post) =>
+      effectiveDate(post).valueOf() > latest.valueOf() ? effectiveDate(post) : latest,
+    effectiveDate(posts[0])
   );
 }
 
 export function selectFeaturedPosts(posts: Post[], count = 3): Post[] {
-  const featured = posts
-    .filter((post) => post.featured === true && typeof post.featured_rank === 'number')
+  // The lead is the newest stories by effective (site-publication) date,
+  // investigation first; featured/featured_rank no longer pin older posts
+  // to the top of the homepage.
+  return [...posts]
     .sort((a, b) => {
-      const rankDiff =
-        (a.featured_rank ?? Number.MAX_SAFE_INTEGER) - (b.featured_rank ?? Number.MAX_SAFE_INTEGER);
-      if (rankDiff !== 0) return rankDiff;
       if (a.investigation !== b.investigation) {
         return a.investigation ? -1 : 1;
       }
       return byNewest(a, b);
-    });
-
-  const selected =
-    featured.length > 0
-      ? featured
-      : [...posts].sort((a, b) => {
-          if (a.investigation !== b.investigation) {
-            return a.investigation ? -1 : 1;
-          }
-          return byNewest(a, b);
-        });
-  return selected.slice(0, count);
+    })
+    .slice(0, count);
 }
 
 /** Stories shown in the home "De esta edición" block: always six when the archive has them. */
