@@ -66,6 +66,45 @@ const frontmatter = {
     proveedor externo. No atribuimos una imagen a una persona o institución sin base.
   </p>
 
+  <h2>Acceso para agentes e investigadores (MCP y Markdown)</h2>
+  <p>
+    Noticiencias ofrece acceso público de solo lectura y sin autenticación para agentes de
+    investigación, lectores automatizados y herramientas compatibles con el
+    <em>Model Context Protocol</em> (MCP):
+  </p>
+  <ul>
+    <li>
+      <strong>Servidor MCP (Streamable HTTP):</strong>
+      <code class="break-all">https://noticiencias.com/mcp</code> (ficha SEP-2127 en
+      <code class="break-all">https://noticiencias.com/mcp/server-card</code>), con las herramientas
+      <code>search_articles</code>, <code>get_article</code> y <code>list_recent_articles</code>.
+    </li>
+    <li>
+      <strong>Markdown nativo:</strong> cualquier artículo elegible, la portada y las páginas
+      institucionales responden en Markdown estructurado (resumen, verificación, límites de la
+      evidencia y fuentes DOI) al enviar <code>Accept: text/markdown</code>. También disponemos de
+      <a href="/llms.txt">
+        <code>/llms.txt</code>
+      </a>{' '}
+      y
+      <a href="/llms-full.txt">
+        <code>/llms-full.txt</code>
+      </a>
+      .
+    </li>
+    <li>
+      <strong>Búsqueda y descubrimiento:</strong> búsqueda en Markdown en
+      <code class="break-all">
+        https://noticiencias.com/.well-known/search?q=&#123;consulta&#125;
+      </code>
+      , API JSON en <code class="break-all">https://noticiencias.com/api/search</code> (esquema
+      OpenAPI en <code class="break-all">https://noticiencias.com/openapi.json</code>) y manifiestos
+      en <code class="break-all">/.well-known/api-catalog</code>,
+      <code class="break-all">/.well-known/ai-catalog.json</code> y
+      <code class="break-all">/.well-known/agent-skills/index.json</code>.
+    </li>
+  </ul>
+
   <h2>Correcciones</h2>
   <p>
     Si encuentras un error factual, de traducción, de atribución o un etiquetado de imagen

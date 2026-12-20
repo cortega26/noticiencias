@@ -197,18 +197,21 @@ Canonical URLs should resolve through `getCanonical()` in `src/utils/permalinks.
 - Reusable route generation belongs in `src/utils/permalinks.ts` and `src/utils/blog.ts`.
 - `/llm-md/*` (`src/pages/llm-md/[...slug].md.ts`) is a build-time backing
   artifact namespace for Accept-based Markdown negotiation (see
-  `docs/adr/0008-markdown-for-agents.md`) — one static Markdown file per
-  `schema_version >= 2` article, at the same path as its canonical
+  `docs/adr/0008-markdown-for-agents.md`) and the read-only MCP server — one
+  static Markdown file per `schema_version >= 2` article plus institutional
+  trust pages (`/nosotros/`, `/metodologia/`, `/transparencia/`,
+  `/recursos/detector-de-hype/`), at the same path as their canonical
   permalink. It is not a second canonical URL: excluded from the sitemap
   (`astro.config.mjs`'s `sitemap.filter`) and disallowed in
   `public/robots.txt`. The Cloudflare Worker in `workers/` fetches it
   internally when a request's `Accept` header prefers `text/markdown` (and
   serves `/llms.txt` with Search-for-Agents YAML frontmatter for `/`).
-- Agent and API discovery endpoints (`/.well-known/api-catalog`,
-  `/openapi.json`, `/.well-known/ai-catalog.json`,
+- Agent, MCP, and API discovery endpoints (`POST /mcp`, `GET /mcp/server-card`,
+  `/.well-known/api-catalog`, `/openapi.json`, `/.well-known/ai-catalog.json`,
   `/.well-known/agent-skills/index.json`, its research skill artifact,
   and `/.well-known/search`) are served at the edge by
-  `workers/src/handlers/agentDiscovery.ts` and `workers/src/handlers/search.ts`
+  `workers/src/handlers/mcp.ts`, `workers/src/handlers/agentDiscovery.ts`,
+  and `workers/src/handlers/search.ts`
   so they carry exact RFC media types, CORS headers, and `Accept-Query` headers
   that GitHub Pages cannot emit. `workers/src/index.ts` advertises them via
   RFC 8288 `Link` headers on `/`, and `src/components/common/CommonMeta.astro`
