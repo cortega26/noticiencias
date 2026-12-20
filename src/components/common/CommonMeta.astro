@@ -3,12 +3,20 @@ import { getAsset } from '~/utils/permalinks';
 import { shouldUsePublishedDerivativeUrls } from '~/utils/image-delivery-mode.js';
 
 const usesExternalImageCdn = shouldUsePublishedDerivativeUrls();
+const siteOrigin = String(Astro.site ?? 'https://noticiencias.com').replace(/\/+$/, '');
 ---
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="google-adsense-account" content="ca-pub-2907085573636183" />
+<meta name="agent:endpoint" content={`${siteOrigin}/.well-known/search?q={query}`} />
+<meta name="agent:method" content="GET" />
+<meta
+  name="agent:instructions"
+  content="Usa este endpoint de búsqueda para encontrar artículos científicos en español en Noticiencias mediante palabras clave o lenguaje natural en lugar de rastrear páginas individuales. Devuelve resultados en Markdown."
+/>
+<meta name="agent:documentation" content={`${siteOrigin}/openapi.json`} />
 
 <meta
   http-equiv="Content-Security-Policy"

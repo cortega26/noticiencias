@@ -247,4 +247,60 @@ describe('worker Markdown negotiation (ADR-0008)', () => {
 
     expect(response.headers.get('X-Frame-Options')).toBeNull();
   });
+
+  it('serves /llms.txt with Search-for-Agents YAML frontmatter when / requests Accept: text/markdown', async () => {
+    fetchSpy.mockImplementation(async (input: string | URL | Request) => {
+      const url = extractUrl(input);
+      if (url === 'https://noticiencias.com/llms.txt') {
+        return new Response('# Noticiencias\n> Ciencia en español.\n', {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'Content-Length': '38',
+            ETag: '"llms-etag"',
+            Vary: 'Accept-Encoding',
+          },
+        });
+      }
+      return htmlResponse('<html>home</html>');
+    });
+
+    const response = await fetchThrough(get('/', 'text/markdown'));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Content-Type')).toBe('text/markdown; charset=utf-8');
+    expect(response.headers.get('Vary')).toBe('Accept-Encoding, Accept');
+    expect(response.headers.get('Content-Length')).toBeNull();
+    expect(response.headers.get('ETag')).toBeNull();
+    expect(response.headers.get('Link')).toContain('rel="api-catalog"');
+    expect(response.headers.get('Link')).toContain('rel="ai-catalog"');
+
+    const body = await response.text();
+    expect(body.startsWith('---\nagent:\n')).toBe(true);
+    expect(body).toContain('endpoint: "https://noticiencias.com/.well-known/search?q={query}"');
+    expect(body).toContain('# Noticiencias');
+  });
+
+  it('emits RFC 8288 Link discovery headers on HTML homepage responses', async () => {
+    fetchSpy.mockResolvedValue(htmlResponse('<html>home</html>'));
+
+    const response = await fetchThrough(get('/', 'text/html'));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Vary')).toBe('Accept-Encoding, Accept');
+    expect(response.headers.get('X-Frame-Options')).toBe('SAMEORIGIN');
+    const linkHeader = response.headers.get('Link') ?? '';
+    expect(linkHeader).toContain('</.well-known/api-catalog>; rel="api-catalog"');
+    expect(linkHeader).toContain('</.well-known/ai-catalog.json>; rel="ai-catalog"');
+    expect(linkHeader).toContain('</openapi.json>; rel="service-desc"');
+  });
+
+  it('never negotiates /llms.txt directly (recursion guard)', async () => {
+    fetchSpy.mockResolvedValue(new Response('# Noticiencias', { status: 200 }));
+
+    const response = await fetchThrough(get('/llms.txt', 'text/markdown'));
+
+    expect(await response.text()).toBe('# Noticiencias');
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
 });

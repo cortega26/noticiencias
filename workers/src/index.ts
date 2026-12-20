@@ -6,21 +6,33 @@
  *   GET  /api/search  — edge full-text search over prebuilt /search.json
  *   GET  /api/health  — health check
  *
+ * Handles agent & API discovery endpoints at the edge:
+ *   GET/QUERY /.well-known/search                             — Search for Agents (Markdown)
+ *   GET       /.well-known/api-catalog                        — RFC 9727 API Catalog
+ *   GET       /openapi.json                                   — OpenAPI 3.1 spec
+ *   GET       /.well-known/ai-catalog.json                    — ARD 1.0 capability manifest
+ *   GET       /.well-known/agent-skills/index.json            — Agent Skills Discovery v0.2.0
+ *   GET       /.well-known/agent-skills/noticiencias-research/SKILL.md
+ *
  * Every /api/* handler runs inside a try/catch (plan 035): an unexpected
  * error answers 500 JSON with CORS, so the form can show a real message
  * instead of an opaque network error. A known route called with another
  * method answers 405 with `Allow`.
  *
- * Also performs Accept-based Markdown negotiation for article pages (see
- * docs/adr/0008-markdown-for-agents.md in the frontend repo): an
- * `Accept: text/markdown` request for an eligible article is served the
- * prebuilt artifact at `/llm-md/<same path>.md`; every other request
- * (including all static assets, now that the route covers the whole
- * zone) passes straight through to GitHub Pages, unchanged from today.
+ * Also performs Accept-based Markdown negotiation for `/` (serving `/llms.txt`
+ * with Search-for-Agents YAML frontmatter) and eligible article pages (serving
+ * `/llm-md/<same path>.md`, see docs/adr/0008-markdown-for-agents.md), plus
+ * RFC 8288 `Link` discovery headers on `/`. Every other request passes straight
+ * through to GitHub Pages, unchanged.
  */
 
+import {
+  HOMEPAGE_LINK_ENTRIES,
+  HOMEPAGE_MARKDOWN_FRONTMATTER,
+  handleAgentDiscovery,
+} from './handlers/agentDiscovery';
 import { handleReport } from './handlers/report';
-import { handleSearch } from './handlers/search';
+import { handleAgentSearch, handleSearch } from './handlers/search';
 import { handleHealth } from './handlers/status';
 import { prefersMarkdown } from './utils/accept';
 
@@ -42,6 +54,58 @@ function addVaryAccept(headers: Headers): void {
   }
 }
 
+function addHomepageLinkHeaders(headers: Headers): void {
+  headers.append('Link', HOMEPAGE_LINK_ENTRIES.join(', '));
+}
+
+function prependTextPrefix(
+  prefix: string,
+  body: ReadableStream<Uint8Array> | null
+): ReadableStream<Uint8Array> {
+  const prefixBytes = new TextEncoder().encode(prefix);
+  if (!body) {
+    return new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(prefixBytes);
+        controller.close();
+      },
+    });
+  }
+
+  let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  let prefixSent = false;
+
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      if (!prefixSent) {
+        prefixSent = true;
+        controller.enqueue(prefixBytes);
+        return;
+      }
+      if (!reader) {
+        reader = body.getReader();
+      }
+      const { done, value } = await reader.read();
+      if (done) {
+        reader.releaseLock();
+        reader = null;
+        controller.close();
+        return;
+      }
+      controller.enqueue(value);
+    },
+    async cancel(reason) {
+      if (reader) {
+        await reader.cancel(reason);
+        reader.releaseLock();
+        reader = null;
+      } else {
+        await body.cancel(reason);
+      }
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -52,10 +116,21 @@ export default {
       return routeApi(request, env, pathname, method);
     }
 
-    // Recursion guard: the artifact namespace is never itself negotiated.
-    if (pathname.startsWith('/llm-md/')) {
+    if (pathname === '/.well-known/search') {
+      return handleAgentSearch(request);
+    }
+
+    const discoveryResponse = await handleAgentDiscovery(pathname, method);
+    if (discoveryResponse) {
+      return discoveryResponse;
+    }
+
+    // Recursion guard: the artifact namespace and llms.txt are never negotiated.
+    if (pathname.startsWith('/llm-md/') || pathname === '/llms.txt') {
       return fetch(request);
     }
+
+    const isHomepage = pathname === '/';
 
     // Supplementary platform-level net for a genuinely uncaught exception
     // below; the explicit try/catch is the primary defense (see ADR).
@@ -66,10 +141,21 @@ export default {
         // is enabled), but the generated artifact path never does — strip
         // it before appending .md, or every real request would miss.
         const trimmedPath = pathname.replace(/\/+$/, '');
-        const markdownUrl = new URL(`/llm-md${trimmedPath}.md`, url);
+        const markdownUrl = isHomepage
+          ? new URL('/llms.txt', url)
+          : new URL(`/llm-md${trimmedPath}.md`, url);
         const markdownResponse = await fetch(markdownUrl);
         if (markdownResponse.ok) {
-          const response = new Response(markdownResponse.body, markdownResponse);
+          const responseBody = isHomepage
+            ? prependTextPrefix(HOMEPAGE_MARKDOWN_FRONTMATTER, markdownResponse.body)
+            : markdownResponse.body;
+          const response = new Response(responseBody, markdownResponse);
+          if (isHomepage) {
+            // Length and ETag from origin no longer match once frontmatter is prepended.
+            response.headers.delete('Content-Length');
+            response.headers.delete('ETag');
+            addHomepageLinkHeaders(response.headers);
+          }
           response.headers.set('Content-Type', 'text/markdown; charset=utf-8');
           addVaryAccept(response.headers);
           return response;
@@ -95,6 +181,9 @@ export default {
 
     const response = new Response(originResponse.body, originResponse);
     addVaryAccept(response.headers);
+    if (isHomepage) {
+      addHomepageLinkHeaders(response.headers);
+    }
     // Plan 019: enforceable framing control at the edge. <meta> CSP cannot
     // carry frame-ancestors (ignored by browsers) and X-Frame-Options via
     // meta is unsupported; public/_headers is not applied on Pages. The
