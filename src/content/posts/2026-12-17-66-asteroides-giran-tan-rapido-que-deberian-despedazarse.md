@@ -52,9 +52,6 @@ sources:
   - title: Discovery of 2 km ultra-fast rotating asteroid in Rubin DP2 catalog via varying Fourier order method
     url: https://arxiv.org/abs/2610.07584
     role: primary
-  - title: suspected
-    url: https://www.sciencedirect.com/science/article/abs/pii/0019103581900828?via%3Dihub
-    role: primary
 evidence_subject_type: observational
 evidence_detail: Datos astronómicos iniciales y fotometría de calibración obtenidos por el Observatorio Vera C. Rubin en Chile
 publication_status: preprint
