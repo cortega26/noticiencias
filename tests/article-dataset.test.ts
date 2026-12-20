@@ -3,6 +3,7 @@ import {
   addWindows,
   buildEditorialRows,
   headlineFeatures,
+  resolveSourceDate,
   toCsv,
 } from '../scripts/analytics/article-dataset.mjs';
 
@@ -83,5 +84,41 @@ describe('article dataset (#233, #234)', () => {
 
   it('quotes CSV cells that need it', () => {
     expect(toCsv([{ a: 'x,y', b: 'di "hola"' }])).toBe('a,b\n"x,y","di ""hola"""');
+  });
+
+  it('resolves source date from matching sources[].date before falling back to frontmatter date', () => {
+    const matched = resolveSourceDate({
+      date: '2026-12-16',
+      source_url: 'https://www.scientificamerican.com/article/demo/',
+      sources: [
+        { title: 'Paper', url: 'https://arxiv.org/abs/2608.19272', date: '2026-08-20' },
+        {
+          title: 'Coverage',
+          url: 'https://scientificamerican.com/article/demo',
+          date: '2026-11-19',
+        },
+      ],
+    });
+    expect(matched?.toISOString().slice(0, 10)).toBe('2026-11-19');
+
+    const fallback = resolveSourceDate({
+      date: '2026-11-10',
+      source_url: 'https://example.org/story',
+      sources: [
+        { title: 'Older background FAQ', url: 'https://who.int/faq', date: '2024-08-13' },
+        { title: 'Undated base story', url: 'https://example.org/story' },
+      ],
+    });
+    expect(fallback?.toISOString().slice(0, 10)).toBe('2026-11-10');
+
+    const ignoresFutureAndNonIso = resolveSourceDate({
+      date: '2026-09-10',
+      sources: [
+        { title: 'Later follow-up', url: 'https://example.org/later', date: '2026-10-08' },
+        { title: 'Slash date', url: 'https://example.org/slash', date: '2026/09/01' },
+        { title: 'Bool date', url: 'https://example.org/bool', date: true },
+      ],
+    });
+    expect(ignoresFutureAndNonIso?.toISOString().slice(0, 10)).toBe('2026-09-10');
   });
 });
