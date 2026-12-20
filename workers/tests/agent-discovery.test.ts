@@ -82,7 +82,14 @@ describe('agent & API discovery endpoints', () => {
     };
     expect(body.openapi).toBe('3.1.0');
     expect(Object.keys(body.paths)).toEqual(
-      expect.arrayContaining(['/api/search', '/.well-known/search', '/api/health', '/api/report'])
+      expect.arrayContaining([
+        '/api/search',
+        '/.well-known/search',
+        '/api/health',
+        '/api/report',
+        '/mcp',
+        '/mcp/server-card',
+      ])
     );
   });
 
@@ -107,7 +114,8 @@ describe('agent & API discovery endpoints', () => {
 
     expect(body.specVersion).toBe('1.0');
     expect(body.host.displayName).toBe('Noticiencias');
-    expect(body.entries.length).toBeGreaterThanOrEqual(2);
+    expect(body.entries.length).toBeGreaterThanOrEqual(3);
+    expect(body.entries.some((e) => e.type === 'application/mcp-server-card+json')).toBe(true);
     for (const entry of body.entries) {
       expect(entry.identifier).toMatch(/^urn:air:noticiencias\.com:[a-z0-9-]+(?::[a-z0-9-]+)?$/);
       expect(entry.displayName.length).toBeGreaterThan(0);
@@ -160,6 +168,31 @@ describe('agent & API discovery endpoints', () => {
     const skillText = new TextDecoder().decode(skillBytes);
     expect(skillText).toContain('name: noticiencias-research');
     expect(skillText).toContain('Accept: text/markdown');
+  });
+
+  it('serves a SEP-2127 MCP Server Card at /mcp/server-card referenced by ai-catalog.json', async () => {
+    const res = await fetchThrough('/mcp/server-card');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Content-Type')).toContain('application/mcp-server-card+json');
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('*');
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=3600');
+
+    const card = (await res.json()) as {
+      $schema: string;
+      name: string;
+      version: string;
+      description: string;
+      remotes: Array<{ type: string; url: string; supportedProtocolVersions: string[] }>;
+    };
+    expect(card.$schema).toBe(
+      'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json'
+    );
+    expect(card.name).toBe('com.noticiencias/mcp');
+    expect(card.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(card.description.length).toBeGreaterThan(0);
+    expect(card.description.length).toBeLessThanOrEqual(100);
+    expect(card.remotes[0].type).toBe('streamable-http');
+    expect(card.remotes[0].url).toBe('https://noticiencias.com/mcp');
   });
 
   it('handles HEAD, OPTIONS, and 405 on static discovery routes', async () => {

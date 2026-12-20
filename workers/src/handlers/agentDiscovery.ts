@@ -15,6 +15,12 @@
  *   and `/.well-known/agent-skills/noticiencias-research/SKILL.md`
  */
 
+import {
+  MCP_SERVER_NAME,
+  MCP_SERVER_TITLE,
+  MCP_SERVER_VERSION,
+  SUPPORTED_PROTOCOL_VERSIONS,
+} from './mcp';
 import { VALID_PROBLEM_TYPES } from '../utils/validate';
 
 const SITE_ORIGIN = 'https://noticiencias.com';
@@ -57,6 +63,9 @@ Use this skill when searching for or citing Spanish-language reporting on scienc
 
 Do not crawl HTML archive pages to find articles. Use either search endpoint:
 
+- **MCP Server (Streamable HTTP, read-only, no auth):**
+  \`POST ${SITE_ORIGIN}/mcp\` (Server Card: \`${SITE_ORIGIN}/mcp/server-card\`)
+  Tools: \`search_articles\`, \`get_article\`, \`list_recent_articles\`.
 - **Markdown search (recommended for agents):**
   \`GET ${SITE_ORIGIN}/.well-known/search?q={query}&limit=10\`
   Also supports HTTP \`QUERY\` (RFC 10008) with \`text/plain\` or \`application/json\` (\`{"q": "..."}\`).
@@ -66,7 +75,7 @@ Do not crawl HTML archive pages to find articles. Use either search endpoint:
 
 ## 2. Fetch structured Markdown via content negotiation
 
-Request any canonical article URL (or the homepage \`${SITE_ORIGIN}/\`) with:
+Request any canonical article URL, the homepage (\`${SITE_ORIGIN}/\`), or institutional trust pages (\`/nosotros/\`, \`/metodologia/\`, \`/transparencia/\`, \`/recursos/detector-de-hype/\`) with:
 
 \`\`\`http
 Accept: text/markdown
@@ -325,6 +334,37 @@ function buildOpenApiPayload(): Record<string, unknown> {
           },
         },
       },
+      '/mcp': {
+        post: {
+          operationId: 'callMcpServer',
+          summary: 'Stateless Streamable HTTP MCP endpoint',
+          description:
+            'Read-only JSON-RPC 2.0 Model Context Protocol endpoint exposing search_articles, get_article, and list_recent_articles. Discoverable via /mcp/server-card (SEP-2127).',
+          responses: {
+            '200': { description: 'JSON-RPC 2.0 response payload.' },
+            '202': { description: 'JSON-RPC notification accepted.' },
+            '400': { description: 'Invalid JSON or JSON-RPC 2.0 envelope.' },
+            '413': { description: 'Request body exceeds 32 KiB.' },
+            '415': { description: 'Content-Type must be application/json.' },
+          },
+        },
+      },
+      '/mcp/server-card': {
+        get: {
+          operationId: 'getMcpServerCard',
+          summary: 'SEP-2127 MCP Server Card',
+          responses: {
+            '200': {
+              description: 'MCP Server Card metadata document.',
+              content: {
+                'application/mcp-server-card+json': {
+                  schema: { type: 'object' },
+                },
+              },
+            },
+          },
+        },
+      },
       '/api/report': {
         post: {
           operationId: 'submitEditorialReport',
@@ -364,6 +404,28 @@ function buildOpenApiPayload(): Record<string, unknown> {
   };
 }
 
+function buildMcpServerCardPayload(): Record<string, unknown> {
+  return {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+    name: MCP_SERVER_NAME,
+    version: MCP_SERVER_VERSION,
+    title: MCP_SERVER_TITLE,
+    description:
+      'Read-only Spanish science journalism: search articles, fact-checks, uncertainty notes, and DOIs.',
+    websiteUrl: `${SITE_ORIGIN}/uso-de-ia/`,
+    repository: {
+      url: 'https://github.com/cortega26/noticiencias',
+    },
+    remotes: [
+      {
+        type: 'streamable-http',
+        url: `${SITE_ORIGIN}/mcp`,
+        supportedProtocolVersions: [...SUPPORTED_PROTOCOL_VERSIONS],
+      },
+    ],
+  };
+}
+
 function buildAiCatalogPayload(): Record<string, unknown> {
   return {
     specVersion: '1.0',
@@ -374,6 +436,17 @@ function buildAiCatalogPayload(): Record<string, unknown> {
       url: SITE_ORIGIN,
     },
     entries: [
+      {
+        identifier: 'urn:air:noticiencias.com:mcp:server',
+        displayName: MCP_SERVER_TITLE,
+        type: 'application/mcp-server-card+json',
+        url: `${SITE_ORIGIN}/mcp/server-card`,
+        representativeQueries: [
+          'Connect to Noticiencias via MCP to search Spanish science journalism',
+          'Fetch structured fact-checks, uncertainty notes, and DOI sources from Noticiencias',
+          'List recent science articles published by Noticiencias using MCP tools',
+        ],
+      },
       {
         identifier: 'urn:air:noticiencias.com:search:api',
         displayName: 'Noticiencias Edge Search API',
@@ -469,6 +542,12 @@ export async function handleAgentDiscovery(
         method,
         JSON.stringify(buildOpenApiPayload(), null, 2),
         'application/openapi+json; charset=utf-8'
+      );
+    case '/mcp/server-card':
+      return respondStatic(
+        method,
+        JSON.stringify(buildMcpServerCardPayload(), null, 2),
+        'application/mcp-server-card+json; charset=utf-8'
       );
     case '/.well-known/ai-catalog.json':
       return respondStatic(

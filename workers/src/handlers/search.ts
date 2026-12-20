@@ -318,7 +318,7 @@ function queryParsedIndex(
   return hits;
 }
 
-interface RawSearchParams {
+export interface RawSearchParams {
   query: string;
   limit: string | null;
   offset: string | null;
@@ -334,11 +334,11 @@ export interface SearchQueryResult {
   results: SearchHit[];
 }
 
-type SearchExecutionResult =
+export type SearchExecutionResult =
   | { ok: true; data: SearchQueryResult }
   | { ok: false; status: number; message: string };
 
-async function executeSearchQuery(
+export async function executeSearchQuery(
   originUrl: URL,
   params: RawSearchParams
 ): Promise<SearchExecutionResult> {
@@ -457,7 +457,7 @@ function formatTags(tags: string | string[] | undefined): string | null {
   return cleaned.length > 0 ? cleaned.join(', ') : null;
 }
 
-function formatAgentSearchMarkdown(origin: string, result: SearchQueryResult): string {
+export function formatAgentSearchMarkdown(origin: string, result: SearchQueryResult): string {
   const safeQuery = sanitizeInlineMarkdown(result.query);
   const lines: string[] = [
     `# Search results for: "${safeQuery}"`,
@@ -507,7 +507,7 @@ function formatAgentSearchHelp(origin: string): string {
   ].join('\n');
 }
 
-async function readBoundedText(request: Request, maxBytes: number): Promise<string | null> {
+export async function readBoundedText(request: Request, maxBytes: number): Promise<string | null> {
   if (!request.body) return '';
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];

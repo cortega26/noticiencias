@@ -7,6 +7,8 @@
  *   GET  /api/health  — health check
  *
  * Handles agent & API discovery endpoints at the edge:
+ *   POST      /mcp                                            — Read-only Streamable HTTP MCP
+ *   GET       /mcp/server-card                                — SEP-2127 MCP Server Card
  *   GET/QUERY /.well-known/search                             — Search for Agents (Markdown)
  *   GET       /.well-known/api-catalog                        — RFC 9727 API Catalog
  *   GET       /openapi.json                                   — OpenAPI 3.1 spec
@@ -31,6 +33,7 @@ import {
   HOMEPAGE_MARKDOWN_FRONTMATTER,
   handleAgentDiscovery,
 } from './handlers/agentDiscovery';
+import { handleMcp } from './handlers/mcp';
 import { handleReport } from './handlers/report';
 import { handleAgentSearch, handleSearch } from './handlers/search';
 import { handleHealth } from './handlers/status';
@@ -114,6 +117,10 @@ export default {
 
     if (pathname.startsWith('/api/')) {
       return routeApi(request, env, pathname, method);
+    }
+
+    if (pathname === '/mcp') {
+      return handleMcp(request);
     }
 
     if (pathname === '/.well-known/search') {
