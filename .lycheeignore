@@ -25,6 +25,8 @@ wedocs\.unep\.org
 # runner GET; the DOI is the canonical, permanent identifier of the source.
 ^https?://(dx\.)?doi\.org/10\.
 pnas\.org
+# Elsevier/ScienceDirect permanently answers 403 to non-browser/runner probes.
+sciencedirect\.com
 
 # Specific sources returned 403 to the GitHub runner on 2026-11-03. These
 # exceptions also affect the weekly audit and require separate manual review.
