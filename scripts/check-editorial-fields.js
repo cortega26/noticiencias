@@ -58,6 +58,13 @@ const EVIDENCE_SUBJECT_TYPES = new Set([
 const PUBLICATION_STATUSES = new Set(['peer_reviewed', 'preprint', 'conference', 'other']);
 const SOURCE_ROLES = new Set(['primary', 'secondary']);
 const DOI_PATTERN = /^10\.\d{4,}\/.+/;
+// Matches unrendered inline LaTeX math (e.g. `$τ$`, `$\alpha$`, `$CO_2$`)
+// without flagging normal currency values like `$500` or `$10 millones`.
+const RAW_LATEX_PATTERN = /\$[^$\d\s][^$]{0,40}\$/;
+
+function hasRawLatex(value) {
+  return typeof value === 'string' && RAW_LATEX_PATTERN.test(value);
+}
 
 function isAbsoluteUrl(value) {
   if (typeof value !== 'string' || value.length === 0) return false;
@@ -110,6 +117,15 @@ function collectEditorialDiagnostics() {
     }
 
     diagnostics.v2Count++;
+
+    if (hasRawLatex(fm.title)) {
+      diagnostics.errors.push(`${slug}: title contiene delimitadores LaTeX sin renderizar ($...$)`);
+    }
+    if (hasRawLatex(fm.excerpt)) {
+      diagnostics.errors.push(
+        `${slug}: excerpt contiene delimitadores LaTeX sin renderizar ($...$)`
+      );
+    }
 
     // summary_points
     if (!fm.summary_points) {
@@ -240,7 +256,18 @@ function collectEditorialDiagnostics() {
       fm.sources.forEach((source, index) => {
         validateSourceRole(slug, source, index, diagnostics.errors);
         validateSourceDoi(slug, source, index, diagnostics.errors);
+        if (source && hasRawLatex(source.title)) {
+          diagnostics.errors.push(
+            `${slug}: sources[${index}].title contiene delimitadores LaTeX sin renderizar ($...$)`
+          );
+        }
       });
+
+      if (!fm.sources.some((source) => source && source.role === 'primary')) {
+        diagnostics.errors.push(
+          `${slug}: sources debe incluir al menos una fuente con role: primary`
+        );
+      }
     }
 
     // P0-02: evidence model

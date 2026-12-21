@@ -59,6 +59,10 @@ describe('editorial categorization preserves published URLs', () => {
         .get()
         .find((schema) => schema['@type'] === 'NewsArticle');
       expect(article.articleSection).toBe(section);
+      expect(Array.isArray(article.keywords)).toBe(true);
+      expect(article.keywords.length).toBeGreaterThan(0);
+      expect(Array.isArray(article.citation)).toBe(true);
+      expect(article.citation.length).toBeGreaterThan(0);
       expect(readFileSync(join(process.cwd(), 'dist/sitemap-0.xml'), 'utf8')).toContain(
         `https://noticiencias.com${path}`
       );
