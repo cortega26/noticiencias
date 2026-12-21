@@ -5,10 +5,16 @@ import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import astrowind from './src/integration';
 
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import slugify from 'limax';
 import { safeRead } from './src/utils/safeFs';
 import { safeYamlLoad } from './src/integration/utils/loadConfig.ts';
+import {
+  configuredCategorySections,
+  MIN_INDEXABLE_CATEGORY_POSTS,
+} from './src/utils/categorySections.ts';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Ahrefs Site Audit flagged 150 noindexed /temas/[tag]/ URLs in the sitemap
@@ -25,6 +31,30 @@ const tagPathname = siteYamlConfig?.apps?.blog?.tag?.pathname ?? 'tag';
 const tagBasePath = `/${String(tagPathname)
   .replace(/^\/+|\/+$/g, '')
   .toLowerCase()}/`;
+
+// Thin category archives (< MIN_INDEXABLE_CATEGORY_POSTS) emit
+// `robots: { index: false }` in src/pages/categorias/[category]/[...page].astro.
+// Exclude those same routes from the sitemap so noindex URLs never leak in.
+const categoryPathname = siteYamlConfig?.apps?.blog?.category?.pathname ?? 'category';
+const categoryBasePath = `/${String(categoryPathname)
+  .replace(/^\/+|\/+$/g, '')
+  .toLowerCase()}/`;
+const categoryCounts = new Map(configuredCategorySections.map((section) => [section.slug, 0]));
+const postsDir = path.resolve(__dirname, 'src/content/posts');
+for (const entry of fs.readdirSync(postsDir)) {
+  if (!/\.(md|mdx)$/.test(entry)) continue;
+  const raw = safeRead(path.join('src/content/posts', entry));
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fmMatch) continue;
+  const fm = safeYamlLoad(fmMatch[1]);
+  const primaryCategory = Array.isArray(fm?.categories) ? fm.categories[0] : undefined;
+  if (!primaryCategory) continue;
+  const slug = slugify(String(primaryCategory)).toLowerCase();
+  categoryCounts.set(slug, (categoryCounts.get(slug) ?? 0) + 1);
+}
+const thinCategoryPrefixes = Array.from(categoryCounts.entries())
+  .filter(([, count]) => count < MIN_INDEXABLE_CATEGORY_POSTS)
+  .map(([slug]) => `${categoryBasePath}${slug}/`);
 
 // Legacy `/article-NNN/` URLs (indexed before posts moved to descriptive
 // slugs) and hub paths that never had a page. Static hosting has no server
@@ -44,14 +74,19 @@ export default defineConfig({
   redirects: legacyRedirects,
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/buscar') &&
-        !page.includes('/search.json') &&
-        !page.includes('/social-manifest.json') &&
-        !page.includes('/admin/') &&
-        !page.includes('/llm-md/') &&
-        new URL(page).pathname.replace(/\/+$/, '') !== '/reportar-problema' &&
-        !page.includes(tagBasePath),
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return (
+          !page.includes('/buscar') &&
+          !page.includes('/search.json') &&
+          !page.includes('/social-manifest.json') &&
+          !page.includes('/admin/') &&
+          !page.includes('/llm-md/') &&
+          pathname.replace(/\/+$/, '') !== '/reportar-problema' &&
+          !page.includes(tagBasePath) &&
+          !thinCategoryPrefixes.some((prefix) => pathname.startsWith(prefix))
+        );
+      },
     }),
     mdx(),
     icon({
