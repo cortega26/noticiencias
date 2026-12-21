@@ -91,6 +91,12 @@ override covers the older 6.x and 7.x ranges selected by Cheerio and Astro's
 SVG optimizer; keep it while those dependency chains still resolve to affected
 versions.
 
+Cheerio 1.2.0 and its HTML adapter and stream parser request `parse5` 7.x.
+The root override resolves those requests to 8.1.1 for GHSA-wp8c-jm64-5g84.
+Remove it once all three resolve to patched versions on their own. Verify
+with `npm ls parse5`, `npm audit --include=dev --audit-level=low` and the
+dist and social tests on Node 24.
+
 ### Search Flow
 
 1. `src/pages/search.json.js` reads `getCollection('posts')` during build.
