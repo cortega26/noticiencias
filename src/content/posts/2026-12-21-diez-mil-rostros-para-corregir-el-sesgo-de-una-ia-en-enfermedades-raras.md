@@ -54,13 +54,10 @@ sources:
     date: '2026-12-01'
     role: secondary
   - title: Analysis of next-generation phenotyping performance for rare diseases across global populations in the GestaltMatcher Database
-    url: https://doi.org/10.1038/s41588-026-02868-5
+    url: https://www.nature.com/articles/s41588-026-02868-5
     role: primary
     publisher: Nature Genetics
     doi: 10.1038/s41588-026-02868-5
-  - title: Analysis of next-generation phenotyping performance for rare diseases across global populations in the GestaltMatcher Database - Nature Genetics
-    url: https://www.nature.com/articles/s41588-026-02868-5
-    role: primary
 evidence_subject_type: computational
 evidence_detail: Análisis computacional y entrenamiento del modelo GestaltMatcher usando 10,980 retratos de 8,346 pacientes con 581 condiciones genéticas raras
 publication_status: peer_reviewed
@@ -94,7 +91,7 @@ Para las familias afectadas, este vacío tiene consecuencias directas. Muchos pa
 
 Para medir el impacto real de la diversidad en estos algoritmos, los primeros coautores Hellen Lesmann y Alexander Hustinx, junto con el consorcio internacional, evaluaron el sistema de inteligencia artificial GestaltMatcher.
 
-El equipo reunió un conjunto de datos global sin precedentes: 10,980 fotografías frontales pertenecientes a 8,346 pacientes diagnosticados con 581 trastornos genéticos raros. Esta colección fue posible gracias al Consorcio Internacional de la Base de Datos GestaltMatcher, una red en la que 138 médicos de 106 instituciones alrededor del mundo aportaron 1,493 imágenes inéditas.
+El equipo reunió un conjunto de datos global de 10,980 fotografías frontales pertenecientes a 8,346 pacientes diagnosticados con 581 trastornos genéticos raros. Esta colección fue posible gracias al Consorcio Internacional de la Base de Datos GestaltMatcher, una red en la que 138 médicos de 106 instituciones alrededor del mundo aportaron 1,493 imágenes inéditas.
 
 Al entrenar el modelo con esta muestra diversa, la precisión para identificar trastornos en poblaciones previamente subrepresentadas dio un salto promedio superior a 17 puntos porcentuales. Al mismo tiempo, la precisión para los pacientes de ascendencia europea se mantuvo en el mismo nivel alto de antes, demostrando que incluir diversidad no perjudica a ningún grupo.
 
