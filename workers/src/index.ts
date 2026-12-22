@@ -57,6 +57,12 @@ function addVaryAccept(headers: Headers): void {
   }
 }
 
+function isRssFeedPath(pathname: string): boolean {
+  return (
+    pathname === '/rss.xml' || (pathname.startsWith('/temas/') && pathname.endsWith('/rss.xml'))
+  );
+}
+
 function addHomepageLinkHeaders(headers: Headers): void {
   headers.append('Link', HOMEPAGE_LINK_ENTRIES.join(', '));
 }
@@ -176,6 +182,16 @@ export default {
     }
 
     const originResponse = await fetch(request);
+
+    // RSS XML feeds cannot carry HTML `<meta name="robots">` tags; emitting
+    // `X-Robots-Tag: noindex, nofollow` at the edge keeps `/rss.xml` and
+    // `/temas/*/rss.xml` out of Google Search Console's "Crawled - currently
+    // not indexed" bucket without blocking RSS readers.
+    if (isRssFeedPath(pathname)) {
+      const rssResponse = new Response(originResponse.body, originResponse);
+      rssResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return rssResponse;
+    }
 
     // RFC 9110 §12.5.5: only the HTML representation actually varies by
     // Accept (it has a Markdown counterpart); non-HTML assets (images,

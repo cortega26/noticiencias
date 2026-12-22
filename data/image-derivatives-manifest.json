@@ -2491,6 +2491,34 @@
       }
     ]
   },
+  "~/assets/images/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "4060fcab106c1297",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.1376.avif"
+      }
+    ]
+  },
   "~/assets/images/default.png": {
     "originalWidth": 1024,
     "originalHeight": 572,

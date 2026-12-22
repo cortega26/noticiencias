@@ -55,7 +55,7 @@ sources:
   - title: Constraints on Dynamical Dark Energy from Multiple Probes in the Full Dark Energy Survey
     url: https://arxiv.org/abs/2605.27221
     role: primary
-  - title: 'Dispu$τ$able: the high cost of a low optical depth'
+  - title: 'Dispuτable: the high cost of a low optical depth'
     url: https://arxiv.org/abs/2504.16932
     role: primary
 evidence_subject_type: observational

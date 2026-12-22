@@ -230,9 +230,12 @@ Canonical URLs should resolve through `getCanonical()` in `src/utils/permalinks.
   sitemap (`astro.config.mjs`'s `sitemap.filter` — `@astrojs/sitemap` does
   emit JSON endpoint routes); `scripts/dist-sanity.js` asserts the manifest
   matches the built routes and stays out of the sitemap.
-- `/reportar-problema/` deliberately uses `noindex` and is excluded from the
-  sitemap. The dist sanity check also compares sitemap HTML pages with their
-  emitted robots directives so other `noindex` pages cannot silently leak in.
+- `/reportar-problema/` and thin category archives with fewer than
+  `MIN_INDEXABLE_CATEGORY_POSTS` (4) posts (`src/utils/categorySections.ts`,
+  `src/pages/categorias/[category]/[...page].astro`) deliberately use `noindex`
+  and are excluded from the sitemap (`astro.config.mjs`'s `sitemap.filter`).
+  The dist sanity check also compares sitemap HTML pages with their emitted
+  robots directives so other `noindex` pages cannot silently leak in.
 - Social publishing (`scripts/social/publish.js`, admin CLI
   `scripts/social/operate.js`, Buffer adapter
   `scripts/social/providers/buffer.js`, Bluesky adapter

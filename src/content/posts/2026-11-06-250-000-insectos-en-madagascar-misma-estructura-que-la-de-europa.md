@@ -56,6 +56,7 @@ sources:
     url: https://biorxiv.org/content/10.64898/2026.11.04.764147v1?rss=1
     publisher: bioRxiv
     date: '2026-11-06'
+    role: primary
 requires_uncertainty_note: true
 uncertainty_note: Es un preprint sin revisión por pares; la cifra de 250.000 especies es una cota inferior conservadora derivada de un inventario incompleto, y la explicación por fuerzas globales sigue siendo una inferencia.
 social:

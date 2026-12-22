@@ -181,6 +181,41 @@ describe('check-editorial-fields', () => {
     expect(result.errors[0].message).toContain('reviewer_profile_url');
   });
 
+  it('rejects v2 posts without any primary source', () => {
+    const repoRoot = makeRepo();
+    writePost(repoRoot, '2026-04-02-secondary-only.md', {
+      ...BASE_V2,
+      sources: [{ title: 'News coverage', url: 'https://example.com/news', role: 'secondary' }],
+    });
+
+    const result = runCheck(repoRoot);
+
+    expect(result.exitCode).toBe(1);
+    expect(result.errors[0].message).toContain('al menos una fuente con role: primary');
+  });
+
+  it('rejects unrendered LaTeX delimiters in source titles while allowing currency figures', () => {
+    const repoRoot = makeRepo();
+    writePost(repoRoot, '2026-04-02-latex.md', {
+      ...BASE_V2,
+      title: 'Un fondo de $10 millones impulsa el estudio',
+      sources: [
+        {
+          title: 'Dispu$τ$able: the high cost of a low optical depth',
+          url: 'https://arxiv.org/abs/2504.16932',
+          role: 'primary',
+        },
+      ],
+    });
+
+    const result = runCheck(repoRoot);
+
+    expect(result.exitCode).toBe(1);
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0].message).toContain('sources[0].title');
+    expect(result.errors[0].message).toContain('LaTeX');
+  });
+
   it('skips v1 posts', () => {
     const repoRoot = makeRepo();
     writePost(repoRoot, '2026-04-02-v1.md', {
