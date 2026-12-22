@@ -97,6 +97,21 @@ Remove it once all three resolve to patched versions on their own. Verify
 with `npm ls parse5`, `npm audit --include=dev --audit-level=low` and the
 dist and social tests on Node 24.
 
+Cheerio 1.2.0 (`cheerio-select`, `css-select`, `htmlparser2`) and Astro's
+`svgo` 4.1.0 (`css-select` 6.0.0) also resolve `domutils` 3.x, while
+`@tailwindcss/typography` and `eslint-plugin-astro` resolve
+`postcss-selector-parser` 7.x. The root overrides pin `postcss-selector-parser`
+to 7.2.1 (for GHSA-67xj-gfww-g738) and scope `svgo > css-select` to 7.0.0
+(which pulls `domutils` 4.1.2), keeping `npm audit --omit=dev --audit-level=low`
+at 0 vulnerabilities. Because dev-only `cheerio-select` 2.1.0 still calls
+`DomUtils.isTag` (removed in `domutils` 4.x), `scripts/check-npm-audit.js`
+(`npm run check:audit` in `.github/workflows/content-guard.yml`) enforces zero
+production vulnerabilities while allowing the 6 `domutils` 3.x dev-only GHSAs
+(`GHSA-42h4-gpjh-8xhf`, `GHSA-qx47-vpjg-465w`, `GHSA-f3vc-4w2g-4762`,
+`GHSA-5pwf-qwq7-cwxj`, `GHSA-pvqx-4ghw-x6gp`, `GHSA-67qx-9g9r-35qr`) under an
+explicit expiry date (`2027-01-22`). Remove the override and allowlist once
+upstream `svgo` and `cheerio-select` select patched ranges natively.
+
 ### Search Flow
 
 1. `src/pages/search.json.js` reads `getCollection('posts')` during build.
