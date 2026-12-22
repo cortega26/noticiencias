@@ -3,8 +3,9 @@ title: 66 asteroides giran tan rápido que deberían despedazarse
 schema_version: 2
 date: 2026-12-17
 author: Noticiencias AI
+permalink: 'ciencia/2026-12-17-66-asteroides-giran-tan-rapido-que-deberian-despedazarse'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - asteroide
   - observatorio vera c rubin

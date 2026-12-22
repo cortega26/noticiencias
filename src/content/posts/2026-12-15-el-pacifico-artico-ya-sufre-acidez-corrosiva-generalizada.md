@@ -3,8 +3,9 @@ title: El Pacífico ártico ya sufre acidez corrosiva generalizada
 schema_version: 2
 date: 2026-12-15
 author: Noticiencias AI
+permalink: 'tecnologia/2026-12-15-el-pacifico-artico-ya-sufre-acidez-corrosiva-generalizada'
 categories:
-  - Tecnología
+  - Ciencia
 tags:
   - acidificación oceánica
   - ártico

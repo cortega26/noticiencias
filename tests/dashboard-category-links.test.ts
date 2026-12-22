@@ -50,6 +50,7 @@ describe('dashboard category links', () => {
       ['Arqueología', 'arqueologia'],
       ['Física', 'fisica'],
       ['Química', 'quimica'],
+      ['Matemática', 'matematica'],
       ['Salud Pública', 'salud-publica'],
     ];
 

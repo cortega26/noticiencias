@@ -39,6 +39,7 @@ describe('navigation data', () => {
       'Toda la sección',
       'Física',
       'Química',
+      'Matemática',
       'Biología',
     ]);
 
@@ -47,6 +48,7 @@ describe('navigation data', () => {
       .map((link) => link.text);
     expect(topLevelTexts).not.toContain('Física');
     expect(topLevelTexts).not.toContain('Química');
+    expect(topLevelTexts).not.toContain('Matemática');
     expect(topLevelTexts).not.toContain('Biología');
   });
 

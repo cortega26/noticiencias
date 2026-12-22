@@ -3,8 +3,9 @@ title: 'Salud y esports: qué pueden decir las encuestas y qué no'
 schema_version: 2
 date: 2026-08-28
 author: Noticiencias AI
+permalink: 'ciencia/2026-08-28-las-sesiones-largas-de-esports-danan-tu-espalda'
 categories:
-  - Ciencia
+  - Salud
 tags:
   - lesion lumbar
   - síndrome túnel carpiano

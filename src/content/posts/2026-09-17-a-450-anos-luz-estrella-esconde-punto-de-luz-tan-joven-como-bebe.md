@@ -3,8 +3,9 @@ title: Elias 2-24 b, un planeta joven detectado dentro de un disco de gas y polv
 schema_version: 2
 date: 2026-09-17
 author: Noticiencias AI
+permalink: 'ciencia/2026-09-17-a-450-anos-luz-estrella-esconde-punto-de-luz-tan-joven-como-bebe'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - elias 2 24 b
   - exoplaneta joven

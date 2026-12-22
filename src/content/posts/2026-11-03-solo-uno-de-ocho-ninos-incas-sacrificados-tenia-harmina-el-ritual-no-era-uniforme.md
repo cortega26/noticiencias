@@ -3,8 +3,9 @@ title: 'Solo uno de ocho niños incas sacrificados tenía harmina: el ritual no 
 schema_version: 2
 date: 2026-11-03
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-03-solo-uno-de-ocho-ninos-incas-sacrificados-tenia-harmina-el-ritual-no-era-uniforme'
 categories:
-  - Ciencia
+  - Arqueología
 tags:
   - capacocha
   - harmina

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { fetchPosts } from '~/utils/blog';
+import { configuredCategorySections } from '~/utils/categorySections';
 import { getPermalink, getCanonical } from '~/utils/permalinks';
 
 export const GET: APIRoute = async () => {
@@ -12,17 +13,10 @@ export const GET: APIRoute = async () => {
   const llmsFullUrl = String(getCanonical(getPermalink('/llms-full.txt')));
   const hypeUrl = String(getCanonical(getPermalink('/recursos/detector-de-hype/')));
 
-  const sections = [
-    { name: 'Ciencia', slug: 'ciencia' },
-    { name: 'Astronomía', slug: 'astronomia' },
-    { name: 'Salud', slug: 'salud' },
-    { name: 'Tecnología', slug: 'tecnologia' },
-    { name: 'Editorial', slug: 'editorial' },
-    { name: 'Física', slug: 'fisica' },
-    { name: 'Química', slug: 'quimica' },
-    { name: 'Biología', slug: 'biologia' },
-    { name: 'Arqueología', slug: 'arqueologia' },
-  ];
+  const sections = configuredCategorySections.map(({ title, slug }) => ({
+    name: title,
+    slug,
+  }));
 
   let output = `# Noticiencias\n`;
   output += `> Ciencia en español, con fuentes, contexto y límites de la evidencia.\n\n`;

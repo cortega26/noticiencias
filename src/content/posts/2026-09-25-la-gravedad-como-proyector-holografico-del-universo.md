@@ -3,8 +3,9 @@ title: 'AdS/CFT: qué propone la holografía y qué sigue abierto'
 schema_version: 2
 date: 2026-09-25
 author: Noticiencias AI
+permalink: 'ciencia/2026-09-25-la-gravedad-como-proyector-holografico-del-universo'
 categories:
-  - Ciencia
+  - Física
 tags:
   - gravedad
   - holograma

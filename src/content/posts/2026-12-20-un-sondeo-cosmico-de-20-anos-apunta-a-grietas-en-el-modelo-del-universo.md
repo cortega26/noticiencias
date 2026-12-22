@@ -3,8 +3,9 @@ title: Un sondeo cósmico de 20 años apunta a grietas en el modelo del universo
 schema_version: 2
 date: 2026-12-20
 author: Noticiencias AI
+permalink: 'tecnologia/2026-12-20-un-sondeo-cosmico-de-20-anos-apunta-a-grietas-en-el-modelo-del-universo'
 categories:
-  - Tecnología
+  - Astronomía
 tags:
   - energía oscura
   - cosmología

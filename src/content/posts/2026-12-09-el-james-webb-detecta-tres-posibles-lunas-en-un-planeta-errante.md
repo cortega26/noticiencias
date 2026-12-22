@@ -3,8 +3,9 @@ title: El James Webb detecta tres posibles lunas en un planeta errante
 schema_version: 2
 date: 2026-12-09
 author: Noticiencias AI
+permalink: 'ciencia/2026-12-09-el-james-webb-detecta-tres-posibles-lunas-en-un-planeta-errante'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - exoluna
   - telescopio espacial james webb

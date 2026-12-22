@@ -3,8 +3,9 @@ title: ¿Sangre fosilizada de 115 millones de años? Hallazgo en Brasil y sus du
 schema_version: 2
 date: 2026-11-06
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-06-sangre-fosilizada-de-115-millones-de-anos-hallazgo-en-brasil-y-sus-dudas'
 categories:
-  - Ciencia
+  - Biología
 tags:
   - aratasaurus
   - hausmannita

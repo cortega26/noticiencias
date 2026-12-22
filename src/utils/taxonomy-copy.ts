@@ -138,6 +138,16 @@ export const configuredCategorySections: CategorySection[] = [
       'bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/30 dark:text-amber-300 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800',
   },
   {
+    slug: 'matematica',
+    title: 'Matemática',
+    description: 'Teoremas, demostraciones, modelos matemáticos, geometría y estadística.',
+    icon: 'tabler:math-function',
+    navGroup: 'ciencia',
+
+    color:
+      'bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-900/30 dark:text-rose-300 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800',
+  },
+  {
     slug: 'biologia',
     title: 'Biología',
     description: 'Vida no humana, genética, evolución y biodiversidad.',

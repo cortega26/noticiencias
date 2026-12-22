@@ -3,8 +3,9 @@ title: El enigma cuántico elemental que planean medir con átomos ultrafríos
 schema_version: 2
 date: 2026-11-26
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-26-el-tropiezo-de-la-fisica-cuantica-al-medir-cuanto-tarda-una-particula'
 categories:
-  - Ciencia
+  - Física
 tags:
   - física cuántica
   - átomo ultrafrío

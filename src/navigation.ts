@@ -10,7 +10,7 @@ function categoryLink({ title, slug }: CategorySection) {
 }
 
 // Primary navigation stays at six content entries. Sub-disciplines of Ciencia
-// (Física, Química, Biología) are nested under their parent instead of
+// (Física, Química, Matemática, Biología) are nested under their parent instead of
 // competing with it at the same level; the rest lives under "Más" together
 // with Series. Footer still lists every section.
 const primarySections = configuredCategorySections.filter(({ navGroup }) => navGroup === 'primary');
