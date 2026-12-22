@@ -3,8 +3,9 @@ title: 'Las plantas envían a los hongos una enorme cantidad de carbono cada añ
 schema_version: 2
 date: 2026-10-15
 author: Noticiencias AI
+permalink: 'ciencia/2026-10-15-los-hongos-bajo-tus-pies-absorben-13-000-millones-de-toneladas-de-co2-anuales'
 categories:
-  - Ciencia
+  - Biología
 tags:
   - hongo
   - micorriza

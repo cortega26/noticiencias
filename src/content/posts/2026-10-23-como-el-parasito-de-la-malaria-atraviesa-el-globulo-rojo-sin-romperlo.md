@@ -5,8 +5,9 @@ date: 2026-10-23
 corrected_at: '2026-11-02'
 correction_summary: 'Se precisaron las observaciones y sus límites clínicos: el inhibidor experimental se une a AMA1 y, en el ensayo, impide formar el complejo; no se probó su eficacia en otros parásitos ni como tratamiento. Se atribuyó a Quanta Magazine la entrevista citada.'
 author: Noticiencias AI
+permalink: 'ciencia/2026-10-23-como-el-parasito-de-la-malaria-atraviesa-el-globulo-rojo-sin-romperlo'
 categories:
-  - Ciencia
+  - Salud
 tags:
   - malaria
   - plasmodium

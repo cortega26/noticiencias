@@ -3,8 +3,9 @@ title: 'Nuevas guías cardíacas: por qué el riesgo se vigila desde los 3 años
 schema_version: 2
 date: 2026-12-17
 author: Noticiencias AI
+permalink: 'ciencia/2026-12-17-nuevas-guias-cardiacas-por-que-el-riesgo-se-vigila-desde-los-3-anos'
 categories:
-  - Ciencia
+  - Salud
 tags:
   - aterosclerosis
   - enfermedad cardiovascular

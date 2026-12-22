@@ -3,8 +3,9 @@ title: ¿Qué efectos tiene un rayo sin rasguños visibles?
 schema_version: 2
 date: 2026-08-10
 author: Noticiencias AI
+permalink: 'ciencia/2026-08-10-que-efectos-tiene-un-rayo-sin-rasgunos-visibles'
 categories:
-  - Ciencia
+  - Salud
 tags:
   - rayo
   - áfrica

@@ -5,8 +5,9 @@ date: 2026-10-24
 corrected_at: '2026-11-03'
 correction_summary: 'Se distinguió una explicación basada en simulaciones de una observación directa, se reconocieron observaciones y modelos previos, y se precisaron la atribución y la fecha de la cobertura. Se matizó una ficha que presentaba como obligatoria la revisión de perfiles atmosféricos. El 3 de noviembre se acotaron un subtítulo y una afirmación sobre mediciones a esta nube.'
 author: Noticiencias AI
+permalink: 'tecnologia/2026-10-24-un-modelo-explica-una-nube-marciana-de-1-600-km-con-fisica-teorica-nunca-observada'
 categories:
-  - Tecnología
+  - Astronomía
 tags:
   - nube alargada arsia mons
   - nucleación homogénea

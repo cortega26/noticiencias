@@ -5,8 +5,9 @@ date: 2026-10-27
 corrected_at: '2026-11-03'
 correction_summary: 'Se precisaron las muestras y las dataciones; se retiraron afirmaciones no demostradas sobre aislamiento, lugar de muerte y pigmentación, y se aclararon los límites del ADN de Chufín. Se precisó la proposición no verificada de la ficha sobre el alcance del estudio.'
 author: Noticiencias AI
+permalink: 'ciencia/2026-10-27-por-que-una-mujer-de-30-000-anos-obliga-a-reescribir-la-historia-genetica-de-europa'
 categories:
-  - Ciencia
+  - Arqueología
 tags:
   - genoma antiguo
   - gravetiense

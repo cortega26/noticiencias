@@ -5,8 +5,9 @@ date: 2026-10-28
 corrected_at: '2026-11-02'
 correction_summary: 'Se aclararon los periodos y la dependencia entre conjuntos de datos; se retiraron un plazo no verificado para impactos concretos y una comparación concluyente con transiciones geológicas. Se precisaron la formación de la masa de agua y el papel de la circulación en el cambio de salinidad.'
 author: Noticiencias AI
+permalink: 'tecnologia/2026-10-28-el-oceano-austral-invierte-30-anos-de-enfrescamiento-en-solo-una-decada'
 categories:
-  - Tecnología
+  - Ciencia
 tags:
   - antártida
   - agua intermedia antártica
