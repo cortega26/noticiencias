@@ -3,8 +3,9 @@ title: 'Un implante que elimina la glucosa en vez de moverla: prueba en ratones'
 schema_version: 2
 date: 2026-11-03
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-03-un-implante-que-elimina-la-glucosa-en-vez-de-moverla-prueba-en-ratones'
 categories:
-  - Ciencia
+  - Salud
 tags:
   - implante electroquímico
   - gluconato

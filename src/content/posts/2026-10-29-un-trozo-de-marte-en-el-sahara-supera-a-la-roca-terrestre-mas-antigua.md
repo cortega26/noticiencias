@@ -5,8 +5,9 @@ date: 2026-10-29
 corrected_at: '2026-11-02'
 correction_summary: 'Se incorporaron los estudios primarios, se precisaron los límites de la antigüedad y las inferencias sobre el agua, y se identificó la imagen documental. Se corrigieron la atribución de una entrevista, el nombre de la especialista y afirmaciones no demostradas sobre el viaje del meteorito y futuras muestras.'
 author: Noticiencias AI
+permalink: 'ciencia/2026-10-29-un-trozo-de-marte-en-el-sahara-supera-a-la-roca-terrestre-mas-antigua'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - teghaza 001
   - marte

@@ -246,6 +246,21 @@ describe('worker Markdown negotiation (ADR-0008)', () => {
     const response = await fetchThrough(get('/_astro/some-chunk.css'));
 
     expect(response.headers.get('X-Frame-Options')).toBeNull();
+    expect(response.headers.get('X-Robots-Tag')).toBeNull();
+  });
+
+  it('emits X-Robots-Tag: noindex, nofollow on root and topic RSS feeds without altering other XML routes', async () => {
+    fetchSpy.mockResolvedValue(assetResponse('<rss></rss>', 'application/xml; charset=utf-8'));
+
+    const rootRss = await fetchThrough(get('/rss.xml'));
+    expect(rootRss.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect(rootRss.headers.get('Vary')).toBe('Accept-Encoding');
+
+    const topicRss = await fetchThrough(get('/temas/coral/rss.xml'));
+    expect(topicRss.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+
+    const sitemap = await fetchThrough(get('/sitemap-0.xml'));
+    expect(sitemap.headers.get('X-Robots-Tag')).toBeNull();
   });
 
   it('serves /llms.txt with Search-for-Agents YAML frontmatter when / requests Accept: text/markdown', async () => {

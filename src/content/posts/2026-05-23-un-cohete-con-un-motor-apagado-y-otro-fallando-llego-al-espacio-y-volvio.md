@@ -3,8 +3,9 @@ title: Starship amerizó tras su vuelo de prueba, pero el propulsor no completó
 schema_version: 1
 date: 2026-05-23
 author: Noticiencias AI
+permalink: 'ciencia/2026-05-23-un-cohete-con-un-motor-apagado-y-otro-fallando-llego-al-espacio-y-volvio'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - starship v3
   - spacex

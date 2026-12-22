@@ -3,7 +3,7 @@ import { getStaticPathsBlogCategory } from '~/utils/blog';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import SectionFront from '~/components/common/SectionFront.astro';
 import Pagination from '~/components/common/Pagination.astro';
-import { configuredCategorySections } from '~/utils/categorySections';
+import { configuredCategorySections, MIN_INDEXABLE_CATEGORY_POSTS } from '~/utils/categorySections';
 import { getTopicFrequency } from '~/utils/hub';
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
@@ -15,6 +15,8 @@ const {
   categoryPosts = [],
 } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
 const configuredCategory = configuredCategorySections.find((item) => item.slug === category?.slug);
+const totalCategoryPosts = categoryPosts.length || page.total;
+const isIndexableCategory = totalCategoryPosts >= MIN_INDEXABLE_CATEGORY_POSTS;
 const topics = getTopicFrequency(categoryPosts.length ? categoryPosts : page.data, 8);
 
 const baseDesc =
@@ -34,7 +36,7 @@ const metadata = {
       : `Artículos y noticias de ${category?.title || ''}`,
   description: `${baseDesc}${extra}${pageSuffix}`,
   robots: {
-    index: true,
+    index: isIndexableCategory,
     follow: true,
   },
 };

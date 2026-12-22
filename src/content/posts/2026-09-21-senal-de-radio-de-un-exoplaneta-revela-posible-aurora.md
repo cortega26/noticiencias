@@ -3,8 +3,9 @@ title: Una señal de radio localizada en Beta Pictoris b apunta a una posible au
 schema_version: 2
 date: 2026-09-21
 author: Redacción de Noticiencias
+permalink: 'ciencia/2026-09-21-senal-de-radio-de-un-exoplaneta-revela-posible-aurora'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - exoplaneta
   - ondas de radio

@@ -454,6 +454,69 @@
       }
     ]
   },
+  "~/assets/images/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "84ab43f01db6437e",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-19-the-ai-supertelescope-that-could-transform-the-universe.84ab43f01db6437e.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "c8a7c03b0bf71da0",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.c8a7c03b0bf71da0.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.c8a7c03b0bf71da0.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.c8a7c03b0bf71da0.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.c8a7c03b0bf71da0.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.c8a7c03b0bf71da0.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.c8a7c03b0bf71da0.1376.avif"
+      }
+    ]
+  },
   "~/assets/images/2026-11-24-gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.png": {
     "originalWidth": 1672,
     "originalHeight": 941,
@@ -556,6 +619,76 @@
         "format": "avif",
         "objectKey": "posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-11-25-tiny-robots-deliver-treatments-to-the-brain.e9511acade7990bd.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.png": {
+    "originalWidth": 1672,
+    "originalHeight": 941,
+    "hash": "e87a585b70c70805",
+    "variants": [
+      {
+        "width": 400,
+        "height": 225,
+        "format": "avif",
+        "objectKey": "posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 507,
+        "format": "avif",
+        "objectKey": "posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "format": "avif",
+        "objectKey": "posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.1400.avif"
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "format": "avif",
+        "objectKey": "posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.1672.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-26-ultracold-atoms-could-help-unravel-a-major-flaw-in-quantum-theory.e87a585b70c70805.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.png": {
+    "originalWidth": 1536,
+    "originalHeight": 1024,
+    "hash": "94f2e09bc86c4d41",
+    "variants": [
+      {
+        "width": 400,
+        "height": 267,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 600,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.900.avif"
+      },
+      {
+        "width": 1400,
+        "height": 933,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.1400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.1400.avif"
+      },
+      {
+        "width": 1536,
+        "height": 1024,
+        "format": "avif",
+        "objectKey": "posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.1536.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-11-30-how-a-quarry-saved-an-indiana-city-from-flooding-the-freak-event-is-a-model-for-future-flood-control.94f2e09bc86c4d41.1536.avif"
       }
     ]
   },
@@ -2131,6 +2264,258 @@
         "format": "avif",
         "objectKey": "posts/2026-12-09-el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast.2260dc3c42d2b2b7.1672.avif",
         "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast.2260dc3c42d2b2b7.1672.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "238984db6d03f1d7",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.238984db6d03f1d7.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.238984db6d03f1d7.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.238984db6d03f1d7.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.238984db6d03f1d7.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.238984db6d03f1d7.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-09-exomoons-at-last-astronomers-spy-three-candidates-around-a-single-world.238984db6d03f1d7.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "e744b717267f6db6",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.e744b717267f6db6.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.e744b717267f6db6.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.e744b717267f6db6.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.e744b717267f6db6.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.e744b717267f6db6.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-14-a-protein-folding-expert-would-like-a-word-with-mathematicians.e744b717267f6db6.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "5f05a89c7c4e6a96",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.5f05a89c7c4e6a96.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.5f05a89c7c4e6a96.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.5f05a89c7c4e6a96.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.5f05a89c7c4e6a96.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.5f05a89c7c4e6a96.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-15-arctic-saw-record-greening-worsening-ocean-acidification-in-2026.5f05a89c7c4e6a96.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "0ee349a117ed31e8",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.0ee349a117ed31e8.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.0ee349a117ed31e8.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.0ee349a117ed31e8.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.0ee349a117ed31e8.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.0ee349a117ed31e8.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-16-climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months.0ee349a117ed31e8.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "48d34e0b4a35a54e",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.48d34e0b4a35a54e.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.48d34e0b4a35a54e.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.48d34e0b4a35a54e.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.48d34e0b4a35a54e.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.48d34e0b4a35a54e.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-17-new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it.48d34e0b4a35a54e.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "5ee5423ae165e0de",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.5ee5423ae165e0de.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.5ee5423ae165e0de.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.5ee5423ae165e0de.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.5ee5423ae165e0de.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.5ee5423ae165e0de.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-17-these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they.5ee5423ae165e0de.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-18-edible-battery-noodles-used-to-power-implants.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "8fecc2d9711fdbf8",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-18-edible-battery-noodles-used-to-power-implants.8fecc2d9711fdbf8.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-18-edible-battery-noodles-used-to-power-implants.8fecc2d9711fdbf8.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-18-edible-battery-noodles-used-to-power-implants.8fecc2d9711fdbf8.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-18-edible-battery-noodles-used-to-power-implants.8fecc2d9711fdbf8.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-18-edible-battery-noodles-used-to-power-implants.8fecc2d9711fdbf8.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-18-edible-battery-noodles-used-to-power-implants.8fecc2d9711fdbf8.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "f85fb87910b9be33",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.f85fb87910b9be33.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.f85fb87910b9be33.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.f85fb87910b9be33.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.f85fb87910b9be33.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.f85fb87910b9be33.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-20-the-biggest-finding-of-a-20-year-cosmological-survey-is-that-something-is-missing.f85fb87910b9be33.1376.avif"
+      }
+    ]
+  },
+  "~/assets/images/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.jpg": {
+    "originalWidth": 1376,
+    "originalHeight": 768,
+    "hash": "4060fcab106c1297",
+    "variants": [
+      {
+        "width": 400,
+        "height": 223,
+        "format": "avif",
+        "objectKey": "posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.400.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.400.avif"
+      },
+      {
+        "width": 900,
+        "height": 502,
+        "format": "avif",
+        "objectKey": "posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.900.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.900.avif"
+      },
+      {
+        "width": 1376,
+        "height": 768,
+        "format": "avif",
+        "objectKey": "posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.1376.avif",
+        "url": "https://www.cdn.noticiencias.com/posts/2026-12-22-a-better-battery-with-help-from-parasitic-reactions.4060fcab106c1297.1376.avif"
       }
     ]
   },

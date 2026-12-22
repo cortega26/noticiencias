@@ -88,6 +88,10 @@ const publisherOrg = {
 };
 
 const wordCount = post.wordCount;
+const articleKeywords = (post.tags ?? []).map((tag) => tag.title).filter(Boolean);
+const primaryCitations = (sourceFallback ?? [])
+  .filter((source) => source.role === 'primary' && Boolean(source.url))
+  .map((source) => source.url);
 
 const schema = serializeJsonLd({
   '@context': 'https://schema.org',
@@ -98,6 +102,8 @@ const schema = serializeJsonLd({
   datePublished: post.publishDate.toISOString(),
   dateModified: (post.updateDate ?? post.publishDate).toISOString(),
   articleSection: post.category?.title,
+  ...(articleKeywords.length > 0 ? { keywords: articleKeywords } : {}),
+  ...(primaryCitations.length > 0 ? { citation: primaryCitations } : {}),
   author: [
     {
       '@type': institutionalAuthor ? 'Organization' : 'Person',

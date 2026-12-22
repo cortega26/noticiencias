@@ -3,8 +3,9 @@ title: 'Un asteroide de 700 metros rota cada 1,88 minutos, más rápido de lo es
 schema_version: 1
 date: 2026-05-15
 author: Noticiencias AI
+permalink: 'ciencia/2026-05-15-un-asteroide-de-700-metros-rota-cada-1-88-minutos-desafiando-teorias-astronomicas'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - observatorio vera c rubin
   - cerro pachon

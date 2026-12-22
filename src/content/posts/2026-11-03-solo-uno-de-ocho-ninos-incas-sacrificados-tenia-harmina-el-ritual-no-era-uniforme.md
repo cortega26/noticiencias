@@ -3,8 +3,9 @@ title: 'Solo uno de ocho niños incas sacrificados tenía harmina: el ritual no 
 schema_version: 2
 date: 2026-11-03
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-03-solo-uno-de-ocho-ninos-incas-sacrificados-tenia-harmina-el-ritual-no-era-uniforme'
 categories:
-  - Ciencia
+  - Arqueología
 tags:
   - capacocha
   - harmina
@@ -58,10 +59,12 @@ sources:
     url: https://scientificamerican.com/article/incan-children-were-given-hallucinogens-before-they-were-sacrificed-to-the-gods/
     publisher: Scientific American
     date: '2026-11-03'
+    role: secondary
   - title: Toxicological studies on the Inca frozen mummies from volcanoes in Peru and Argentina
     url: https://doi.org/10.15184/aqy.2026.10439
     publisher: Antiquity
     date: '2026-11-03'
+    role: primary
 requires_uncertainty_note: true
 uncertainty_note: La harmina apareció en uno de ocho individuos; con una muestra tan pequeña no se puede generalizar al ritual capacocha en su conjunto, y no se descartan sustancias que la tecnología actual no detecta.
 social:

@@ -3,8 +3,9 @@ title: 'El eclipse de 2027 durará más de seis minutos… si estás en el lugar
 schema_version: 2
 date: 2026-08-28
 author: Noticiencias AI
+permalink: 'ciencia/2026-08-28-el-eclipse-solar-de-2027-durara-seis-minutos-y-veintitres-segundos'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - eclipse solar
   - '2027'

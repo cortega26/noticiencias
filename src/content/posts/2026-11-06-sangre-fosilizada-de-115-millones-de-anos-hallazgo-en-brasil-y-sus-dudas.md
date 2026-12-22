@@ -3,8 +3,9 @@ title: ¿Sangre fosilizada de 115 millones de años? Hallazgo en Brasil y sus du
 schema_version: 2
 date: 2026-11-06
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-06-sangre-fosilizada-de-115-millones-de-anos-hallazgo-en-brasil-y-sus-dudas'
 categories:
-  - Ciencia
+  - Biología
 tags:
   - aratasaurus
   - hausmannita
@@ -59,10 +60,12 @@ sources:
     url: https://sciencenews.org/article/evidence-dinosaur-blood-fossilize
     publisher: Science News
     date: '2026-11-06'
+    role: secondary
   - title: Heme signatures in mineralized red blood cells within vascular canals of a 115-million-year-old dinosaur bone
     url: https://pubmed.ncbi.nlm.nih.gov/42970671/
     publisher: Proceedings of the National Academy of Sciences (PNAS), doi 10.1073/pnas.2614248123
     date: '2026-11-02'
+    role: primary
 requires_uncertainty_note: true
 uncertainty_note: 'El hallazgo es preliminar y debatido: según una paleontóloga independiente, las señales de hemo no se concentran solo en las estructuras candidatas y su forma difiere de la de los glóbulos rojos de aves y reptiles actuales.'
 social:

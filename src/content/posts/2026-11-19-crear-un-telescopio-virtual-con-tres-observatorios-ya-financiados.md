@@ -3,8 +3,9 @@ title: Crear un telescopio virtual con tres observatorios ya financiados
 schema_version: 2
 date: 2026-11-19
 author: Noticiencias AI
+permalink: 'ciencia/2026-11-19-crear-un-telescopio-virtual-con-tres-observatorios-ya-financiados'
 categories:
-  - Ciencia
+  - Astronomía
 tags:
   - inteligencia artificial
   - observatorio vera c rubin
