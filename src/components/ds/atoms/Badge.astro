@@ -2,7 +2,7 @@
 import { Icon } from 'astro-icon/components';
 
 interface Props {
-  variant?: 'default' | 'success' | 'warning' | 'error' | 'info';
+  variant?: 'default' | 'accent' | 'success' | 'warning' | 'error' | 'info';
   size?: 'sm' | 'md';
   icon?: string;
   class?: string;
@@ -13,6 +13,7 @@ const { variant = 'default', size = 'md', icon, class: className = '', ...rest }
 
 const variants = {
   default: 'bg-surface-highlight text-text-body border-border-subtle',
+  accent: 'bg-indigo-900 text-white dark:bg-indigo-400 dark:text-slate-950 border-transparent',
   success: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100 border-transparent',
   warning:
     'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-100 border-transparent',
