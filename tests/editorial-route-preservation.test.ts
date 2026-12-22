@@ -73,7 +73,7 @@ describe('editorial categorization preserves published URLs', () => {
 describe('thin category archives stay noindex and out of the sitemap', () => {
   const sitemap = () => readFileSync(join(process.cwd(), 'dist/sitemap-0.xml'), 'utf8');
 
-  it.each(['fisica', 'quimica', 'editorial'])(
+  it.each(['fisica', 'quimica', 'editorial', 'matematica'])(
     '/categorias/%s/ emits noindex and is omitted from the sitemap',
     (slug) => {
       const path = `/categorias/${slug}/`;
