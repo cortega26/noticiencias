@@ -59,7 +59,7 @@ sources:
     url: https://www.nature.com/articles/s41598-026-44359-x
     role: primary
   - title: Ley de Promoción y Desarrollo de la Acuicultura
-    url: https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/3D1F9F732533AA3405257C1400615078/$FILE/ley-27460.pdf
+    url: https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/3D1F9F732533AA3405257C1400615078/%24FILE/ley-27460.pdf
     role: primary
 evidence_subject_type: observational
 evidence_detail: Inspecciones submarinas de campo en bahía de Sechura por Imarpe, Sanipes y Direpro, sumadas a mediciones térmicas marinas y proyecciones de vulnerabilidad ecológica.
