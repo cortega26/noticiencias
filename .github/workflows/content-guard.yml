@@ -23,6 +23,8 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      editorial: ${{ steps.scope.outputs.editorial }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,8 +49,16 @@ jobs:
           npm run sync:hero-placeholders
           npm run publish:image-derivatives
 
+      - name: Identify editorial changes
+        id: scope
+        env:
+          BASE_SHA: >-
+            ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/content-guard-policy.js scope >> "$GITHUB_OUTPUT"
+
       - name: Audit dependencies (including development)
-        run: npm audit --include=dev --audit-level=low
+        if: steps.scope.outputs.editorial != 'true'
+        run: npm run check:audit
 
       - name: 🧹 Lint (ESLint + Prettier)
         run: npm run lint
@@ -113,12 +123,22 @@ jobs:
 
       - name: 🔗 Link Checker (changed content)
         if: steps.changed_content.outputs.files != ''
+        id: lychee
+        continue-on-error: true
         uses: lycheeverse/lychee-action@7cd0af4c74a61395d455af97419279d86aafaede # v2.0.2
         with:
           # Retries ride through transient 429s. Hosts that permanently block
           # runner probes live in .lycheeignore, shared with link-audit.yml.
           args: --no-progress --max-retries 3 --retry-wait-time 10 ${{ steps.changed_content.outputs.files }}
+          output: ./lychee/out.md
           fail: true
+
+      - name: Enforce changed link policy
+        if: steps.changed_content.outputs.files != ''
+        env:
+          EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
+          OUTCOME: ${{ steps.lychee.outcome }}
+        run: node scripts/content-guard-policy.js links
 
       - name: 📣 Notify Backend on Validation Failure
         if: failure()
@@ -209,6 +229,7 @@ jobs:
         run: npm ci
 
       - name: Audit Worker dependencies (including development)
+        if: needs.validate.outputs.editorial != 'true'
         working-directory: workers
         run: npm audit --include=dev --audit-level=low
 

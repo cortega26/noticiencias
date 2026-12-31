@@ -10,13 +10,10 @@ const { size = 'md', class: className = '' } = Astro.props;
 ---
 
 <Badge
-  variant="default"
+  variant="accent"
   size={size}
   icon="tabler:microscope"
-  class:list={[
-    'bg-indigo-900 text-white dark:bg-indigo-400 dark:text-slate-950 font-bold uppercase tracking-wider border-transparent',
-    className,
-  ]}
+  class:list={['font-bold uppercase tracking-wider', className]}
 >
   Investigación Noticiencias
 </Badge>
