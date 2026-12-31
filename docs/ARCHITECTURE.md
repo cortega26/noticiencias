@@ -112,6 +112,23 @@ production vulnerabilities while allowing the 6 `domutils` 3.x dev-only GHSAs
 explicit expiry date (`2027-01-22`). Remove the override and allowlist once
 upstream `svgo` and `cheerio-select` select patched ranges natively.
 
+### Content Guard and external checks
+
+The editorial checks use glob 15.0.20. The Worker pins ws 8.23.4 for Miniflare.
+
+Content Guard runs both dependency audits on code, configuration, mixed and
+unknown changes. Only diffs confined to Markdown posts and raster article
+images skip these two checks. Installs, lint, build and tests still run.
+Dependency Audit checks both default-branch lockfiles daily at 07:23 UTC
+and on manual dispatch. It updates one issue on failure and closes it after
+both checks pass. A green editorial PR does not certify dependency health.
+
+After retries, changed external links returning only 403, 429, 500, 502,
+503 or 504 produce a warning. These responses cannot establish whether a
+reader can access the source. Review the job summary. Weekly Link Audit
+tracks persistent failures. Other errors (including 400, 404 and 410),
+mixed failures and unreadable failure reports still block publication.
+
 ### Search Flow
 
 1. `src/pages/search.json.js` reads `getCollection('posts')` during build.
