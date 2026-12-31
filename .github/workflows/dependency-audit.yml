@@ -1,0 +1,51 @@
+name: Dependency Audit
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: dependency-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Audit both lockfiles
+        run: |
+          status=0
+          npm run check:audit || status=1
+          npm --prefix workers audit --include=dev --audit-level=low || status=1
+          exit "$status"
+      - name: Track default branch failures
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Dependency audit failed on the default branch'
+          issue=$(gh issue list --state open --limit 200 --json number,title,author \
+            --jq "map(select(.author.login == \"app/github-actions\" and .title == \"$title\"))[0].number // empty")
+          if [ "$RESULT" = success ]; then
+            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Both audits passed. $RUN_URL"; fi
+          elif [ -n "$issue" ]; then
+            gh issue edit "$issue" --body "Inspect both lockfiles and the audit runner. Latest failure $RUN_URL"
+          else
+            gh issue create --title "$title" --body "Inspect both lockfiles and the audit runner. Latest failure $RUN_URL"
+          fi
