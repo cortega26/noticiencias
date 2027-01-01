@@ -12,6 +12,7 @@ type Job = {
 type Workflow = {
   on: {
     schedule?: Array<{ cron: string }>;
+    workflow_run?: { workflows?: string[]; types?: string[]; branches?: string[] };
     workflow_dispatch?: { inputs?: { mode?: { default?: string; options?: string[] } } };
   };
   jobs: Record<string, Job>;
@@ -37,14 +38,23 @@ describe('social-distribution workflow (paced automatic publishing)', () => {
     ]);
   });
 
-  it('has no workflow_run trigger (article deploys must not burst the backlog)', () => {
-    expect(Object.keys(workflow.on)).toEqual(['schedule', 'workflow_dispatch']);
+  it('adds a guarded workflow_run fallback on successful main-branch deploys', () => {
+    expect(Object.keys(workflow.on)).toEqual(['schedule', 'workflow_run', 'workflow_dispatch']);
+    expect(workflow.on.workflow_run).toEqual({
+      workflows: ['Deploy to GitHub Pages'],
+      types: ['completed'],
+      branches: ['main'],
+    });
   });
 
-  it('publishes on schedule only when SOCIAL_PUBLISH_ENABLED is true', () => {
+  it('publishes only when SOCIAL_PUBLISH_ENABLED is true and the trigger is guarded', () => {
     const condition = workflow.jobs.publish.if ?? '';
     expect(condition).toContain("vars.SOCIAL_PUBLISH_ENABLED == 'true'");
     expect(condition).toContain("github.event_name == 'schedule'");
+    expect(condition).toContain("github.event_name == 'workflow_run'");
+    expect(condition).toContain("github.event.workflow_run.conclusion == 'success'");
+    expect(condition).toContain("github.event.workflow_run.head_branch == 'main'");
+    expect(condition).toContain("github.repository == 'cortega26/noticiencias'");
     expect(condition).toContain("inputs.mode == 'publish'");
   });
 
@@ -56,9 +66,13 @@ describe('social-distribution workflow (paced automatic publishing)', () => {
     expect(workflow.jobs.doctor.permissions?.contents).toBe('read');
   });
 
-  it('keeps dry-run scheduled, excludes it for doctor, and gates doctor to manual dispatch', () => {
+  it('keeps dry-run scheduled/deploy-guarded, excludes it for doctor, and gates doctor to manual dispatch', () => {
     const dryRun = workflow.jobs['dry-run'].if ?? '';
     expect(dryRun).toContain("github.event_name == 'schedule'");
+    expect(dryRun).toContain("github.event_name == 'workflow_run'");
+    expect(dryRun).toContain("github.event.workflow_run.conclusion == 'success'");
+    expect(dryRun).toContain("github.event.workflow_run.head_branch == 'main'");
+    expect(dryRun).toContain("github.repository == 'cortega26/noticiencias'");
     expect(dryRun).toContain("inputs.mode != 'doctor'");
     expect(workflow.jobs.doctor.if).toContain("inputs.mode == 'doctor'");
     expect(workflow.jobs.doctor.if).toContain("github.event_name == 'workflow_dispatch'");
