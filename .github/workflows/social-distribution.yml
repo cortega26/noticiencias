@@ -1,18 +1,23 @@
 name: Social Distribution
 
 # Disabled by default: every mutating job is still gated by the repository
-# variable `SOCIAL_PUBLISH_ENABLED == 'true'`. The schedule runs hourly as a
-# heartbeat; the publisher itself enforces the real pacing (at most one new
-# article per run and a 180-minute cooldown read from the ledger), so a
-# delayed or dropped tick is recovered by the next hourly run without a burst.
+# variable `SOCIAL_PUBLISH_ENABLED == 'true'`. The hourly schedule is the
+# primary heartbeat, and a successful `Deploy to GitHub Pages` on main is an
+# additional trigger so a delayed/dropped schedule tick is recovered when an
+# article deploy happens. The publisher itself enforces the real pacing (at
+# most one new article per run and a 180-minute cooldown read from the ledger),
+# so frequent deploys can never burst the backlog.
 # Manual `workflow_dispatch` keeps dry-run/reconcile/publish/doctor modes.
-# There is intentionally no `workflow_run` trigger: article deploys can run
-# often and must never burst the backlog.
+# No push or pull_request trigger is allowed.
 
 on:
   schedule:
     # Hourly heartbeat at minute 17 (off the congested top of the hour).
     - cron: '17 * * * *'
+  workflow_run:
+    workflows: ['Deploy to GitHub Pages']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       mode:
@@ -31,10 +36,14 @@ concurrency:
 jobs:
   dry-run:
     name: Dry run (read-only, default)
-    # Scheduled ticks and manual dispatches (except `doctor`) run the read-only
-    # dry-run first; zero mutations.
+    # Scheduled ticks, successful main-branch deploys and manual dispatches
+    # (except `doctor`) run the read-only dry-run first; zero mutations.
     if: >-
       github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.repository == 'cortega26/noticiencias') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode != 'doctor')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -108,12 +117,17 @@ jobs:
   publish:
     name: Publish (gated, disabled by default)
     needs: dry-run
-    # Disabled by default: requires the explicit opt-in variable plus either a
-    # 3-hourly schedule tick or a manual dispatch with mode=publish to reach
-    # `--execute`. Each run sends at most one article (all enabled platforms).
+    # Disabled by default: requires the explicit opt-in variable plus a
+    # scheduled tick, a successful main-branch deploy, or a manual dispatch
+    # with mode=publish to reach `--execute`. The publisher's own budget and
+    # 180-minute cooldown enforce the real pacing in every case.
     if: >-
       vars.SOCIAL_PUBLISH_ENABLED == 'true' &&
       (github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.repository == 'cortega26/noticiencias') ||
       (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15

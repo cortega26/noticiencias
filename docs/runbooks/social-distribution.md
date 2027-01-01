@@ -8,12 +8,14 @@ Plan 112 closed the reconcile-dispatch gap and wrote this page.
 
 1. `social-distribution.yml` runs on an hourly `schedule`
    (`17 * * * *`; minute 17 avoids GitHub's top-of-hour scheduling
-   congestion) as a heartbeat and on manual `workflow_dispatch`. There is no
-   `workflow_run` trigger: article deploys can happen many times a day and
-   would burst the backlog. The `publish` job runs
+   congestion) as the primary heartbeat, plus a `workflow_run` trigger for a
+   successful `Deploy to GitHub Pages` on `main` in this repository. Article
+   deploys can happen many times a day; they cannot burst the backlog because
+   the publisher enforces its own budget and 180-minute cooldown below.
+   Manual `workflow_dispatch` remains available. The `publish` job runs
    `scripts/social/publish.js --execute` only when
-   `vars.SOCIAL_PUBLISH_ENABLED == 'true'` and the event is either the
-   schedule or a manual dispatch with `mode=publish`.
+   `vars.SOCIAL_PUBLISH_ENABLED == 'true'` and the event is the schedule, a
+   successful main-branch deploy, or a manual dispatch with `mode=publish`.
 2. Pacing is enforced by the publisher, not only by the cron: the publish
    job sets `SOCIAL_MAX_NEW_ARTICLES_PER_RUN=1` and
    `SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES=180`. A new article is deferred
