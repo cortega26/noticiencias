@@ -716,6 +716,32 @@ describe('verifyPublicArticle', () => {
     expect(out.verified?.image_url).toBe(IMG);
   });
 
+  it('accepts the site image CDN as an exact og:image host', async () => {
+    const CDN_IMG = 'https://www.cdn.noticiencias.com/posts/hero.400.avif';
+    const AVIF = Buffer.concat([
+      Buffer.from([0, 0, 0, 0x18]),
+      Buffer.from('ftypavif'),
+      Buffer.alloc(8),
+    ]);
+    const fetchImpl = siteFetch({
+      [CANON]: new Response(pageHtml({ ogImage: CDN_IMG }), { status: 200 }),
+      [CDN_IMG]: new Response(AVIF, { status: 200, headers: { 'content-type': 'image/avif' } }),
+    });
+    const out = await verifyPublicArticle({ article, fetchImpl });
+    expect(out.ok).toBe(true);
+    expect(out.verified?.image_url).toBe(CDN_IMG);
+  });
+
+  it('rejects an unlisted noticiencias.com subdomain for og:image', async () => {
+    const fetchImpl = siteFetch({
+      [CANON]: new Response(pageHtml({ ogImage: 'https://evil.cdn.noticiencias.com/x.jpg' }), {
+        status: 200,
+      }),
+    });
+    const out = await verifyPublicArticle({ article, fetchImpl });
+    expect(out.reasons.map((r) => r.code)).toContain('OG_IMAGE_OFFDOMAIN');
+  });
+
   it('rejects a 200 page whose canonical or og:url disagrees with the manifest', async () => {
     const fetchImpl = siteFetch({
       [CANON]: new Response(pageHtml({ canonical: 'https://noticiencias.com/ciencia/other/' }), {
