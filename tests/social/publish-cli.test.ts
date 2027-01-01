@@ -1,5 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { parseCliFlags, resolveMode, warnStateWriteFailed } from '../../scripts/social/publish.js';
+import {
+  loadConfigFromEnv,
+  parseCliFlags,
+  resolveMode,
+  warnStateWriteFailed,
+} from '../../scripts/social/publish.js';
 
 /**
  * Regression tests for the CLI → mode wiring (social-distribution publish
@@ -64,6 +69,32 @@ describe('resolveMode', () => {
   it('treats a missing or malformed flags object as dry-run', () => {
     expect(resolveMode(undefined)).toBe('dry-run');
     expect(resolveMode({})).toBe('dry-run');
+  });
+});
+
+describe('loadConfigFromEnv pacing', () => {
+  const env = (value?: string) => ({
+    SOCIAL_PUBLISH_ENABLED: 'true',
+    SOCIAL_PLATFORMS: '["facebook"]',
+    ...(value === undefined ? {} : { SOCIAL_MAX_NEW_ARTICLES_PER_RUN: value }),
+  });
+
+  it('reads a positive integer SOCIAL_MAX_NEW_ARTICLES_PER_RUN (trimmed)', () => {
+    expect(loadConfigFromEnv(env('1')).maxNewArticlesPerRun).toBe(1);
+    expect(loadConfigFromEnv(env(' 3 ')).maxNewArticlesPerRun).toBe(3);
+  });
+
+  it('leaves the pacing budget unset for missing, zero, negative, fractional or junk values', () => {
+    for (const value of [undefined, '', '0', '-2', '1.5', 'abc', '1e3']) {
+      expect(loadConfigFromEnv(env(value)).maxNewArticlesPerRun).toBeUndefined();
+    }
+  });
+
+  it('keeps the existing gating and platform parsing intact', () => {
+    const config = loadConfigFromEnv(env('1'));
+    expect(config.publishEnabled).toBe(true);
+    expect(config.enabledPlatforms).toEqual(['facebook']);
+    expect(loadConfigFromEnv({}).publishEnabled).toBe(false);
   });
 });
 

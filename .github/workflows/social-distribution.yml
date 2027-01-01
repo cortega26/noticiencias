@@ -1,19 +1,24 @@
 name: Social Distribution
 
-# Disabled by default: manual `workflow_dispatch` only while social publishing
-# is dormant (`SOCIAL_PUBLISH_ENABLED != 'true'`). Re-add a `workflow_run`
-# trigger on `Deploy to GitHub Pages` only when live social distribution is
-# explicitly enabled.
+# Disabled by default: every mutating job is still gated by the repository
+# variable `SOCIAL_PUBLISH_ENABLED == 'true'`. When enabled, the 3-hourly
+# schedule publishes one pending article per run (to all enabled platforms);
+# manual `workflow_dispatch` keeps dry-run/reconcile/publish/doctor modes.
+# There is intentionally no `workflow_run` trigger: article deploys can run
+# often, and the fixed schedule is what paces the backlog.
 
 on:
+  schedule:
+    # One article every 3 hours until the pending manifest backlog is drained.
+    - cron: '0 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry-run (default, read-only), reconcile, or publish (publish still requires vars.SOCIAL_PUBLISH_ENABLED=true)'
+        description: 'dry-run (default, read-only), reconcile, publish (requires vars.SOCIAL_PUBLISH_ENABLED=true), or doctor (read-only Buffer/provider check)'
         required: false
         default: 'dry-run'
         type: choice
-        options: [dry-run, reconcile, publish]
+        options: [dry-run, reconcile, publish, doctor]
 
 permissions: {}
 
@@ -24,8 +29,11 @@ concurrency:
 jobs:
   dry-run:
     name: Dry run (read-only, default)
-    # Manual dispatches always allowed (they default to dry-run, zero mutations).
-    if: github.event_name == 'workflow_dispatch'
+    # Scheduled ticks and manual dispatches (except `doctor`) run the read-only
+    # dry-run first; zero mutations.
+    if: >-
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'doctor')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -58,14 +66,53 @@ jobs:
           BLUESKY_PDS_URL: ${{ vars.BLUESKY_PDS_URL }}
         run: node scripts/social/publish.js
 
+  doctor:
+    name: Doctor (read-only provider check)
+    # Manual dispatch with mode=doctor only. Reads the ledger and Buffer
+    # organization/channels; never sends, writes or mutates anything.
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'doctor'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Social provider doctor (read-only)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          SOCIAL_PUBLISH_ENABLED: ${{ vars.SOCIAL_PUBLISH_ENABLED }}
+          SOCIAL_PLATFORMS: ${{ vars.SOCIAL_PLATFORMS }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+          BUFFER_FACEBOOK_CHANNEL_ID: ${{ vars.BUFFER_FACEBOOK_CHANNEL_ID }}
+          BUFFER_X_CHANNEL_ID: ${{ vars.BUFFER_X_CHANNEL_ID }}
+          BUFFER_LINKEDIN_CHANNEL_ID: ${{ vars.BUFFER_LINKEDIN_CHANNEL_ID }}
+          BLUESKY_DID: ${{ vars.BLUESKY_DID }}
+          BLUESKY_PDS_URL: ${{ vars.BLUESKY_PDS_URL }}
+        run: node scripts/social/operate.js doctor
+
   publish:
     name: Publish (gated, disabled by default)
     needs: dry-run
-    # Disabled by default: requires both the explicit opt-in variable and a
-    # manual dispatch with mode=publish to reach `--execute`.
+    # Disabled by default: requires the explicit opt-in variable plus either a
+    # 3-hourly schedule tick or a manual dispatch with mode=publish to reach
+    # `--execute`. Each run sends at most one article (all enabled platforms).
     if: >-
       vars.SOCIAL_PUBLISH_ENABLED == 'true' &&
-      github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'
+      (github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -98,6 +145,10 @@ jobs:
           BUFFER_LINKEDIN_CHANNEL_ID: ${{ vars.BUFFER_LINKEDIN_CHANNEL_ID }}
           BLUESKY_DID: ${{ vars.BLUESKY_DID }}
           BLUESKY_PDS_URL: ${{ vars.BLUESKY_PDS_URL }}
+          # Pacing: at most one new article per run; its enabled platforms are
+          # still all sent together. Combined with the 3-hourly schedule this
+          # yields one article every ~3 hours until the backlog is drained.
+          SOCIAL_MAX_NEW_ARTICLES_PER_RUN: '1'
         run: node scripts/social/publish.js --execute
 
   reconcile:
