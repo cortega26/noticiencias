@@ -111,7 +111,7 @@ function successPayload(post: Record<string, unknown>) {
 // --- create() ------------------------------------------------------------
 
 describe('createBufferClient().create', () => {
-  it('sends assets + needsApproval explicitly and maps a scheduled post to ACCEPTED', async () => {
+  it('sends Facebook link preview via metadata.facebook.linkAttachment and assets: []', async () => {
     const { client, fetchImpl } = baseClient({
       CreatePost: (call) =>
         successPayload({
@@ -133,10 +133,34 @@ describe('createBufferClient().create', () => {
     expect(input.schedulingType).toBe('automatic');
     expect(input.needsApproval).toBe(false);
     expect(input.saveToDraft).toBe(false);
-    expect(input.assets).toEqual([{ link: { url: CANONICAL } }]);
+    // Buffer's AssetInput no longer has a `link` field; a link card is
+    // metadata on the service, never an asset, and is exclusive with assets.
+    expect(input.assets).toEqual([]);
+    expect(input.metadata).toEqual({
+      facebook: { type: 'post', linkAttachment: { url: CANONICAL } },
+    });
   });
 
-  it('sends assets: [] for X (no parallel link asset)', async () => {
+  it('sends LinkedIn link preview via metadata.linkedin.linkAttachment and assets: []', async () => {
+    const { client, fetchImpl } = baseClient({
+      CreatePost: () =>
+        successPayload({ id: 'post-li', status: 'scheduled', channelId: 'li-channel-1' }),
+    });
+    const post = makeSocialPost(
+      {
+        title: 'Los físicos miden la duración del eclipse solar total',
+        description: 'Un estudio internacional describe el fenómeno en detalle.',
+        canonical_url: CANONICAL,
+      },
+      { platform: 'linkedin', account_key: 'li-channel-1' }
+    );
+    await client.create({ channelId: 'li-channel-1', post });
+    const input = (fetchImpl.calls[0].body.variables as { input: Record<string, unknown> }).input;
+    expect(input.assets).toEqual([]);
+    expect(input.metadata).toEqual({ linkedin: { linkAttachment: { url: CANONICAL } } });
+  });
+
+  it('sends assets: [] and no metadata for X (no parallel link asset)', async () => {
     const { client, fetchImpl } = baseClient({
       CreatePost: () =>
         successPayload({ id: 'post-x', status: 'scheduled', channelId: 'x-channel-1' }),
@@ -144,6 +168,7 @@ describe('createBufferClient().create', () => {
     await client.create({ channelId: 'x-channel-1', post: xPost() });
     const input = (fetchImpl.calls[0].body.variables as { input: Record<string, unknown> }).input;
     expect(input.assets).toEqual([]);
+    expect(input.metadata).toBeUndefined();
   });
 
   it('maps status=sent to PUBLISHED with providerId + externalUrl', async () => {

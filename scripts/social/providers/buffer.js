@@ -488,20 +488,29 @@ export function createBufferClient(config) {
     if (!isNonEmptyString(post.text)) {
       throw new BufferError('CONFIG', 'post.text is empty');
     }
-    // FB/LinkedIn: a link asset carries the canonical; X: no parallel asset
-    // (the URL lives only in the text), plan §10/§13. `assets` and
+    // Buffer's current CreatePostInput schema: `assets` holds only media
+    // (image/video/document). A link preview is NOT an asset; it goes in
+    // `metadata.{service}.linkAttachment` (supported on Facebook and
+    // LinkedIn) and is mutually exclusive with a non-empty assets array.
+    // X has no link card: its URL stays only in the text. `assets` and
     // `needsApproval` are ALWAYS sent explicitly per §13's discrepancy note.
-    const assets =
-      post.link_card && isNonEmptyString(post.link_card.uri)
-        ? [{ link: { url: post.link_card.uri } }]
-        : [];
+    const linkUrl =
+      post.link_card && isNonEmptyString(post.link_card.uri) ? post.link_card.uri : null;
+    const metadata =
+      linkUrl && post.platform === 'facebook'
+        ? // Facebook metadata requires its service-specific post type.
+          { facebook: { type: 'post', linkAttachment: { url: linkUrl } } }
+        : linkUrl && post.platform === 'linkedin'
+          ? { linkedin: { linkAttachment: { url: linkUrl } } }
+          : null;
 
     const input = {
       channelId,
       text: post.text,
       schedulingType: 'automatic',
       mode: 'shareNow',
-      assets,
+      assets: [],
+      ...(metadata ? { metadata } : {}),
       needsApproval,
       saveToDraft,
     };
