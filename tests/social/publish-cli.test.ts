@@ -73,10 +73,11 @@ describe('resolveMode', () => {
 });
 
 describe('loadConfigFromEnv pacing', () => {
-  const env = (value?: string) => ({
+  const env = (value?: string, extra: Record<string, string> = {}) => ({
     SOCIAL_PUBLISH_ENABLED: 'true',
     SOCIAL_PLATFORMS: '["facebook"]',
     ...(value === undefined ? {} : { SOCIAL_MAX_NEW_ARTICLES_PER_RUN: value }),
+    ...extra,
   });
 
   it('reads a positive integer SOCIAL_MAX_NEW_ARTICLES_PER_RUN (trimmed)', () => {
@@ -84,10 +85,31 @@ describe('loadConfigFromEnv pacing', () => {
     expect(loadConfigFromEnv(env(' 3 ')).maxNewArticlesPerRun).toBe(3);
   });
 
-  it('leaves the pacing budget unset for missing, zero, negative, fractional or junk values', () => {
+  it('fails closed to one article per run for missing, zero, negative, fractional or junk values', () => {
     for (const value of [undefined, '', '0', '-2', '1.5', 'abc', '1e3']) {
-      expect(loadConfigFromEnv(env(value)).maxNewArticlesPerRun).toBeUndefined();
+      expect(loadConfigFromEnv(env(value)).maxNewArticlesPerRun).toBe(1);
     }
+  });
+
+  it('defaults to a 180-minute cooldown and parses an explicit interval', () => {
+    expect(loadConfigFromEnv(env('1')).minNewArticleIntervalMs).toBe(180 * 60_000);
+    expect(
+      loadConfigFromEnv(env('1', { SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES: '45' }))
+        .minNewArticleIntervalMs
+    ).toBe(45 * 60_000);
+    expect(
+      loadConfigFromEnv(env('1', { SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES: 'junk' }))
+        .minNewArticleIntervalMs
+    ).toBe(180 * 60_000);
+  });
+
+  it('rejects malformed or unknown SOCIAL_PLATFORMS instead of silently disabling everything', () => {
+    for (const bad of ['not-json', '{}', '["facebook","myspace"]', '[1]']) {
+      expect(() => loadConfigFromEnv({ ...env('1'), SOCIAL_PLATFORMS: bad })).toThrow(
+        /SOCIAL_PLATFORMS/
+      );
+    }
+    expect(loadConfigFromEnv({ ...env('1'), SOCIAL_PLATFORMS: '[]' }).enabledPlatforms).toEqual([]);
   });
 
   it('keeps the existing gating and platform parsing intact', () => {

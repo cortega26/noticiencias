@@ -260,6 +260,41 @@ const LIST_POSTS_QUERY = `
   }
 `;
 
+/**
+ * GraphQL contract needed by create(). Buffer changed AssetInput in Dec 2026
+ * (removed the `link` field; link cards moved to metadata.*.linkAttachment).
+ * A drift here must fail the preflight loudly instead of surfacing as an
+ * ambiguous createPost row.
+ */
+export const BUFFER_SCHEMA_REQUIREMENTS = Object.freeze({
+  createPostInput: Object.freeze([
+    'channelId',
+    'text',
+    'schedulingType',
+    'mode',
+    'assets',
+    'metadata',
+    'needsApproval',
+    'saveToDraft',
+  ]),
+  assetInput: Object.freeze(['image', 'video', 'document']),
+  postInputMetaData: Object.freeze(['facebook', 'linkedin']),
+  facebookPostMetadataInput: Object.freeze(['type', 'linkAttachment']),
+  linkedinPostMetadataInput: Object.freeze(['linkAttachment']),
+  linkAttachmentInput: Object.freeze(['url']),
+});
+
+const SCHEMA_CHECK_QUERY = `
+  query SchemaCheck {
+    createPostInput: __type(name: "CreatePostInput") { inputFields { name } }
+    assetInput: __type(name: "AssetInput") { inputFields { name } }
+    postInputMetaData: __type(name: "PostInputMetaData") { inputFields { name } }
+    facebookPostMetadataInput: __type(name: "FacebookPostMetadataInput") { inputFields { name } }
+    linkedinPostMetadataInput: __type(name: "LinkedInPostMetadataInput") { inputFields { name } }
+    linkAttachmentInput: __type(name: "LinkAttachmentInput") { inputFields { name } }
+  }
+`;
+
 // --- pure result classification --------------------------------------------
 
 /**
@@ -815,10 +850,61 @@ export function createBufferClient(config) {
     };
   }
 
+  /**
+   * Read-only introspection preflight for the createPost input contract.
+   * Never throws: returns `{ ok: true }` or `{ ok: false, reason, missing }`
+   * so callers can fail closed with a clear warning.
+   * @returns {Promise<{ ok: boolean, reason?: string, missing?: Record<string, string[]> }>}
+   */
+  async function checkSchema() {
+    let result;
+    let json;
+    try {
+      ({ result, json } = await graphql(SCHEMA_CHECK_QUERY, {}));
+    } catch (error) {
+      const be = wrapTransport(error, 'checkSchema');
+      return { ok: false, reason: `schema introspection failed: ${be.message}`, missing: {} };
+    }
+    const cls = classifyStatus(result.status, result.headers);
+    if (cls !== ERROR_CLASS.OK) {
+      return {
+        ok: false,
+        reason: `schema introspection failed (HTTP ${result.status})`,
+        missing: {},
+      };
+    }
+    if (Array.isArray(json?.errors) && json.errors.length > 0 && json?.data == null) {
+      return { ok: false, reason: 'schema introspection returned GraphQL errors', missing: {} };
+    }
+    const data = json?.data ?? {};
+    const missing = {};
+    for (const [alias, required] of Object.entries(BUFFER_SCHEMA_REQUIREMENTS)) {
+      const typeNode = data[alias];
+      const fields = Array.isArray(typeNode?.inputFields)
+        ? typeNode.inputFields.map((field) => field?.name).filter(Boolean)
+        : null;
+      if (!fields) {
+        missing[alias] = [...required];
+        continue;
+      }
+      const absent = required.filter((name) => !fields.includes(name));
+      if (absent.length > 0) missing[alias] = absent;
+    }
+    if (Object.keys(missing).length > 0) {
+      return {
+        ok: false,
+        reason: 'Buffer GraphQL schema is missing expected input fields',
+        missing,
+      };
+    }
+    return { ok: true };
+  }
+
   return {
     discoverOrganizations,
     discoverChannels,
     inspectChannels,
+    checkSchema,
     create,
     get,
     list,

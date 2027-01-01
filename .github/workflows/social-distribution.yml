@@ -1,17 +1,18 @@
 name: Social Distribution
 
 # Disabled by default: every mutating job is still gated by the repository
-# variable `SOCIAL_PUBLISH_ENABLED == 'true'`. When enabled, the 3-hourly
-# schedule publishes one pending article per run (to all enabled platforms);
-# manual `workflow_dispatch` keeps dry-run/reconcile/publish/doctor modes.
+# variable `SOCIAL_PUBLISH_ENABLED == 'true'`. The schedule runs hourly as a
+# heartbeat; the publisher itself enforces the real pacing (at most one new
+# article per run and a 180-minute cooldown read from the ledger), so a
+# delayed or dropped tick is recovered by the next hourly run without a burst.
+# Manual `workflow_dispatch` keeps dry-run/reconcile/publish/doctor modes.
 # There is intentionally no `workflow_run` trigger: article deploys can run
-# often, and the fixed schedule is what paces the backlog.
+# often and must never burst the backlog.
 
 on:
   schedule:
-    # One article every 3 hours until the pending manifest backlog is drained.
-    # Minute 17 (not 0) avoids GitHub's top-of-hour scheduling congestion.
-    - cron: '17 */3 * * *'
+    # Hourly heartbeat at minute 17 (off the congested top of the hour).
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -147,9 +148,10 @@ jobs:
           BLUESKY_DID: ${{ vars.BLUESKY_DID }}
           BLUESKY_PDS_URL: ${{ vars.BLUESKY_PDS_URL }}
           # Pacing: at most one new article per run; its enabled platforms are
-          # still all sent together. Combined with the 3-hourly schedule this
-          # yields one article every ~3 hours until the backlog is drained.
+          # still all sent together. The ledger-backed cooldown enforces at
+          # least 180 minutes between new articles regardless of trigger.
           SOCIAL_MAX_NEW_ARTICLES_PER_RUN: '1'
+          SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES: '180'
         run: node scripts/social/publish.js --execute
 
   reconcile:

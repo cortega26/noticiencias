@@ -26,8 +26,8 @@ const publishStep = workflow.jobs.publish.steps?.find((s) =>
 );
 
 describe('social-distribution workflow (paced automatic publishing)', () => {
-  it('schedules one run every 3 hours and exposes dispatch modes including doctor', () => {
-    expect(workflow.on.schedule).toEqual([{ cron: '17 */3 * * *' }]);
+  it('schedules an hourly heartbeat and exposes dispatch modes including doctor', () => {
+    expect(workflow.on.schedule).toEqual([{ cron: '17 * * * *' }]);
     expect(workflow.on.workflow_dispatch?.inputs?.mode?.default).toBe('dry-run');
     expect(workflow.on.workflow_dispatch?.inputs?.mode?.options).toEqual([
       'dry-run',
@@ -48,8 +48,9 @@ describe('social-distribution workflow (paced automatic publishing)', () => {
     expect(condition).toContain("inputs.mode == 'publish'");
   });
 
-  it('caps the publish run at one new article and keeps write scope only there', () => {
+  it('caps the publish run at one new article with a 180-minute cooldown and keeps write scope only there', () => {
     expect(String(publishStep?.env?.SOCIAL_MAX_NEW_ARTICLES_PER_RUN)).toBe('1');
+    expect(String(publishStep?.env?.SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES)).toBe('180');
     expect(workflow.jobs.publish.permissions?.contents).toBe('write');
     expect(workflow.jobs['dry-run'].permissions?.contents).toBe('read');
     expect(workflow.jobs.doctor.permissions?.contents).toBe('read');

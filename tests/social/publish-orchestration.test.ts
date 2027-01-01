@@ -136,9 +136,17 @@ type Scenario = {
   selectors?: { articleId?: string; platform?: string };
   cap?: number;
   manifestChanged?: boolean;
+  failFirst?: boolean;
+  minIntervalMs?: number;
+  nowFn?: () => number;
+  stateStore?: ReturnType<typeof memoryLedger>;
+  schema?: { ok: boolean; reason?: string; missing?: Record<string, string[]> };
 };
 
-function bufferFixture(create: (input: PublishInput) => Promise<PublishResult>) {
+function bufferFixture(
+  create: (input: PublishInput) => Promise<PublishResult>,
+  schema: { ok: boolean; reason?: string; missing?: Record<string, string[]> } = { ok: true }
+) {
   const unexpectedCall = async () => {
     throw new Error('Unexpected Buffer call in the candidate fixture');
   };
@@ -150,6 +158,7 @@ function bufferFixture(create: (input: PublishInput) => Promise<PublishResult>) 
     discoverOrganizations: unexpectedCall,
     discoverChannels: unexpectedCall,
     inspectChannels: unexpectedCall,
+    checkSchema: async () => schema,
   };
 }
 
@@ -158,10 +167,20 @@ async function runScenario({
   selectors,
   cap = 2,
   manifestChanged = false,
+  failFirst = false,
+  minIntervalMs = 0,
+  nowFn = now,
+  stateStore: providedStateStore,
+  schema,
 }: Scenario = {}) {
   const fetchManifest = vi.fn(async () => rawManifest).mockResolvedValueOnce(rawManifest);
   if (manifestChanged) fetchManifest.mockResolvedValueOnce(`${rawManifest}\n`);
-  const fetchImpl = vi.fn(async (url: string) => publicArticleResponse(url));
+  const fetchImpl = vi.fn(async (url: string) => {
+    if (failFirst && url === first.canonical_url) {
+      return new Response('missing', { status: 404 });
+    }
+    return publicArticleResponse(url);
+  });
   const create = vi
     .fn(
       async ({ channelId, post }: PublishInput): Promise<PublishResult> => ({
@@ -175,6 +194,7 @@ async function runScenario({
       providerId: 'first-id',
       evidence: {},
     }));
+  const stateStore = providedStateStore ?? memoryLedger();
 
   const summary = await runDistribution({
     mode: 'publish',
@@ -187,22 +207,23 @@ async function runScenario({
       repository: repo,
       defaultBranch: 'main',
       maxNewArticlesPerRun: cap,
+      minNewArticleIntervalMs: minIntervalMs,
       pollDelaysMs: [],
     },
     session: { runId: '456', attempt: 1 },
-    now,
+    now: nowFn,
     rng: () => 0,
     sleep: async () => {},
     fetchManifest,
     fetchImpl,
     githubDeps: { fetchImpl: async (url: string) => actionsResponse(url) },
-    stateStore: memoryLedger(),
-    bufferClient: bufferFixture(create),
+    stateStore,
+    bufferClient: bufferFixture(create, schema),
   });
   expect(summary.trust).toBe('verified');
   const sends = create.mock.calls.map(([{ channelId, post }]) => [post.canonical_url, channelId]);
   const verified = fetchImpl.mock.calls.map(([url]) => url).filter((url) => url !== imageUrl);
-  return { summary, sends, verified };
+  return { summary, sends, verified, stateStore };
 }
 
 async function seedAmbiguousBlueskyLedger() {
@@ -330,7 +351,7 @@ describe('social publish candidate orchestration', () => {
       cap: 1,
       selectors: { articleId: second.social.id, platform: 'all' },
     });
-    expect(verified).toEqual(Array(3).fill(second.canonical_url));
+    expect(verified).toEqual([second.canonical_url]);
     expect(sends).toEqual([
       [second.canonical_url, 'channel-fb'],
       [second.canonical_url, 'channel-x'],
@@ -419,5 +440,129 @@ describe('social publish candidate orchestration', () => {
 
     const { state } = await loadState({ store: stateStore });
     expect(state.articles[first.social.id]?.platforms.bluesky).toBeUndefined();
+  });
+
+  it('does not let a CHECK_FAILED article consume the per-run budget or block later articles', async () => {
+    const { sends, verified, summary } = await runScenario({
+      cap: 1,
+      failFirst: true,
+    });
+    expect(sends).toEqual([
+      [second.canonical_url, 'channel-fb'],
+      [second.canonical_url, 'channel-x'],
+      [second.canonical_url, 'channel-li'],
+    ]);
+    expect(verified).toEqual([first.canonical_url, second.canonical_url]);
+    expect(summary.sent).toContainEqual(
+      expect.objectContaining({
+        social_id: first.social.id,
+        platform: 'facebook',
+        result: 'CHECK_FAILED',
+      })
+    );
+    expect(summary.deferred_new_article_budget).toBe(0);
+    expect(summary).toHaveProperty('exit_code', 1);
+  });
+
+  it('enforces the new-article cooldown within a run even when the cap is higher', async () => {
+    const { sends, verified, summary } = await runScenario({
+      cap: 2,
+      minIntervalMs: 180 * 60_000,
+    });
+    expect(sends).toEqual([
+      [first.canonical_url, 'channel-fb'],
+      [first.canonical_url, 'channel-x'],
+      [first.canonical_url, 'channel-li'],
+    ]);
+    expect(verified).toEqual([first.canonical_url]);
+    expect(summary.deferred_new_article_cooldown).toBe(3);
+    expect(summary.deferred_new_article_budget).toBe(0);
+  });
+
+  it('enforces the cooldown from the ledger timestamp across runs', async () => {
+    const firstRun = await runScenario({ cap: 1 });
+    expect(firstRun.sends).toHaveLength(3);
+    const insideCooldown = await runScenario({
+      cap: 2,
+      minIntervalMs: 180 * 60_000,
+      nowFn: () => now() + 60 * 60_000,
+      stateStore: firstRun.stateStore,
+    });
+    expect(insideCooldown.sends).toEqual([]);
+    expect(insideCooldown.summary.deferred_new_article_cooldown).toBe(3);
+    const afterCooldown = await runScenario({
+      cap: 2,
+      minIntervalMs: 180 * 60_000,
+      nowFn: () => now() + 181 * 60_000,
+      stateStore: firstRun.stateStore,
+    });
+    expect(afterCooldown.sends).toEqual([
+      [second.canonical_url, 'channel-fb'],
+      [second.canonical_url, 'channel-x'],
+      [second.canonical_url, 'channel-li'],
+    ]);
+  });
+
+  it('dry-run reads the real ledger and verifies each pending article once', async () => {
+    const firstRun = await runScenario({ cap: 1 });
+    const fetchImpl = vi.fn(async (url: string) => publicArticleResponse(url));
+    const summary = await runDistribution({
+      mode: 'dry-run',
+      trustedContext: false,
+      config: {
+        publishEnabled: true,
+        enabledPlatforms: platforms,
+        platformAccounts: { facebook: 'channel-fb', x: 'channel-x', linkedin: 'channel-li' },
+        repository: repo,
+        defaultBranch: 'main',
+        maxNewArticlesPerRun: 1,
+        pollDelaysMs: [],
+      },
+      session: { runId: 'dry', attempt: 1 },
+      now,
+      fetchManifest: async () => rawManifest,
+      fetchImpl,
+      githubDeps: { fetchImpl: async (url: string) => actionsResponse(url) },
+      stateStore: firstRun.stateStore,
+    });
+    expect(summary.state_source).toBe('ledger');
+    const rows = summary.sent as unknown as Array<{
+      collection_id: string;
+      would_publish: boolean;
+    }>;
+    expect(rows).toHaveLength(3);
+    expect(rows.every((row) => row.collection_id === second.collection_id)).toBe(true);
+    expect(rows.every((row) => row.would_publish === true)).toBe(true);
+    const fetched = fetchImpl.mock.calls.map(([url]) => url).filter((url) => url !== imageUrl);
+    expect(fetched).toEqual([second.canonical_url]);
+  });
+
+  it('halts before any send when the Buffer schema preflight fails', async () => {
+    const { sends, summary } = await runScenario({
+      cap: 1,
+      schema: { ok: false, reason: 'schema drift', missing: { assetInput: ['document'] } },
+    });
+    expect(sends).toEqual([]);
+    expect(summary.warnings).toContain('BUFFER_SCHEMA_INCOMPATIBLE');
+    expect(summary).toHaveProperty('exit_code', 1);
+    expect(summary).toHaveProperty('buffer_schema.ok', false);
+  });
+
+  it('fails closed when publish is enabled without any enabled platform', async () => {
+    await expect(
+      runDistribution({
+        mode: 'dry-run',
+        trustedContext: false,
+        config: {
+          publishEnabled: true,
+          enabledPlatforms: [],
+          platformAccounts: {},
+          repository: repo,
+          defaultBranch: 'main',
+        },
+        session: { runId: 'config', attempt: 1 },
+        fetchManifest: async () => rawManifest,
+      })
+    ).rejects.toThrow(/enabledPlatforms/);
   });
 });
