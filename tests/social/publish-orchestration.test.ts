@@ -461,7 +461,7 @@ describe('social publish candidate orchestration', () => {
       })
     );
     expect(summary.deferred_new_article_budget).toBe(0);
-    expect(summary.exit_code).toBe(1);
+    expect(summary).toHaveProperty('exit_code', 1);
   });
 
   it('enforces the new-article cooldown within a run even when the cap is higher', async () => {
@@ -508,6 +508,7 @@ describe('social publish candidate orchestration', () => {
     const fetchImpl = vi.fn(async (url: string) => publicArticleResponse(url));
     const summary = await runDistribution({
       mode: 'dry-run',
+      trustedContext: false,
       config: {
         publishEnabled: true,
         enabledPlatforms: platforms,
@@ -525,9 +526,13 @@ describe('social publish candidate orchestration', () => {
       stateStore: firstRun.stateStore,
     });
     expect(summary.state_source).toBe('ledger');
-    expect(summary.sent).toHaveLength(3);
-    expect(summary.sent.every((row) => row.collection_id === second.collection_id)).toBe(true);
-    expect(summary.sent.every((row) => row.would_publish === true)).toBe(true);
+    const rows = summary.sent as unknown as Array<{
+      collection_id: string;
+      would_publish: boolean;
+    }>;
+    expect(rows).toHaveLength(3);
+    expect(rows.every((row) => row.collection_id === second.collection_id)).toBe(true);
+    expect(rows.every((row) => row.would_publish === true)).toBe(true);
     const fetched = fetchImpl.mock.calls.map(([url]) => url).filter((url) => url !== imageUrl);
     expect(fetched).toEqual([second.canonical_url]);
   });
@@ -539,14 +544,15 @@ describe('social publish candidate orchestration', () => {
     });
     expect(sends).toEqual([]);
     expect(summary.warnings).toContain('BUFFER_SCHEMA_INCOMPATIBLE');
-    expect(summary.exit_code).toBe(1);
-    expect(summary.buffer_schema).toMatchObject({ ok: false });
+    expect(summary).toHaveProperty('exit_code', 1);
+    expect(summary).toHaveProperty('buffer_schema.ok', false);
   });
 
   it('fails closed when publish is enabled without any enabled platform', async () => {
     await expect(
       runDistribution({
         mode: 'dry-run',
+        trustedContext: false,
         config: {
           publishEnabled: true,
           enabledPlatforms: [],
@@ -554,6 +560,7 @@ describe('social publish candidate orchestration', () => {
           repository: repo,
           defaultBranch: 'main',
         },
+        session: { runId: 'config', attempt: 1 },
         fetchManifest: async () => rawManifest,
       })
     ).rejects.toThrow(/enabledPlatforms/);

@@ -854,6 +854,7 @@ export function createBufferClient(config) {
    * Read-only introspection preflight for the createPost input contract.
    * Never throws: returns `{ ok: true }` or `{ ok: false, reason, missing }`
    * so callers can fail closed with a clear warning.
+   * @returns {Promise<{ ok: boolean, reason?: string, missing?: Record<string, string[]> }>}
    */
   async function checkSchema() {
     let result;
