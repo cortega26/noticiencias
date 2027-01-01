@@ -29,6 +29,13 @@ const DECIMAL_RE = /^[0-9]+$/;
 const REPO_RE = /^[^/\s]+\/[^/\s]+$/;
 const SOCIAL_ID_RE = /^[0-9a-f]{64}$/;
 const ALLOWED_HOST = 'noticiencias.com';
+/**
+ * Published pages serve `og:image` from the site's own image CDN subdomain
+ * (all 57 opted-in articles on 2027-01-01). The canonical page itself stays
+ * restricted to `noticiencias.com`; only the verified image fetch may use
+ * these explicit hosts (never a wildcard subdomain match).
+ */
+const ALLOWED_IMAGE_HOSTS = Object.freeze([ALLOWED_HOST, 'www.cdn.noticiencias.com']);
 const MANIFEST_MAX_BYTES = 2 * 1024 * 1024;
 const HTML_MAX_BYTES = 2 * 1024 * 1024;
 const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
@@ -566,7 +573,7 @@ export async function verifyPublicArticle(params) {
     fetchImpl,
     maxHtmlBytes = HTML_MAX_BYTES,
     maxImageBytes = IMAGE_MAX_BYTES,
-    allowedImageHosts = [ALLOWED_HOST],
+    allowedImageHosts = ALLOWED_IMAGE_HOSTS,
     timeoutMs,
   } = params;
 

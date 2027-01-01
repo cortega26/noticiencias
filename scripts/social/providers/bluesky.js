@@ -545,9 +545,11 @@ function classifyXrpcFailure(result, json) {
  *   session?: { refreshJwt: string },  // optional carried refresh token (bounded refresh, §14)
  *   maxRefreshes?: number,    // bounded refresh budget (default 1)
  *   timeoutMs?: number,
- *   allowedImageHosts?: string[],  // thumbnail host allowlist; default ['noticiencias.com'] (mirrors article.js)
+ *   allowedImageHosts?: string[],  // thumbnail host allowlist; default mirrors article.js (site + image CDN)
  * }} config
  */
+const DEFAULT_ALLOWED_IMAGE_HOSTS = Object.freeze(['noticiencias.com', 'www.cdn.noticiencias.com']);
+
 export function createBlueskyClient(config) {
   const {
     fetchImpl,
@@ -557,7 +559,7 @@ export function createBlueskyClient(config) {
     session: carriedSession,
     maxRefreshes = 1,
     timeoutMs,
-    allowedImageHosts = ['noticiencias.com'],
+    allowedImageHosts = DEFAULT_ALLOWED_IMAGE_HOSTS,
   } = config || {};
 
   if (typeof fetchImpl !== 'function') {
