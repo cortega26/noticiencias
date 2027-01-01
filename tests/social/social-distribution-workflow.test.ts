@@ -27,7 +27,7 @@ const publishStep = workflow.jobs.publish.steps?.find((s) =>
 
 describe('social-distribution workflow (paced automatic publishing)', () => {
   it('schedules one run every 3 hours and exposes dispatch modes including doctor', () => {
-    expect(workflow.on.schedule).toEqual([{ cron: '0 */3 * * *' }]);
+    expect(workflow.on.schedule).toEqual([{ cron: '17 */3 * * *' }]);
     expect(workflow.on.workflow_dispatch?.inputs?.mode?.default).toBe('dry-run');
     expect(workflow.on.workflow_dispatch?.inputs?.mode?.options).toEqual([
       'dry-run',

@@ -7,7 +7,8 @@ Plan 112 closed the reconcile-dispatch gap and wrote this page.
 ## How it flows
 
 1. `social-distribution.yml` runs on a 3-hourly `schedule`
-   (`0 */3 * * *`) and on manual `workflow_dispatch`. There is no
+   (`17 */3 * * *`; minute 17 avoids GitHub's top-of-hour scheduling
+   congestion) and on manual `workflow_dispatch`. There is no
    `workflow_run` trigger: article deploys can happen many times a day and
    would burst the backlog. The `publish` job runs
    `scripts/social/publish.js --execute` only when

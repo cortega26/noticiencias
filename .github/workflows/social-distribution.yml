@@ -10,7 +10,8 @@ name: Social Distribution
 on:
   schedule:
     # One article every 3 hours until the pending manifest backlog is drained.
-    - cron: '0 */3 * * *'
+    # Minute 17 (not 0) avoids GitHub's top-of-hour scheduling congestion.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
       mode:
