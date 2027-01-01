@@ -6,22 +6,35 @@ Plan 112 closed the reconcile-dispatch gap and wrote this page.
 
 ## How it flows
 
-1. Trigger `social-distribution.yml` via manual `workflow_dispatch` (the
-   automatic `workflow_run` hook is removed while social publishing is dormant;
-   re-enable it when turning on unattended sends). The `publish` job runs
-   `scripts/social/publish.js --execute` only when `mode=publish` and
-   `vars.SOCIAL_PUBLISH_ENABLED == 'true'`.
-2. Publisher reads `/social-manifest.json`, sends once per opted-in
+1. `social-distribution.yml` runs on a 3-hourly `schedule`
+   (`0 */3 * * *`) and on manual `workflow_dispatch`. There is no
+   `workflow_run` trigger: article deploys can happen many times a day and
+   would burst the backlog. The `publish` job runs
+   `scripts/social/publish.js --execute` only when
+   `vars.SOCIAL_PUBLISH_ENABLED == 'true'` and the event is either the
+   schedule or a manual dispatch with `mode=publish`.
+2. Pacing: the publish job sets `SOCIAL_MAX_NEW_ARTICLES_PER_RUN=1`, so each
+   run sends at most one pending article to all of its enabled platforms
+   (oldest pending article first). With the 3-hourly schedule this drains a
+   backlog at ~8 articles/day and then publishes each new opted-in article
+   within the next slot.
+3. Publisher reads `/social-manifest.json`, sends once per opted-in
    article/platform (`social: {publish:true}` set at backend stamping),
    polls ACCEPTED states, persists proof, reconciles the `social-state`
    ledger branch. Re-runs never duplicate.
-3. Manual `workflow_dispatch` modes: `dry-run` (default, zero mutations),
-   `reconcile` (ledger writes, no sends), `publish` (gated like auto).
+4. Manual `workflow_dispatch` modes: `dry-run` (default, zero mutations),
+   `reconcile` (ledger writes, no sends), `publish` (gated like the
+   schedule, also one article per run), and `doctor` (read-only provider
+   check in CI, for comparing configured channel IDs with Buffer's live
+   channels).
 
 ## Normal operations
 
 - Pre-flight: `node scripts/social/operate.js doctor` (state, Buffer
-  org + channels, Bluesky). Non-zero = fix before dispatching.
+  org + channels, Bluesky). In CI, dispatch the workflow with
+  `mode: doctor` (read-only) and compare the reported organizations and
+  channels with the `BUFFER_*` repository variables. Non-zero = fix before
+  dispatching.
 - Dry check: dispatch the workflow with `mode: dry-run`.
 - Settle ACCEPTED states: dispatch with `mode: reconcile`
   (runs `publish.js --execute --reconcile`; writes ledger only).

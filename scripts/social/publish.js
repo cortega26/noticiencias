@@ -1140,6 +1140,19 @@ async function manifestUnchanged({ fetchManifest, originalDigest }) {
 
 // --- config / dependency wiring for the CLI -----------------------------
 
+/**
+ * Parse a positive-integer pacing setting. Missing, non-numeric, fractional,
+ * zero or negative values return `undefined` so the caller keeps its default
+ * (a malformed value must never silently widen the per-run send budget).
+ */
+function parsePositiveInt(value) {
+  if (typeof value !== 'string') return undefined;
+  const trimmed = value.trim();
+  if (!/^[0-9]+$/.test(trimmed)) return undefined;
+  const parsed = Number(trimmed);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : undefined;
+}
+
 /** Read the closed §18 GitHub Variables + repository context from `process.env`. */
 export function loadConfigFromEnv(env = process.env) {
   let enabledPlatforms;
@@ -1159,6 +1172,9 @@ export function loadConfigFromEnv(env = process.env) {
       bluesky: env.BLUESKY_DID || undefined,
     },
     bufferOrganizationId: env.BUFFER_ORGANIZATION_ID || undefined,
+    // Pacing knob: the workflow sets 1 so each scheduled run sends at most one
+    // article (to all of its enabled platforms), giving one article per slot.
+    maxNewArticlesPerRun: parsePositiveInt(env.SOCIAL_MAX_NEW_ARTICLES_PER_RUN),
     repository: env.GITHUB_REPOSITORY,
     defaultBranch: env.GITHUB_DEFAULT_BRANCH || 'main',
     blueskyPdsUrl: env.BLUESKY_PDS_URL || undefined,
