@@ -554,6 +554,62 @@ describe('createBufferClient().inspectChannels', () => {
   });
 });
 
+// --- checkSchema -----------------------------------------------------------
+
+describe('createBufferClient().checkSchema', () => {
+  const schemaFields: Record<string, string[]> = {
+    createPostInput: [
+      'channelId',
+      'text',
+      'schedulingType',
+      'mode',
+      'assets',
+      'metadata',
+      'needsApproval',
+      'saveToDraft',
+    ],
+    assetInput: ['image', 'video', 'document'],
+    postInputMetaData: ['facebook', 'linkedin'],
+    facebookPostMetadataInput: ['type', 'linkAttachment'],
+    linkedinPostMetadataInput: ['linkAttachment'],
+    linkAttachmentInput: ['url'],
+  };
+  const schemaData = (): Record<string, { inputFields: { name: string }[] }> =>
+    Object.fromEntries(
+      Object.entries(schemaFields).map(([alias, fields]) => [
+        alias,
+        { inputFields: fields.map((name) => ({ name })) },
+      ])
+    );
+
+  it('accepts the createPost input contract when all expected fields are present', async () => {
+    const { client } = baseClient({
+      SchemaCheck: () => jsonResponse({ data: schemaData() }),
+    });
+    await expect(client.checkSchema()).resolves.toEqual({ ok: true });
+  });
+
+  it('reports the missing input fields on a Buffer GraphQL schema drift', async () => {
+    const data = schemaData();
+    data.assetInput = { inputFields: [{ name: 'image' }, { name: 'video' }] };
+    const { client } = baseClient({
+      SchemaCheck: () => jsonResponse({ data }),
+    });
+    const out = await client.checkSchema();
+    expect(out.ok).toBe(false);
+    expect(out.missing).toEqual({ assetInput: ['document'] });
+  });
+
+  it('fails closed on a GraphQL error response', async () => {
+    const { client } = baseClient({
+      SchemaCheck: () => jsonResponse({ errors: [{ message: 'introspection disabled' }] }),
+    });
+    const out = await client.checkSchema();
+    expect(out.ok).toBe(false);
+    expect(out.reason).toMatch(/GraphQL errors/);
+  });
+});
+
 // --- toRecordResult --------------------------------------------------------
 
 describe('toRecordResult', () => {

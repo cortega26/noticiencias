@@ -51,7 +51,11 @@ export class PublishError extends Error {
 }
 
 const BUFFER_PLATFORM_SET = new Set(buffer.BUFFER_PLATFORMS);
-const DEFAULT_MAX_NEW_ARTICLES_PER_RUN = 20;
+/** Fail closed: if the pacing env var is missing or invalid, send at most one article. */
+const DEFAULT_MAX_NEW_ARTICLES_PER_RUN = 1;
+/** Minimum spacing between new-article dispatches enforced from the ledger. */
+const DEFAULT_MIN_NEW_ARTICLE_INTERVAL_MINUTES = 180;
+const KNOWN_PLATFORMS = new Set(['facebook', 'x', 'linkedin', 'bluesky']);
 /** §13 "Tras 24 h sin sent, warning de operador ... después BLOCKED con acción humana". */
 const DEFAULT_AMBIGUITY_BLOCK_AFTER_MS = 24 * 60 * 60 * 1000;
 /** §13 "a +15 s y +60 s" bounded polling of newly-ACCEPTED Buffer ids. */
@@ -79,6 +83,18 @@ function nowIso(now) {
   return new Date(typeof now === 'function' ? now() : Date.now()).toISOString();
 }
 
+/** Latest persisted dispatch timestamp across every ledger platform entry. */
+function latestAttemptedAtMs(state) {
+  let latest = NaN;
+  for (const article of Object.values(state?.articles ?? {})) {
+    for (const entry of Object.values(article?.platforms ?? {})) {
+      const ms = Date.parse(entry?.attempted_at ?? '');
+      if (Number.isFinite(ms) && (!Number.isFinite(latest) || ms > latest)) latest = ms;
+    }
+  }
+  return latest;
+}
+
 function chunk(list, size) {
   const out = [];
   for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
@@ -94,6 +110,7 @@ function chunk(list, size) {
  * @property {string} defaultBranch
  * @property {string} [workflowPath]
  * @property {number} [maxNewArticlesPerRun]
+ * @property {number} [minNewArticleIntervalMs] minimum spacing between new-article dispatches
  * @property {number} [ambiguityBlockAfterMs]
  * @property {number[]} [pollDelaysMs]
  */
@@ -158,6 +175,12 @@ export async function runDistribution(deps) {
     throw new PublishError('CONFIG', `unknown mode ${JSON.stringify(mode)}`);
   }
   if (!isPlainObject(config)) throw new PublishError('CONFIG', 'config is required');
+  if (
+    config.publishEnabled === true &&
+    (!Array.isArray(config.enabledPlatforms) || config.enabledPlatforms.length === 0)
+  ) {
+    throw new PublishError('CONFIG', 'publish is enabled but enabledPlatforms is empty');
+  }
   if (mode !== 'dry-run' && !trustedContext) {
     throw new PublishError(
       'CONFIG',
@@ -182,6 +205,7 @@ export async function runDistribution(deps) {
     waiting: [],
     conflicts: [],
     deferred_new_article_budget: 0,
+    deferred_new_article_cooldown: 0,
     warnings: [],
     state_source: 'ledger',
   };
@@ -256,20 +280,27 @@ export async function runDistribution(deps) {
     summary.waiting = selection.waiting;
     summary.conflicts = selection.conflicts;
     summary.sent = [];
+    // Each candidate article is verified once per run (not once per platform)
+    // and its result is reused across its platform rows.
+    const verifiedBySocialId = new Map();
     for (const candidate of orderCandidates(selection.candidates, manifest)) {
       const article = findManifestArticle(manifest, candidate);
       if (!article) continue;
-      const verified = await verifyPublicArticle({
-        article: {
-          canonical_url: article.canonical_url,
-          title: article.title,
-          description: article.description,
-        },
-        fetchImpl: deps.fetchImpl ?? globalThis.fetch,
-      }).catch(() => ({
-        ok: false,
-        reasons: [{ code: 'FETCH_FAILED', detail: 'dry-run fetch unavailable' }],
-      }));
+      let verified = verifiedBySocialId.get(candidate.social_id);
+      if (!verified) {
+        verified = await verifyPublicArticle({
+          article: {
+            canonical_url: article.canonical_url,
+            title: article.title,
+            description: article.description,
+          },
+          fetchImpl: deps.fetchImpl ?? globalThis.fetch,
+        }).catch(() => ({
+          ok: false,
+          reasons: [{ code: 'FETCH_FAILED', detail: 'dry-run fetch unavailable' }],
+        }));
+        verifiedBySocialId.set(candidate.social_id, verified);
+      }
       summary.sent.push({
         social_id: candidate.social_id,
         collection_id: candidate.collection_id,
@@ -346,12 +377,35 @@ export async function runDistribution(deps) {
     ...reconcileOutcome.safeBlueskyRetryProposals,
   ];
 
+  // Preflight the Buffer GraphQL contract when a Buffer-routed platform is
+  // actually eligible to send. A schema drift halts before any createPost
+  // (fail closed) instead of producing ambiguous ledger rows.
+  if (
+    allCandidates.some((candidate) => BUFFER_PLATFORM_SET.has(candidate.platform)) &&
+    bufferClient &&
+    typeof bufferClient.checkSchema === 'function'
+  ) {
+    const schema = await bufferClient.checkSchema();
+    summary.buffer_schema = schema;
+    if (!schema || schema.ok !== true) {
+      summary.warnings.push('BUFFER_SCHEMA_INCOMPATIBLE');
+      summary.exit_code = 1;
+      return summary;
+    }
+  }
+
   let manifestChanged = false;
   let haltAll = false;
   let haltReason = null;
   const newArticlesTouched = new Set();
+  const failedVerification = new Set();
+  const verifiedArticles = new Map();
   const haltedChannels = new Set();
   const sendRows = [];
+  const minIntervalMs = config.minNewArticleIntervalMs ?? 0;
+  const lastAttemptMs = latestAttemptedAtMs(state);
+  const clockMs = typeof now === 'function' ? now() : Date.now();
+  let sentNewArticleThisRun = false;
 
   for (const candidate of allCandidates) {
     if (haltAll || manifestChanged) break;
@@ -366,6 +420,21 @@ export async function runDistribution(deps) {
 
     const article = findManifestArticle(manifest, candidate);
     if (!article) continue;
+    if (failedVerification.has(candidate.social_id)) continue;
+
+    // Pacing is enforced here, not only by the GitHub cron: a new article is
+    // deferred while the ledger shows a dispatch within the cooldown window
+    // (or after one was already sent in this run). Retries/resumes wait for
+    // their own retry_at, not this cooldown.
+    if (!candidate.resume && minIntervalMs > 0 && !newArticlesTouched.has(candidate.social_id)) {
+      const coolingDown =
+        sentNewArticleThisRun ||
+        (Number.isFinite(lastAttemptMs) && clockMs - lastAttemptMs < minIntervalMs);
+      if (coolingDown) {
+        summary.deferred_new_article_cooldown += 1;
+        continue;
+      }
+    }
 
     if (
       !newArticlesTouched.has(candidate.social_id) &&
@@ -374,17 +443,24 @@ export async function runDistribution(deps) {
       summary.deferred_new_article_budget += 1;
       continue;
     }
-    newArticlesTouched.add(candidate.social_id);
 
-    const verified = await verifyPublicArticle({
-      article: {
-        canonical_url: article.canonical_url,
-        title: article.title,
-        description: article.description,
-      },
-      fetchImpl: deps.fetchImpl ?? globalThis.fetch,
-    });
+    let verified = verifiedArticles.get(candidate.social_id);
+    if (!verified) {
+      verified = await verifyPublicArticle({
+        article: {
+          canonical_url: article.canonical_url,
+          title: article.title,
+          description: article.description,
+        },
+        fetchImpl: deps.fetchImpl ?? globalThis.fetch,
+      });
+      verifiedArticles.set(candidate.social_id, verified);
+    }
     if (!verified.ok) {
+      // Verification failed: do NOT charge the per-run article budget or
+      // write a permanent ledger failure. Skip this article for the rest of
+      // this run (later articles can still publish) and retry it next run.
+      failedVerification.add(candidate.social_id);
       sendRows.push({
         social_id: candidate.social_id,
         platform: candidate.platform,
@@ -393,6 +469,11 @@ export async function runDistribution(deps) {
       });
       continue;
     }
+
+    // The budget is charged only for an article that passed verification and
+    // is actually being dispatched.
+    newArticlesTouched.add(candidate.social_id);
+    if (!candidate.resume) sentNewArticleThisRun = true;
 
     const outcome = await sendOneCandidate({
       candidate,
@@ -1153,18 +1234,35 @@ function parsePositiveInt(value) {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : undefined;
 }
 
+/**
+ * Parse SOCIAL_PLATFORMS fail-closed: malformed JSON, a non-array, or an
+ * unknown platform name is a configuration error, never a silent empty list.
+ */
+function parsePlatforms(value) {
+  if (value === undefined || value === null || String(value).trim() === '') return [];
+  let parsed;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    throw new PublishError('CONFIG', 'SOCIAL_PLATFORMS is not valid JSON');
+  }
+  if (
+    !Array.isArray(parsed) ||
+    parsed.some((p) => typeof p !== 'string' || !KNOWN_PLATFORMS.has(p))
+  ) {
+    throw new PublishError(
+      'CONFIG',
+      'SOCIAL_PLATFORMS must be a JSON array of facebook|x|linkedin|bluesky'
+    );
+  }
+  return parsed;
+}
+
 /** Read the closed §18 GitHub Variables + repository context from `process.env`. */
 export function loadConfigFromEnv(env = process.env) {
-  let enabledPlatforms;
-  try {
-    enabledPlatforms = JSON.parse(env.SOCIAL_PLATFORMS ?? '[]');
-    if (!Array.isArray(enabledPlatforms)) enabledPlatforms = [];
-  } catch {
-    enabledPlatforms = [];
-  }
   return {
     publishEnabled: env.SOCIAL_PUBLISH_ENABLED === 'true',
-    enabledPlatforms,
+    enabledPlatforms: parsePlatforms(env.SOCIAL_PLATFORMS),
     platformAccounts: {
       facebook: env.BUFFER_FACEBOOK_CHANNEL_ID || undefined,
       x: env.BUFFER_X_CHANNEL_ID || undefined,
@@ -1172,9 +1270,13 @@ export function loadConfigFromEnv(env = process.env) {
       bluesky: env.BLUESKY_DID || undefined,
     },
     bufferOrganizationId: env.BUFFER_ORGANIZATION_ID || undefined,
-    // Pacing knob: the workflow sets 1 so each scheduled run sends at most one
-    // article (to all of its enabled platforms), giving one article per slot.
-    maxNewArticlesPerRun: parsePositiveInt(env.SOCIAL_MAX_NEW_ARTICLES_PER_RUN),
+    // Pacing: fail closed to one article per run, and enforce at least 180
+    // minutes between new-article dispatches from the ledger timestamps.
+    maxNewArticlesPerRun:
+      parsePositiveInt(env.SOCIAL_MAX_NEW_ARTICLES_PER_RUN) ?? DEFAULT_MAX_NEW_ARTICLES_PER_RUN,
+    minNewArticleIntervalMs:
+      (parsePositiveInt(env.SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES) ??
+        DEFAULT_MIN_NEW_ARTICLE_INTERVAL_MINUTES) * 60_000,
     repository: env.GITHUB_REPOSITORY,
     defaultBranch: env.GITHUB_DEFAULT_BRANCH || 'main',
     blueskyPdsUrl: env.BLUESKY_PDS_URL || undefined,
@@ -1188,7 +1290,10 @@ export function loadConfigFromEnv(env = process.env) {
  * by this task. Kept here so `main()` / `operate.js`'s CLI have one place to
  * assemble them.
  */
-export async function createRealDependencies({ requireStateWrite = false } = {}) {
+export async function createRealDependencies({
+  requireStateWrite = false,
+  readState = false,
+} = {}) {
   const env = process.env;
   const config = loadConfigFromEnv(env);
   const session = {
@@ -1199,7 +1304,7 @@ export async function createRealDependencies({ requireStateWrite = false } = {})
   const githubDeps = { fetchImpl, token: env.GITHUB_TOKEN };
 
   let stateStore;
-  if (requireStateWrite) {
+  if (requireStateWrite || (readState && env.GITHUB_TOKEN && env.GITHUB_REPOSITORY)) {
     const { createContentsStore } = await import('./state.js');
     stateStore = createContentsStore({
       fetchImpl,
@@ -1280,7 +1385,12 @@ export function resolveMode(flags) {
 
 export async function main(argv = process.argv.slice(2)) {
   const flags = parseCliFlags(argv);
-  const deps = await createRealDependencies({ requireStateWrite: flags.execute });
+  // Dry-run reads the real ledger when a GitHub token is available (read-only);
+  // without one it keeps the clearly-labelled hypothetical fallback.
+  const deps = await createRealDependencies({
+    requireStateWrite: flags.execute,
+    readState: !flags.execute,
+  });
   // Real execution is trusted only inside the actual GitHub Actions job,
   // which sets the CI flag and drives `--execute` itself.
   const trustedContext = flags.execute && process.env.GITHUB_ACTIONS === 'true';

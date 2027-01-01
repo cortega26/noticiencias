@@ -6,36 +6,46 @@ Plan 112 closed the reconcile-dispatch gap and wrote this page.
 
 ## How it flows
 
-1. `social-distribution.yml` runs on a 3-hourly `schedule`
-   (`17 */3 * * *`; minute 17 avoids GitHub's top-of-hour scheduling
-   congestion) and on manual `workflow_dispatch`. There is no
+1. `social-distribution.yml` runs on an hourly `schedule`
+   (`17 * * * *`; minute 17 avoids GitHub's top-of-hour scheduling
+   congestion) as a heartbeat and on manual `workflow_dispatch`. There is no
    `workflow_run` trigger: article deploys can happen many times a day and
    would burst the backlog. The `publish` job runs
    `scripts/social/publish.js --execute` only when
    `vars.SOCIAL_PUBLISH_ENABLED == 'true'` and the event is either the
    schedule or a manual dispatch with `mode=publish`.
-2. Pacing: the publish job sets `SOCIAL_MAX_NEW_ARTICLES_PER_RUN=1`, so each
-   run sends at most one pending article to all of its enabled platforms
-   (oldest pending article first). With the 3-hourly schedule this drains a
-   backlog at ~8 articles/day and then publishes each new opted-in article
-   within the next slot.
+2. Pacing is enforced by the publisher, not only by the cron: the publish
+   job sets `SOCIAL_MAX_NEW_ARTICLES_PER_RUN=1` and
+   `SOCIAL_MIN_NEW_ARTICLE_INTERVAL_MINUTES=180`. A new article is deferred
+   while the ledger shows a dispatch in the last 180 minutes (or another new
+   article was already sent in this run), so a delayed/dropped tick is
+   recovered by the next hourly run without bursts and a manual `publish`
+   inside the cooldown sends nothing. Each selected article is sent to all
+   its enabled platforms (oldest pending first).
 3. Publisher reads `/social-manifest.json`, sends once per opted-in
    article/platform (`social: {publish:true}` set at backend stamping),
    polls ACCEPTED states, persists proof, reconciles the `social-state`
    ledger branch. Re-runs never duplicate.
-4. Manual `workflow_dispatch` modes: `dry-run` (default, zero mutations),
-   `reconcile` (ledger writes, no sends), `publish` (gated like the
-   schedule, also one article per run), and `doctor` (read-only provider
-   check in CI, for comparing configured channel IDs with Buffer's live
-   channels).
+4. Before any `createPost`, the publisher runs a read-only Buffer GraphQL
+   schema preflight (`checkSchema`); a missing expected input field halts the
+   run with `BUFFER_SCHEMA_INCOMPATIBLE` (exit 1) instead of creating
+   ambiguous ledger rows. A candidate that fails public-page verification
+   (`CHECK_FAILED`) does not consume the per-run budget: later pending
+   articles can still publish and the failed article is retried next run.
+5. Manual `workflow_dispatch` modes: `dry-run` (default, zero mutations; reads
+   the real ledger when a GitHub token is available and verifies each
+   candidate article once), `reconcile` (ledger writes, no sends), `publish`
+   (gated like the schedule, same 180-minute cooldown), and `doctor`
+   (read-only provider check in CI: configured channel IDs versus Buffer's
+   live channels, plus the createPost schema contract).
 
 ## Normal operations
 
 - Pre-flight: `node scripts/social/operate.js doctor` (state, Buffer
-  org + channels, Bluesky). In CI, dispatch the workflow with
-  `mode: doctor` (read-only) and compare the reported organizations and
-  channels with the `BUFFER_*` repository variables. Non-zero = fix before
-  dispatching.
+  org + channels + schema contract, Bluesky). In CI, dispatch the workflow
+  with `mode: doctor` (read-only) and compare the reported organizations
+  and channels with the `BUFFER_*` repository variables; `buffer.schema.ok`
+  must be true. Non-zero = fix before dispatching.
 - Dry check: dispatch the workflow with `mode: dry-run`.
 - Settle ACCEPTED states: dispatch with `mode: reconcile`
   (runs `publish.js --execute --reconcile`; writes ledger only).

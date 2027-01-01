@@ -89,7 +89,11 @@ export async function doctor({
       const channels = await bufferClient.inspectChannels(
         bufferOrganizationId ? { organizationId: bufferOrganizationId } : {}
       );
-      report.buffer = { ok: true, organizations, channels };
+      const schema =
+        typeof bufferClient.checkSchema === 'function'
+          ? await bufferClient.checkSchema()
+          : { ok: true, skipped: true };
+      report.buffer = { ok: true, organizations, channels, schema };
     } catch (error) {
       report.buffer = {
         ok: false,
@@ -280,7 +284,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.log(JSON.stringify(report, null, 2));
     const failed =
       (report.state && report.state.ok === false) ||
-      (report.buffer && report.buffer.ok === false) ||
+      (report.buffer && (report.buffer.ok === false || report.buffer.schema?.ok === false)) ||
       (report.bluesky && report.bluesky.ok === false);
     return failed ? 1 : 0;
   }
