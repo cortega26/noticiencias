@@ -313,6 +313,7 @@ Base auditada `a1e841a9`. Orden recomendado entre repositorios · frontend 040 �
 | 041  | [Bloquear la publicación cuando falla un proceso de validación](041-resultado-prepublicacion.md) | P1        | S        | —          | IN_PROGRESS |
 | 042  | [Emitir fechas y sección de artículos en Open Graph](042-open-graph-articulos.md)                | P2        | S        | —          | IN_PROGRESS |
 | 043  | [Hacer verificable la búsqueda por fuente sin agrandar el presupuesto](043-busqueda-fuentes.md)  | P2        | M        | —          | IN_PROGRESS |
+| 044  | [Lectura de artículos extensos](044-lectura-extensa.md)                                          | P1        | M        | BE 274     | TODO        |
 
 ### Decisiones de alcance
 
