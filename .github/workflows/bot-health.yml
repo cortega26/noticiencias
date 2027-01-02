@@ -2,8 +2,7 @@ name: Bot Health Watchdog
 
 on:
   schedule:
-    # Daily at 07:45 UTC, after all three scheduled bot workflows (05:17 quota,
-    # 06:17 metrics, 06:00 Mon sync) have had a chance to run.
+    # Daily after quota (05:17 UTC) and Monday contract sync (06:00 UTC).
     - cron: '45 7 * * *'
   workflow_dispatch:
 
@@ -41,10 +40,8 @@ jobs:
             fi
           }
 
-          # Expected cadence: daily 05:17 / 06:17; weekly Monday 06:00.
-          check_fresh "Generate Content Metrics" 30 "metrics"
-          check_fresh "Image Delivery Quota Guard" 30 "quota guard"
-          check_fresh "Sync Contract Snapshot" 192 "contract sync"
+          check_fresh "image-delivery-quota.yml" 30 "quota guard"
+          check_fresh "sync-contract-snapshot.yml" 192 "contract sync"
 
           if [ "$failures" -gt 0 ]; then
             echo "::error::Bot Health: $failures bot workflow(s) stale or missing. Check https://github.com/${{ github.repository }}/actions for disabled or failing workflows."
@@ -53,6 +50,7 @@ jobs:
           echo "All bot workflows fresh."
 
       - name: Check backend readiness
+        if: '!cancelled()'
         run: |
           set -euo pipefail
           status="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://api.noticiencias.com/readyz || true)"
