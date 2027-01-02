@@ -1,5 +1,5 @@
 ---
-title: El lodo y sus bacterias podrían pesar más en el N2O que las praderas
+title: El lodo y sus bacterias podrían pesar más en el N₂O que las praderas
 schema_version: 2
 date: 2026-11-20
 author: Noticiencias AI
@@ -11,7 +11,7 @@ tags:
   - carbono azul
   - metagenomica
   - sedimento costero
-excerpt: Un preprint en Arcachón sugiere que la ubicación y los microbios del fango pesan más en las emisiones de N2O que las plantas marinas.
+excerpt: Un preprint en Arcachón sugiere que la ubicación y los microbios del fango pesan más en las emisiones de N₂O que las plantas marinas.
 image: ~/assets/images/2026-11-20-environmental-heterogeneity-and-microbial-community-architecture-shape-n2o-fluxes-in-intertidal-coastal-sediments.jpg
 image_alt: 'Ilustración generada con IA: Sedimento intermareal oscuro y húmedo en marea baja junto a una pradera verde de la planta marina Zostera noltii en una bahía costera.'
 source_url: https://www.biorxiv.org/content/10.64898/2026.11.19.767851v1?rss=1
@@ -25,7 +25,7 @@ summary_points:
   - El análisis mediante metagenómica dirigida identificó grupos bacterianos vinculados a genes clave del ciclo del óxido nitroso, mostrando mayor capacidad explicativa que la técnica de qPCR.
   - Los resultados corresponden a un preprint sin revisión por pares que refleja un muestreo puntual, requiriendo validación en diferentes estaciones y ciclos de marea.
 glossary:
-  - term: Óxido nitroso (N2O)
+  - term: Óxido nitroso (N₂O)
     definition: Gas de efecto invernadero relevante para el balance climático que puede ser emitido o absorbido por suelos y sedimentos.
   - term: Carbono azul
     definition: Carbono capturado y almacenado de forma natural por ecosistemas marinos y costeros, como praderas marinas y marismas.
@@ -36,9 +36,9 @@ glossary:
   - term: Zona intermareal
     definition: Franja del litoral costero que queda expuesta al aire durante la marea baja y sumergida durante la marea alta.
 fact_check:
-  - label: Los flujos medidos in situ en los seis sitios oscilaron entre -3,7 y 8,4 micromoles de N2O por metro cuadrado al día
+  - label: Los flujos medidos in situ en los seis sitios oscilaron entre -3,7 y 8,4 micromoles de N₂O por metro cuadrado al día
     status: confirmed
-  - label: La ubicación espacial dentro de la bahía explicó mejor la variación en los flujos de N2O que la presencia de praderas de Zostera noltii
+  - label: La ubicación espacial dentro de la bahía explicó mejor la variación en los flujos de N₂O que la presencia de praderas de Zostera noltii
     status: confirmed
   - label: Los descriptores obtenidos mediante metagenómica dirigida fueron más informativos para explicar los flujos que los basados en qPCR
     status: confirmed
@@ -50,13 +50,13 @@ why_it_matters:
   - Evidencia que evaluar el balance climático de las praderas marinas requiere considerar las condiciones microbianas y físico-químicas locales además de la cobertura vegetal.
 confidence: Moderada — preprint con mediciones in situ detalladas y análisis metagenómico, pero sin revisión por pares independiente y limitado a un muestreo puntual.
 sources:
-  - title: Environmental heterogeneity and microbial community architecture shape N2O fluxes in intertidal coastal sediments
+  - title: Environmental heterogeneity and microbial community architecture shape N₂O fluxes in intertidal coastal sediments
     url: https://www.biorxiv.org/content/10.64898/2026.11.19.767851v1?rss=1
     publisher: bioRxiv
     role: primary
     doi: 10.64898/2026.11.19.767851
 evidence_subject_type: observational
-evidence_detail: Mediciones in situ de flujos de N2O y análisis físico-químicos y metagenómicos en 6 sitios con y sin Zostera noltii en la bahía de Arcachón.
+evidence_detail: Mediciones in situ de flujos de N₂O y análisis físico-químicos y metagenómicos en 6 sitios con y sin Zostera noltii en la bahía de Arcachón.
 publication_status: preprint
 institution: Université Claude Bernard Lyon 1
 known_points:
@@ -72,7 +72,7 @@ social:
   id: 105f09c21cd5fc06ba18f6bdcf85b329aa4ae20d8b6090ea218485ae432fa5b8
 ---
 
-Las praderas marinas suelen considerarse aliadas clave frente al cambio climático por su capacidad para atrapar carbono en el fondo del mar. Sin embargo, su papel en la emisión de óxido nitroso (N2O), otro gas relevante en el balance climático, sigue siendo poco claro. Un estudio realizado en la bahía de Arcachón, hogar de la mayor pradera de la planta marina _Zostera noltii_ en Europa, sugiere que el lugar exacto dentro de la costa y los microbios que habitan el lodo explican mucho mejor estas emisiones que la presencia de vegetación por sí sola.
+Las praderas marinas suelen considerarse aliadas clave frente al cambio climático por su capacidad para atrapar carbono en el fondo del mar. Sin embargo, su papel en la emisión de óxido nitroso (N₂O), otro gas relevante en el balance climático, sigue siendo poco claro. Un estudio realizado en la bahía de Arcachón, hogar de la mayor pradera de la planta marina _Zostera noltii_ en Europa, sugiere que el lugar exacto dentro de la costa y los microbios que habitan el lodo explican mucho mejor estas emisiones que la presencia de vegetación por sí sola.
 
 El trabajo, difundido como _preprint_ en la plataforma _bioRxiv_, aún no ha pasado por una revisión por pares independiente, por lo que sus conclusiones deben tomarse con cautela y podrían cambiar. Aun así, ofrece una mirada detallada sobre cómo funcionan estos ecosistemas costeros en la práctica.
 
