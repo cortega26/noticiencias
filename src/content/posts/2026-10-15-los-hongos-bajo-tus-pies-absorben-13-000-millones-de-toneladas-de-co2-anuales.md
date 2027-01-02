@@ -14,7 +14,7 @@ tags:
   - subsuelo
 excerpt:
   Una síntesis estima carbono transferido por plantas a hongos micorrícicos. Ese flujo anual no equivale
-  a CO2 retirado permanentemente de la atmósfera.
+  a CO₂ retirado permanentemente de la atmósfera.
 image: ~/assets/images/2026-10-15-los-hongos-bajo-tus-pies-absorben-13-000-millones-de-toneladas-de-co2-anuales.png
 image_alt:
   'Ilustración generada con IA: Raíces de una planta asociadas con una red de hifas de hongos en un corte
@@ -25,8 +25,8 @@ headlines_variants:
   question: ¿Cuánto carbono reciben los hongos y cuánto permanece en el suelo?
   benefit: Distinguir el carbono que circula del carbono que se almacena
 summary_points:
-  - Las plantas fijan CO2 mediante fotosíntesis y transfieren parte de ese carbono a hongos asociados a sus raíces.
-  - Una síntesis de 2023 estimó una transferencia global equivalente a 13,12 gigatoneladas de CO2 por año hacia tres
+  - Las plantas fijan CO₂ mediante fotosíntesis y transfieren parte de ese carbono a hongos asociados a sus raíces.
+  - Una síntesis de 2023 estimó una transferencia global equivalente a 13,12 gigatoneladas de CO₂ por año hacia tres
     grupos micorrícicos; no midió almacenamiento permanente.
   - Para evaluar mitigación climática hay que conocer el balance neto, la duración y qué habría ocurrido sin una intervención.
 glossary:
@@ -39,7 +39,7 @@ glossary:
   - term: Micelio
     definition: Conjunto de filamentos, llamados hifas, que forman parte del cuerpo de un hongo.
 fact_check:
-  - label: La síntesis de 2023 estima una asignación anual de carbono a micelio equivalente a 13,12 Gt de CO2.
+  - label: La síntesis de 2023 estima una asignación anual de carbono a micelio equivalente a 13,12 Gt de CO₂.
     status: confirmed
   - label: La cifra anual determina qué fracción del flujo permanece almacenada a largo plazo.
     status: uncertain
@@ -84,9 +84,9 @@ Los hongos asociados a raíces reciben carbono que las plantas fijaron mediante 
 
 ## Qué significa la cifra de 13,12 gigatoneladas
 
-Una [síntesis publicada en Current Biology en 2023](https://doi.org/10.1016/j.cub.2023.02.027) reunió cerca de 200 conjuntos de datos para estimar cuánto carbono asignan las plantas a tres tipos de micelio micorrícico. El total equivale a unos 13,12 mil millones de toneladas de CO2 al año.
+Una [síntesis publicada en Current Biology en 2023](https://doi.org/10.1016/j.cub.2023.02.027) reunió cerca de 200 conjuntos de datos para estimar cuánto carbono asignan las plantas a tres tipos de micelio micorrícico. El total equivale a unos 13,12 mil millones de toneladas de CO₂ al año.
 
-La unidad expresa carbono como equivalente de CO2; no significa que los hongos absorban directamente esa cantidad de gas de la atmósfera. El carbono llega mediante compuestos orgánicos producidos por las plantas. Los autores subrayan que la asignación es, al menos, temporal y reconocen incertidumbre en sus estimaciones.
+La unidad expresa carbono como equivalente de CO₂; no significa que los hongos absorban directamente esa cantidad de gas de la atmósfera. El carbono llega mediante compuestos orgánicos producidos por las plantas. Los autores subrayan que la asignación es, al menos, temporal y reconocen incertidumbre en sus estimaciones.
 
 ## Tres cifras que responden a preguntas diferentes
 
@@ -100,7 +100,7 @@ Un trabajo de [Science de 2026](https://pubmed.ncbi.nlm.nih.gov/42275513/) abord
 
 ## Por qué no basta con decir que «mitigan emisiones»
 
-El [IPCC distingue la remoción de CO2 y la duración del almacenamiento](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-12/). Los depósitos terrestres pueden perder carbono por perturbaciones o cambios de uso. Para atribuir mitigación a una acción hacen falta un balance y un escenario de referencia, además de seguimiento.
+El [IPCC distingue la remoción de CO₂ y la duración del almacenamiento](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-12/). Los depósitos terrestres pueden perder carbono por perturbaciones o cambios de uso. Para atribuir mitigación a una acción hacen falta un balance y un escenario de referencia, además de seguimiento.
 
 La importancia ecológica de las micorrizas no necesita describirse como inteligencia literal. Expresiones como «negociar» o «tomar decisiones» pueden servir de metáfora para respuestas biológicas al entorno, pero no establecen que exista intención o una mente que coordine una red global.
 
