@@ -590,7 +590,7 @@ describe('payload_hash', () => {
       '{' +
       '"account_key":"x-acct",' +
       `"canonical_url":"${CANONICAL}",` +
-      '"generator_version":1,' +
+      '"generator_version":2,' +
       '"link_card":null,' +
       '"platform":"x",' +
       '"text":"Hola mundo\\n\\n' +
@@ -660,5 +660,41 @@ describe('payload_hash', () => {
       account_key: 'acct',
     });
     expect(composed.payload_hash).toBe(decomposed.payload_hash);
+  });
+});
+
+describe('scientific notation in social copy', () => {
+  const article = baseArticle({
+    title: 'El N2O y el CO2 calientan el planeta',
+    description: 'Un estudio mide H2O y N2O a 10^-5 de precisión.',
+  });
+
+  it('formats titles and descriptions for every platform', () => {
+    for (const platform of PLATFORMS) {
+      const post = makeSocialPost(article, { platform, account_key: 'acct' });
+      expect(post.text).toContain('El N₂O y el CO₂ calientan el planeta');
+      expect(post.text).not.toContain('N2O');
+      expect(post.text).not.toContain('CO2');
+      if (platform === 'facebook' || platform === 'linkedin') {
+        expect(post.text).toContain('H₂O y N₂O a 10⁻⁵');
+      }
+      if (platform === 'bluesky') {
+        expect(post.link_card?.title).toContain('N₂O y el CO₂');
+        expect(post.link_card?.description).toContain('H₂O y N₂O a 10⁻⁵');
+      }
+    }
+  });
+
+  it('does not change an already formatted title and remains deterministic', () => {
+    const unformatted = makeSocialPost(article, { platform: 'x', account_key: 'acct' });
+    const formatted = makeSocialPost(
+      baseArticle({
+        title: 'El N₂O y el CO₂ calientan el planeta',
+        description: 'Un estudio mide H₂O y N₂O a 10⁻⁵ de precisión.',
+      }),
+      { platform: 'x', account_key: 'acct' }
+    );
+    expect(unformatted.text).toBe(formatted.text);
+    expect(unformatted.payload_hash).toBe(formatted.payload_hash);
   });
 });

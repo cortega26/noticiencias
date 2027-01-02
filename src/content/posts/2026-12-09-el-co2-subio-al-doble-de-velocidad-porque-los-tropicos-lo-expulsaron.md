@@ -1,5 +1,5 @@
 ---
-title: El CO2 subió al doble de velocidad porque los trópicos lo expulsaron
+title: El CO₂ subió al doble de velocidad porque los trópicos lo expulsaron
 schema_version: 2
 date: 2026-12-09
 author: Noticiencias AI
@@ -17,13 +17,13 @@ image_alt: 'Ilustración generada con IA: Columnas de humo gris emergen del suel
 source_url: https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/
 refinery_id: '10055'
 headlines_variants:
-  question: ¿Por qué los bosques tropicales empezaron a expulsar CO2 en vez de absorberlo?
-  benefit: Por qué El Niño duplicó el aumento de CO2 y qué parte no se recuperará
+  question: ¿Por qué los bosques tropicales empezaron a expulsar CO₂ en vez de absorberlo?
+  benefit: Por qué El Niño duplicó el aumento de CO₂ y qué parte no se recuperará
 summary_points:
   - Durante septiembre y octubre de 2026, los niveles atmosféricos de dióxido de carbono aumentaron casi al doble del promedio de la última década debido al fenómeno de El Niño.
-  - Datos satelitales revelaron que los ecosistemas tropicales invirtieron temporalmente su función y actuaron como emisores masivos de CO2 en lugar de sumideros.
+  - Datos satelitales revelaron que los ecosistemas tropicales invirtieron temporalmente su función y actuaron como emisores masivos de CO₂ en lugar de sumideros.
   - Incendios en turberas y sequías severas en regiones como Indonesia y la Amazonía liberaron carbono acumulado durante siglos, el cual difícilmente regresará por completo a la tierra firme.
-  - Dado que el fenómeno sigue activo y se proyecta que dure al menos hasta inicios de 2027, el balance total de CO2 emitido aún no puede determinarse.
+  - Dado que el fenómeno sigue activo y se proyecta que dure al menos hasta inicios de 2027, el balance total de CO₂ emitido aún no puede determinarse.
 glossary:
   - term: El Niño
     definition: Patrón climático cíclico originado en el océano Pacífico tropical que altera la circulación atmosférica global, provocando calor extremo y sequías en diversas regiones.
@@ -32,13 +32,13 @@ glossary:
   - term: Turba
     definition: Material orgánico compuesto por restos vegetales descompuestos y acumulados bajo el agua durante milenios, altamente inflamable cuando se seca.
 fact_check:
-  - label: Los niveles de CO2 crecieron casi al doble del ritmo promedio de la última década en septiembre y octubre de 2026
+  - label: Los niveles de CO₂ crecieron casi al doble del ritmo promedio de la última década en septiembre y octubre de 2026
     status: confirmed
-  - label: Los ecosistemas tropicales pasaron de absorber CO2 a expulsarlo durante este periodo
+  - label: Los ecosistemas tropicales pasaron de absorber CO₂ a expulsarlo durante este periodo
     status: confirmed
   - label: El instrumento TROPOMI detectó columnas de monóxido de carbono sobre Indonesia
     status: confirmed
-  - label: Se desconoce la cantidad exacta de CO2 acumulado que logrará ser reabsorbida una vez concluya el ciclo de El Niño
+  - label: Se desconoce la cantidad exacta de CO₂ acumulado que logrará ser reabsorbida una vez concluya el ciclo de El Niño
     status: confirmed
   - label: El Niño se mantendrá entre fuerte y muy fuerte al menos hasta el primer trimestre de 2027
     status: uncertain
@@ -47,7 +47,7 @@ why_it_matters:
   - La destrucción por fuego de depósitos milenarios de turba genera pérdidas de carbono que no podrán recuperarse en escalas de tiempo humanas.
 confidence: Moderada — basada en observaciones satelitales consistentes reportadas por científicos y agencias espaciales, pero correspondiente a un evento en curso y documentado a través de una cobertura periodística secundaria
 sources:
-  - title: El Niño is causing Earth’s CO2 levels to rise twice as fast
+  - title: El Niño is causing Earth’s CO₂ levels to rise twice as fast
     url: https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/
     publisher: Scientific American
     date: '2026-12-09'
@@ -61,7 +61,7 @@ evidence_subject_type: observational
 evidence_detail: Mediciones satelitales en curso (OCO-2, GOSAT, GRACE-FO y Sentinel-5P TROPOMI) sobre ecosistemas tropicales durante El Niño 2026.
 institution: NASA JPL / Caltech
 known_points:
-  - El CO2 atmosférico creció casi al doble del promedio de la última década en septiembre y octubre de 2026.
+  - El CO₂ atmosférico creció casi al doble del promedio de la última década en septiembre y octubre de 2026.
   - Sensores orbitales confirmaron sequía tropical, caída de fotosíntesis y columnas de monóxido de carbono por incendios en Indonesia.
 open_questions:
   - Cuánto carbono adicional se acumulará al concluir el episodio de El Niño 2026-2027.
@@ -73,15 +73,15 @@ social:
   id: 0e9b1fea2ef12c72a6ae9976aeddc4ec993d292626a2c581fe9a72167e4a57b7
 ---
 
-Durante septiembre y octubre de 2026, los niveles de dióxido de carbono (CO2) en la atmósfera terrestre crecieron casi al doble de la velocidad promedio de la última década. Satélites en órbita detectaron que los ecosistemas tropicales, que normalmente absorben este gas, invirtieron su papel y comenzaron a expulsarlo de forma masiva bajo el impacto del intenso fenómeno de El Niño.
+Durante septiembre y octubre de 2026, los niveles de dióxido de carbono (CO₂) en la atmósfera terrestre crecieron casi al doble de la velocidad promedio de la última década. Satélites en órbita detectaron que los ecosistemas tropicales, que normalmente absorben este gas, invirtieron su papel y comenzaron a expulsarlo de forma masiva bajo el impacto del intenso fenómeno de El Niño.
 
-El fenómeno sigue en curso y los científicos aún no pueden calcular cuánto CO2 adicional terminará acumulándose en el aire cuando el ciclo concluya. Asimismo, solo una parte de ese exceso de emisiones logrará ser reabsorbida una vez que regresen las lluvias, y la cantidad exacta dependerá del tipo de vegetación afectada.
+El fenómeno sigue en curso y los científicos aún no pueden calcular cuánto CO₂ adicional terminará acumulándose en el aire cuando el ciclo concluya. Asimismo, solo una parte de ese exceso de emisiones logrará ser reabsorbida una vez que regresen las lluvias, y la cantidad exacta dependerá del tipo de vegetación afectada.
 
 ## Cómo El Niño apaga los sumideros tropicales
 
 El Niño es un patrón climático cíclico que nace en el océano Pacífico tropical. En condiciones normales, los vientos alisios empujan el agua cálida hacia el oeste, cerca de Indonesia. Cuando El Niño se instala, esos vientos se debilitan o se invierten, permitiendo que el calor oceánico se desplace hacia el este y altere la circulación del aire en todo el planeta.
 
-Ese reacomodo atmosférico provoca sequías severas y calor extremo en regiones tropicales clave, como la Amazonía y el archipiélago indonesio. Al quedarse sin agua, las plantas cierran los diminutos poros de sus hojas para no deshidratarse, lo que frena la fotosíntesis y reduce su capacidad para capturar CO2 del aire.
+Ese reacomodo atmosférico provoca sequías severas y calor extremo en regiones tropicales clave, como la Amazonía y el archipiélago indonesio. Al quedarse sin agua, las plantas cierran los diminutos poros de sus hojas para no deshidratarse, lo que frena la fotosíntesis y reduce su capacidad para capturar CO₂ del aire.
 
 Al mismo tiempo, los suelos más cálidos aceleran la descomposición de la materia vegetal muerta, liberando más carbono. Si a esa sequedad se suman incendios forestales, la balanza se rompe por completo. "El sumidero terrestre se convirtió en una fuente", explicó Sudhanshu Pandey, científico climático del Laboratorio de Propulsión a Chorro (JPL, por sus siglas en inglés) de la NASA, a _Scientific American_.
 
@@ -89,7 +89,7 @@ Al mismo tiempo, los suelos más cálidos aceleran la descomposición de la mate
 
 Durante el histórico El Niño de 1997-1998, los científicos tardaron cinco años en reconstruir qué había provocado el salto récord en las emisiones, porque dependían de mediciones escasas tomadas desde la superficie. Hoy la historia es distinta gracias a una flota de satélites que vigila el planeta casi en tiempo real.
 
-El Observatorio Orbital del Carbono-2 (OCO-2), operado por el Instituto de Tecnología de California (Caltech), y el satélite japonés GOSAT (Satélite de Observación de Gases de Efecto Invernadero) registraron que el CO2 comenzó a acumularse más rápido de lo normal desde mayo de 2026, hasta duplicar su ritmo habitual en septiembre y octubre.
+El Observatorio Orbital del Carbono-2 (OCO-2), operado por el Instituto de Tecnología de California (Caltech), y el satélite japonés GOSAT (Satélite de Observación de Gases de Efecto Invernadero) registraron que el CO₂ comenzó a acumularse más rápido de lo normal desde mayo de 2026, hasta duplicar su ritmo habitual en septiembre y octubre.
 
 Para entender qué ocurría en tierra firme, el equipo combinó esos datos con otros dos sensores orbitales. La misión GRACE-FO (_Gravity Recovery and Climate Experiment Follow-On_, una alianza entre la NASA y el Centro Alemán de Investigación en Geociencias) confirmó una sequía generalizada en los trópicos. Por su parte, el instrumento TROPOMI (Instrumento de Monitoreo Troposférico) del satélite europeo Copernicus Sentinel-5P detectó columnas de monóxido de carbono sobre Indonesia, una huella química inequívoca de vegetación en llamas.
 

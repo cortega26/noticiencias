@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
+import { formatScientificNotation } from '../utils/scientific-notation.js';
 
 /**
  * Deterministic, per-network social copy for the social publisher
@@ -37,7 +38,7 @@ import { Buffer } from 'node:buffer';
  * are reconciled against those bytes, never regenerated (plan §15 / §535 "no
  * reemplazar frozen_payload").
  */
-export const GENERATOR_VERSION = 1;
+export const GENERATOR_VERSION = 2;
 
 /**
  * The four MVP destinations, in the plan's fixed order. Must stay in sync with
@@ -227,7 +228,7 @@ export function truncate(text, { fits, ellipsis = ELLIPSIS } = {}) {
  * @property {string} text the frozen, ready-to-send copy
  * @property {string} canonical_url
  * @property {LinkCard|null} link_card
- * @property {1} generator_version
+ * @property {2} generator_version
  * @property {string} payload_hash see {@link hashPayload}
  */
 
@@ -264,11 +265,12 @@ export function makeSocialPost(article, destination) {
   const canonicalUrl = String(article.canonical_url ?? '');
   assertCanonical(canonicalUrl, platform);
 
-  const title = normalizeText(article.title);
+  const title = formatScientificNotation(normalizeText(article.title));
   if (title === '') {
     throw new SocialContentError('INVALID_TEXT', 'article.title is empty after normalization');
   }
-  const description = article.description == null ? '' : normalizeText(article.description);
+  const description =
+    article.description == null ? '' : formatScientificNotation(normalizeText(article.description));
 
   let built;
   if (platform === 'facebook') {
