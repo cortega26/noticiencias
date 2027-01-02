@@ -15,6 +15,10 @@ Este es el único lugar donde se registra **qué falta por hacer** en este repos
 - **Prioridad:** trabajar en calidad editorial, medición de audiencia y autonomía operativa según los objetivos del sitio. El gate de AdSense (§1) condiciona la re-solicitud. El diagnóstico y la línea base del Plan 010 pueden avanzar en paralelo. La [estrategia de largo plazo](strategy/2026-12-02-long-term-operating-strategy.md) sigue marcada como propuesta.
 - **Archivo:** los backlogs cerrados y la lista de acciones del operador del 23-sep están en [`archive/backlogs/`](archive/backlogs/).
 
+## Profundidad editorial
+
+2026-12-31 · Agente · Pendiente. [Plan 044](../plans/044-lectura-extensa.md). Validar lectura extensa antes del piloto visible.
+
 ## 1. Preparación editorial y gate de AdSense
 
 Último estado documentado del reloj de observación: **NO INICIADO** ([LEDGER](products/adsense-2026-10/LEDGER.md), §4 y §5d). Cuando se cumplan G1–G5 y se verifiquen en producción, siguen **4 semanas estables** con evidencia semanal ([GROWTH_OPERATIONS.md](products/adsense-2026-10/GROWTH_OPERATIONS.md)) y **una sola re-solicitud**, que pulsa el titular.
