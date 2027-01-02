@@ -50,7 +50,7 @@ sources:
     url: https://arstechnica.com/science/2026/12/arctic-saw-record-greening-worsening-ocean-acidification-in-2026/
     publisher: Ars Technica Science
     role: secondary
-  - title: Low CO2 levels of the entire Pleistocene epoch
+  - title: Low CO₂ levels of the entire Pleistocene epoch
     url: https://doi.org/10.1038/s41467-019-12357-5
     role: primary
     publisher: Nature Communications
